@@ -26,7 +26,7 @@ case_stmt                                             25
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                            5788
+constant                                            5796
 cont_assign                                           16
 design                                                 1
 enum_const                                            37
@@ -44,7 +44,7 @@ int_typespec                                          17
 int_var                                              215
 io_decl                                             2137
 logic_net                                             22
-logic_typespec                                       473
+logic_typespec                                       477
 logic_var                                            844
 module_inst                                            2
 null_stmt                                              2
@@ -54,11 +54,11 @@ param_assign                                         587
 parameter                                            587
 part_select                                          146
 port                                                  28
-range                                                717
+range                                                721
 real_typespec                                          1
 real_var                                             100
 ref_obj                                             9818
-ref_typespec                                        6058
+ref_typespec                                        6062
 return_stmt                                         1805
 string_typespec                                      144
 struct_typespec                                        2
@@ -90,7 +90,7 @@ case_stmt                                             46
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                            5789
+constant                                            5797
 cont_assign                                           16
 design                                                 1
 enum_const                                            42
@@ -108,7 +108,7 @@ int_typespec                                          17
 int_var                                              314
 io_decl                                             2820
 logic_net                                             22
-logic_typespec                                       473
+logic_typespec                                       477
 logic_var                                           1120
 module_inst                                            2
 null_stmt                                              4
@@ -118,11 +118,11 @@ param_assign                                         868
 parameter                                           1149
 part_select                                          216
 port                                                  28
-range                                                770
+range                                                774
 real_typespec                                          1
 real_var                                             100
 ref_obj                                            13335
-ref_typespec                                        7914
+ref_typespec                                        7918
 return_stmt                                         2416
 string_typespec                                      144
 struct_typespec                                        2
@@ -162,6 +162,13 @@ design: (opcall)
     |vpiParent:
     \_package: work@p (work@p), file:${SURELOG_DIR}/tests/VhdlOperatorCall/dut.vhd, line:10:1, endln:13:13
     |vpiName:st
+    |vpiBaseTypespec:
+    \_ref_typespec: (p::st)
+      |vpiParent:
+      \_enum_typespec: (st), line:11:3, endln:11:36
+      |vpiFullName:p::st
+      |vpiActual:
+      \_logic_typespec: 
     |vpiEnumConst:
     \_enum_const: (idle), line:11:15, endln:11:19
       |vpiParent:
@@ -7544,6 +7551,13 @@ design: (opcall)
     |vpiParent:
     \_package: ieee@std_logic_1164 (ieee@std_logic_1164), file:${SURELOG_DIR}/build/PrecompileIEEE/src/std_logic_1164.vhdl, line:56:1, endln:309:28
     |vpiName:mvl9plus
+    |vpiBaseTypespec:
+    \_ref_typespec: (std_logic_1164::mvl9plus)
+      |vpiParent:
+      \_enum_typespec: (mvl9plus), line:1093:3, endln:1093:73
+      |vpiFullName:std_logic_1164::mvl9plus
+      |vpiActual:
+      \_logic_typespec: 
     |vpiEnumConst:
     \_enum_const: ('U'), line:1093:21, endln:1093:24
       |vpiParent:
@@ -132014,6 +132028,28 @@ design: (opcall)
   |vpiSigned:1
 \_int_typespec: , line:66:26, endln:66:29
   |vpiSigned:1
+\_logic_typespec: 
+  |vpiVector:1
+  |vpiRange:
+  \_range: 
+    |vpiParent:
+    \_logic_typespec: 
+    |vpiLeftRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:1
+      |vpiSize:32
+      |UINT:1
+      |vpiConstType:9
+    |vpiRightRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:0
+      |vpiSize:32
+      |UINT:0
+      |vpiConstType:9
 \_function: (work@p.+), line:15:3, endln:17:16
   |vpiParent:
   \_package: work@p (work@p), file:${SURELOG_DIR}/tests/VhdlOperatorCall/dut.vhd, line:10:1, endln:13:13
@@ -147898,6 +147934,28 @@ design: (opcall)
   |vpiParent:
   \_tagged_pattern: , line:1062:15, endln:1062:21
   |vpiName:default
+\_logic_typespec: 
+  |vpiVector:1
+  |vpiRange:
+  \_range: 
+    |vpiParent:
+    \_logic_typespec: 
+    |vpiLeftRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:3
+      |vpiSize:32
+      |UINT:3
+      |vpiConstType:9
+    |vpiRightRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:0
+      |vpiSize:32
+      |UINT:0
+      |vpiConstType:9
 \_string_typespec: ('u'), line:1099:6, endln:1099:9
   |vpiParent:
   \_tagged_pattern: ('u'), line:1099:6, endln:1099:9

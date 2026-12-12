@@ -28,7 +28,7 @@ case_stmt                                             31
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                            5880
+constant                                            5888
 cont_assign                                           12
 design                                                 1
 enum_const                                            36
@@ -49,7 +49,7 @@ int_typespec                                          19
 int_var                                              221
 io_decl                                             2137
 logic_net                                             43
-logic_typespec                                       488
+logic_typespec                                       492
 logic_var                                            846
 module_inst                                            5
 null_stmt                                              5
@@ -59,12 +59,12 @@ param_assign                                         599
 parameter                                            599
 part_select                                          152
 port                                                  50
-range                                                737
+range                                                741
 real_typespec                                          1
 real_var                                             100
 ref_module                                             2
 ref_obj                                             9966
-ref_typespec                                        6154
+ref_typespec                                        6158
 return_stmt                                         1805
 string_typespec                                      150
 struct_net                                             2
@@ -99,7 +99,7 @@ case_stmt                                             52
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                            5881
+constant                                            5889
 cont_assign                                           12
 design                                                 1
 enum_const                                            41
@@ -120,7 +120,7 @@ int_typespec                                          19
 int_var                                              322
 io_decl                                             2820
 logic_net                                             43
-logic_typespec                                       488
+logic_typespec                                       492
 logic_var                                           1124
 module_inst                                            5
 null_stmt                                              7
@@ -130,12 +130,12 @@ param_assign                                         880
 parameter                                           1161
 part_select                                          222
 port                                                  50
-range                                                790
+range                                                794
 real_typespec                                          1
 real_var                                             100
 ref_module                                             2
 ref_obj                                            13505
-ref_typespec                                        8012
+ref_typespec                                        8016
 return_stmt                                         2416
 string_typespec                                      150
 struct_net                                             2
@@ -7386,6 +7386,13 @@ design: (top)
     |vpiParent:
     \_package: ieee@std_logic_1164 (ieee@std_logic_1164), file:${SURELOG_DIR}/build/PrecompileIEEE/src/std_logic_1164.vhdl, line:56:1, endln:309:28
     |vpiName:mvl9plus
+    |vpiBaseTypespec:
+    \_ref_typespec: (std_logic_1164::mvl9plus)
+      |vpiParent:
+      \_enum_typespec: (mvl9plus), line:1093:3, endln:1093:73
+      |vpiFullName:std_logic_1164::mvl9plus
+      |vpiActual:
+      \_logic_typespec: 
     |vpiEnumConst:
     \_enum_const: ('U'), line:1093:21, endln:1093:24
       |vpiParent:
@@ -37832,6 +37839,13 @@ design: (top)
     |vpiParent:
     \_package: work@cfg_pkg (work@cfg_pkg), file:${SURELOG_DIR}/tests/VhdlDesign/pkg.vhd, line:5:1, endln:16:13
     |vpiName:state_t
+    |vpiBaseTypespec:
+    \_ref_typespec: (cfg_pkg::state_t)
+      |vpiParent:
+      \_enum_typespec: (state_t), line:7:3, endln:7:37
+      |vpiFullName:cfg_pkg::state_t
+      |vpiActual:
+      \_logic_typespec: 
     |vpiEnumConst:
     \_enum_const: (idle), line:7:20, endln:7:24
       |vpiParent:
@@ -152147,6 +152161,28 @@ design: (top)
   |vpiParent:
   \_tagged_pattern: , line:1062:15, endln:1062:21
   |vpiName:default
+\_logic_typespec: 
+  |vpiVector:1
+  |vpiRange:
+  \_range: 
+    |vpiParent:
+    \_logic_typespec: 
+    |vpiLeftRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:3
+      |vpiSize:32
+      |UINT:3
+      |vpiConstType:9
+    |vpiRightRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:0
+      |vpiSize:32
+      |UINT:0
+      |vpiConstType:9
 \_string_typespec: ('u'), line:1099:6, endln:1099:9
   |vpiParent:
   \_tagged_pattern: ('u'), line:1099:6, endln:1099:9
@@ -226871,6 +226907,28 @@ design: (top)
   |vpiParent:
   \_tagged_pattern: , line:4079:11, endln:4079:17
   |vpiName:default
+\_logic_typespec: 
+  |vpiVector:1
+  |vpiRange:
+  \_range: 
+    |vpiParent:
+    \_logic_typespec: 
+    |vpiLeftRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:1
+      |vpiSize:32
+      |UINT:1
+      |vpiConstType:9
+    |vpiRightRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:0
+      |vpiSize:32
+      |UINT:0
+      |vpiConstType:9
 \_function: (work@cfg_pkg.inc), line:19:3, endln:22:16
   |vpiParent:
   \_package: work@cfg_pkg (work@cfg_pkg), file:${SURELOG_DIR}/tests/VhdlDesign/pkg.vhd, line:5:1, endln:16:13

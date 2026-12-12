@@ -28,7 +28,7 @@ chandle_var                                            4
 class_defn                                            10
 class_typespec                                         6
 class_var                                              5
-constant                                            5824
+constant                                            5830
 cont_assign                                            6
 design                                                 1
 enum_const                                            37
@@ -47,7 +47,7 @@ int_typespec                                          18
 int_var                                              217
 io_decl                                             2135
 logic_net                                             16
-logic_typespec                                       479
+logic_typespec                                       482
 logic_var                                            844
 method_task_call                                       2
 module_inst                                            2
@@ -58,11 +58,11 @@ param_assign                                         587
 parameter                                            587
 part_select                                          146
 port                                                   6
-range                                                721
+range                                                724
 real_typespec                                          2
 real_var                                             100
 ref_obj                                             9800
-ref_typespec                                        6038
+ref_typespec                                        6041
 return_stmt                                         1803
 string_typespec                                      147
 struct_typespec                                        2
@@ -97,7 +97,7 @@ chandle_var                                            4
 class_defn                                            10
 class_typespec                                         6
 class_var                                              5
-constant                                            5825
+constant                                            5831
 cont_assign                                            6
 design                                                 1
 enum_const                                            42
@@ -116,7 +116,7 @@ int_typespec                                          18
 int_var                                              318
 io_decl                                             2814
 logic_net                                             16
-logic_typespec                                       479
+logic_typespec                                       482
 logic_var                                           1120
 method_task_call                                       2
 module_inst                                            2
@@ -127,11 +127,11 @@ param_assign                                         868
 parameter                                           1149
 part_select                                          216
 port                                                   6
-range                                                774
+range                                                777
 real_typespec                                          2
 real_var                                             100
 ref_obj                                            13313
-ref_typespec                                        7892
+ref_typespec                                        7895
 return_stmt                                         2410
 string_typespec                                      147
 struct_typespec                                        2
@@ -7395,6 +7395,13 @@ design: (dut)
     |vpiParent:
     \_package: ieee@std_logic_1164 (ieee@std_logic_1164), file:${SURELOG_DIR}/build/PrecompileIEEE/src/std_logic_1164.vhdl, line:56:1, endln:309:28
     |vpiName:mvl9plus
+    |vpiBaseTypespec:
+    \_ref_typespec: (std_logic_1164::mvl9plus)
+      |vpiParent:
+      \_enum_typespec: (mvl9plus), line:1093:3, endln:1093:73
+      |vpiFullName:std_logic_1164::mvl9plus
+      |vpiActual:
+      \_logic_typespec: 
     |vpiEnumConst:
     \_enum_const: ('U'), line:1093:21, endln:1093:24
       |vpiParent:
@@ -147117,6 +147124,28 @@ design: (dut)
   |vpiParent:
   \_tagged_pattern: , line:1062:15, endln:1062:21
   |vpiName:default
+\_logic_typespec: 
+  |vpiVector:1
+  |vpiRange:
+  \_range: 
+    |vpiParent:
+    \_logic_typespec: 
+    |vpiLeftRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:3
+      |vpiSize:32
+      |UINT:3
+      |vpiConstType:9
+    |vpiRightRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:0
+      |vpiSize:32
+      |UINT:0
+      |vpiConstType:9
 \_string_typespec: ('u'), line:1099:6, endln:1099:9
   |vpiParent:
   \_tagged_pattern: ('u'), line:1099:6, endln:1099:9

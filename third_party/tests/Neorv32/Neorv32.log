@@ -15,7 +15,7 @@ byte_typespec                                          2
 case_item                                            995
 case_stmt                                            140
 chandle_var                                            3
-constant                                           23684
+constant                                           23754
 cont_assign                                         1776
 design                                                 1
 enum_const                                           271
@@ -37,7 +37,7 @@ int_var                                              267
 integer_typespec                                     461
 io_decl                                             2180
 logic_net                                           1588
-logic_typespec                                      1942
+logic_typespec                                      1977
 logic_var                                            973
 module_inst                                           91
 null_stmt                                              7
@@ -47,12 +47,12 @@ param_assign                                        2714
 parameter                                           2714
 part_select                                         1428
 port                                                1633
-range                                               2484
+range                                               2519
 real_typespec                                          1
 real_var                                             100
 ref_module                                            54
 ref_obj                                            35835
-ref_typespec                                       14843
+ref_typespec                                       14878
 return_stmt                                         2076
 string_typespec                                      948
 struct_net                                           466
@@ -84,7 +84,7 @@ byte_typespec                                          2
 case_item                                           1091
 case_stmt                                            161
 chandle_var                                            3
-constant                                           23685
+constant                                           23755
 cont_assign                                         1776
 design                                                 1
 enum_const                                           271
@@ -106,7 +106,7 @@ int_var                                              378
 integer_typespec                                     461
 io_decl                                             2886
 logic_net                                           1588
-logic_typespec                                      1942
+logic_typespec                                      1977
 logic_var                                           1263
 module_inst                                           91
 null_stmt                                              9
@@ -116,12 +116,12 @@ param_assign                                        2995
 parameter                                           3276
 part_select                                         1500
 port                                                1633
-range                                               2543
+range                                               2578
 real_typespec                                          1
 real_var                                             100
 ref_module                                            54
 ref_obj                                            39522
-ref_typespec                                       16754
+ref_typespec                                       16789
 return_stmt                                         2719
 string_typespec                                      948
 struct_net                                           466

@@ -1389,6 +1389,22 @@ class VhdlUhdmBuilder::Impl {
     return false;
   }
 
+  // logic [w-1:0], w = ceil(log2 n) and at least 1: the base type of an
+  // enumeration of n literals.
+  logic_typespec* enumBase(int64_t n) {
+    int64_t w = 1;
+    while (w < 62 && (int64_t{1} << w) < n) w++;
+    logic_typespec* t = s.MakeLogic_typespec();
+    t->VpiVector(true);
+    range* rg =
+        makeRange(intConst(w - 1, nullptr), intConst(0, nullptr), nullptr);
+    rg->VpiParent(t);
+    VectorOfrange* rs = s.MakeRangeVec();
+    rs->push_back(rg);
+    t->Ranges(rs);
+    return t;
+  }
+
   ref_typespec* refTs(typespec* ts, any* parent) {
     if (ts == nullptr) return nullptr;
     ref_typespec* r = s.MakeRef_typespec();
@@ -3372,6 +3388,9 @@ class VhdlUhdmBuilder::Impl {
           sy.value = pos++;
           sc.add(ln, sy);
         }
+        // An enumeration is encoded on the fewest bits that number its
+        // literals (std_ulogic, declared in ieee, keeps its own shape).
+        if (name != "std_ulogic") et->Base_typespec(refTs(enumBase(pos), et));
         ts = et;
       } else if (sd->integer_type_definition()) {
         // `range l to r` declares an integer or a floating type: the type

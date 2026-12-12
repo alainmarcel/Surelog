@@ -26,7 +26,7 @@ case_stmt                                             25
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                            5816
+constant                                            5822
 cont_assign                                           16
 design                                                 1
 enum_const                                            33
@@ -43,7 +43,7 @@ int_typespec                                          20
 int_var                                              215
 io_decl                                             2135
 logic_net                                             28
-logic_typespec                                       490
+logic_typespec                                       493
 logic_var                                            844
 module_inst                                            6
 null_stmt                                              2
@@ -53,11 +53,11 @@ param_assign                                         587
 parameter                                            587
 part_select                                          146
 port                                                  28
-range                                                733
+range                                                736
 real_typespec                                          1
 real_var                                             100
 ref_obj                                             9806
-ref_typespec                                        6062
+ref_typespec                                        6065
 return_stmt                                         1803
 string_typespec                                      144
 struct_typespec                                        2
@@ -89,7 +89,7 @@ case_stmt                                             49
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                            5817
+constant                                            5823
 cont_assign                                           16
 design                                                 1
 enum_const                                            38
@@ -106,7 +106,7 @@ int_typespec                                          20
 int_var                                              305
 io_decl                                             2790
 logic_net                                             28
-logic_typespec                                       490
+logic_typespec                                       493
 logic_var                                           1018
 module_inst                                            6
 null_stmt                                              4
@@ -116,11 +116,11 @@ param_assign                                         777
 parameter                                            967
 part_select                                          196
 port                                                  28
-range                                                789
+range                                                792
 real_typespec                                          1
 real_var                                             100
 ref_obj                                            12470
-ref_typespec                                        7627
+ref_typespec                                        7630
 return_stmt                                         2200
 string_typespec                                      144
 struct_typespec                                        2
@@ -7370,6 +7370,13 @@ design: (arith_u)
     |vpiParent:
     \_package: ieee@std_logic_1164 (ieee@std_logic_1164), file:${SURELOG_DIR}/build/PrecompileIEEE/src/std_logic_1164.vhdl, line:56:1, endln:309:28
     |vpiName:mvl9plus
+    |vpiBaseTypespec:
+    \_ref_typespec: (std_logic_1164::mvl9plus)
+      |vpiParent:
+      \_enum_typespec: (mvl9plus), line:1093:3, endln:1093:73
+      |vpiFullName:std_logic_1164::mvl9plus
+      |vpiActual:
+      \_logic_typespec: 
     |vpiEnumConst:
     \_enum_const: ('U'), line:1093:21, endln:1093:24
       |vpiParent:
@@ -82839,6 +82846,13 @@ design: (arith_u)
     |vpiParent:
     \_package: ieee@std_logic_misc (ieee@std_logic_misc), file:${SURELOG_DIR}/build/PrecompileIEEE/src/std_logic_misc.vhdl, line:24:1, endln:176:5
     |vpiName:strength
+    |vpiBaseTypespec:
+    \_ref_typespec: (std_logic_misc::strength)
+      |vpiParent:
+      \_enum_typespec: (strength), line:28:5, endln:29:59
+      |vpiFullName:std_logic_misc::strength
+      |vpiActual:
+      \_logic_typespec: 
     |vpiEnumConst:
     \_enum_const: (strn_x01), line:28:23, endln:28:31
       |vpiParent:
@@ -123713,6 +123727,28 @@ design: (arith_u)
   |vpiParent:
   \_tagged_pattern: , line:1062:15, endln:1062:21
   |vpiName:default
+\_logic_typespec: 
+  |vpiVector:1
+  |vpiRange:
+  \_range: 
+    |vpiParent:
+    \_logic_typespec: 
+    |vpiLeftRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:3
+      |vpiSize:32
+      |UINT:3
+      |vpiConstType:9
+    |vpiRightRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:0
+      |vpiSize:32
+      |UINT:0
+      |vpiConstType:9
 \_string_typespec: ('u'), line:1099:6, endln:1099:9
   |vpiParent:
   \_tagged_pattern: ('u'), line:1099:6, endln:1099:9
@@ -165039,6 +165075,28 @@ design: (arith_u)
   |vpiParent:
   \_tagged_pattern: , line:2384:19, endln:2384:25
   |vpiName:default
+\_logic_typespec: 
+  |vpiVector:1
+  |vpiRange:
+  \_range: 
+    |vpiParent:
+    \_logic_typespec: 
+    |vpiLeftRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:3
+      |vpiSize:32
+      |UINT:3
+      |vpiConstType:9
+    |vpiRightRange:
+    \_constant: 
+      |vpiParent:
+      \_range: 
+      |vpiDecompile:0
+      |vpiSize:32
+      |UINT:0
+      |vpiConstType:9
 \_function: (ieee@std_logic_misc.strength_map), line:76:5, endln:80:22
   |vpiParent:
   \_package: ieee@std_logic_misc (ieee@std_logic_misc), file:${SURELOG_DIR}/build/PrecompileIEEE/src/std_logic_misc.vhdl, line:24:1, endln:176:5
