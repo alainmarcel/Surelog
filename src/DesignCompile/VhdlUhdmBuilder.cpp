@@ -4203,14 +4203,15 @@ class VhdlUhdmBuilder::Impl {
         syms->front().pkg && chain.size() > 1 && chain[1]->suffix()) {
       // A local package instance: inst.item.
       PackageInfo* p = syms->front().pkg;
-      id = idOf(chain[1]->suffix());
+      id = designatorKey(chain[1]->suffix());
       auto sit = p->scope.syms.find(id);
       syms = sit != p->scope.syms.end() ? &sit->second : nullptr;
       return nestedPackageItem(chain, 2, id, syms);
     }
     std::string library;  // set once a library name is consumed
     while (syms == nullptr && i < chain.size() && chain[i]->suffix()) {
-      const std::string next = idOf(chain[i]->suffix());
+      // pkg."+": an operator symbol is keyed without its quotes.
+      const std::string next = designatorKey(chain[i]->suffix());
       if (PackageInfo* p = findPackage(library, id)) {
         ensurePackage(*p);
         auto sit = p->scope.syms.find(next);
@@ -4242,7 +4243,7 @@ class VhdlUhdmBuilder::Impl {
            syms->front().pkg && i < chain.size() && chain[i]->suffix() &&
            chain[i]->suffix()->KW_ALL() == nullptr) {
       PackageInfo* p = syms->front().pkg;
-      id = idOf(chain[i]->suffix());
+      id = designatorKey(chain[i]->suffix());
       auto sit = p->scope.syms.find(id);
       syms = sit != p->scope.syms.end() ? &sit->second : nullptr;
       i++;
@@ -8479,8 +8480,16 @@ class VhdlUhdmBuilder::Impl {
         return "";
       }
       case uhdmref_obj: {
-        const any* a = static_cast<const ref_obj*>(x)->Actual_group();
+        // The type the reference was built with (an enumeration literal's,
+        // an object's), else that of what it denotes.
+        const ref_obj* r = static_cast<const ref_obj*>(x);
+        if (const typespec* t = typeOf(r->Typespec())) return tsFamily(t);
+        const any* a = r->Actual_group();
         if (a == nullptr) return "";
+        if (a->UhdmType() == uhdmenum_const)
+          return a->VpiParent() && any_cast<const typespec*>(a->VpiParent())
+                     ? tsFamily(any_cast<const typespec*>(a->VpiParent()))
+                     : "";
         if (const io_decl* io = any_cast<const io_decl*>(a))
           return tsFamily(typeOf(io->Typespec()));
         if (const parameter* pm = any_cast<const parameter*>(a))
@@ -8581,14 +8590,36 @@ class VhdlUhdmBuilder::Impl {
     const std::string wanted = wantedResultOf(c);
     const std::vector<Actual> actuals = buildActuals(al, sc, fc);
     const Sym* sy = pickSubprogram(syms, actuals, name, sc, wanted);
-    if (exact && sy) {
+    if (exact) {
       std::vector<std::string> types;
       types.reserve(actuals.size());
       for (const Actual& a : actuals) types.push_back(exprFamily(a.x));
-      if (sy->formalNames.size() != actuals.size() ||
-          std::find(types.begin(), types.end(), "") != types.end() ||
-          !fits(*sy, actuals, types))
+      const bool known =
+          std::find(types.begin(), types.end(), "") == types.end();
+      if (sy && (sy->formalNames.size() != actuals.size() || !known ||
+                 !fits(*sy, actuals, types)))
         sy = nullptr;
+      // An operator of library ieee is the operation, as userOperator()
+      // makes `a op b` (numeric_std's "+", std_logic_1164's "and", ...);
+      // still bound when no operation can be built.
+      const Sym* ieee = nullptr;
+      if (sy && sy->obj && any_cast<const function*>(sy->obj) &&
+          any_cast<const function*>(sy->obj)->VpiFullName().rfind("ieee@", 0) ==
+              0)
+        std::swap(sy, ieee);
+      // No operator function of these operands is declared: the predefined
+      // operator, which nothing declares -- what `a op b` builds.
+      const bool positional =
+          std::all_of(actuals.begin(), actuals.end(),
+                      [](const Actual& a) { return a.formal.empty(); });
+      if (sy == nullptr && known && positional &&
+          (actuals.size() == 1 || actuals.size() == 2)) {
+        const bool binary = actuals.size() == 2;
+        if (const int t = binary ? binaryOpType(name) : unaryOpType(name))
+          return applyOperator(name, t, actuals[0].x,
+                               binary ? actuals[1].x : nullptr, c, sc);
+      }
+      if (sy == nullptr) sy = ieee;
     }
     if (sy) fc->Function(any_cast<function*>(sy->obj));
     // An alias of a predefined operation: a call of that operation.
@@ -9719,6 +9750,14 @@ class VhdlUhdmBuilder::Impl {
           return selected(any_cast<expr*>(call), rest);
       }
 
+    if (i >= 2 && next && next->association_list() && chain[i - 1]->suffix() &&
+        chain[i - 1]->suffix()->name_literal() &&
+        chain[i - 1]->suffix()->name_literal()->operator_symbol())
+      // pkg."+"(a, b): as "+"(a, b), with the operator functions the
+      // package declares.
+      return selected(
+          buildCall(id, syms, next->association_list(), next, scopeAt(i), true),
+          i + 1);
     if (sy == nullptr) {
       if (next == nullptr && (id == "true" || id == "false"))
         return makeConst(id == "true" ? "BIN:1" : "BIN:0", 1, vpiBinaryConst,
