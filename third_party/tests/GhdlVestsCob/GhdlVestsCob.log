@@ -1580,11 +1580,10 @@ Processing: -cd vhdl-93/billowitch/compliant -parse -nocache -nobuiltin -nonote 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/compliant -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1653.cob.vhd -l tc1653.cob.vhd.log
-[WRN:UH0720] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/compliant/tc1653.cob.vhd:40:3: Non-synthesizable construct "process with wait".
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 1
+[WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/compliant -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc167.cob.vhd -l tc167.cob.vhd.log
 [  FATAL] : 0
@@ -5432,5 +5431,5 @@ Processed 890 tests.
 [  FATAL] : 0
 [ SYNTAX] : 54
 [  ERROR] : 7
-[WARNING] : 29
+[WARNING] : 28
 [   NOTE] : 0

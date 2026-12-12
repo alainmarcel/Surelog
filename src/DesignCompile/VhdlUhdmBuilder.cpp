@@ -13226,6 +13226,88 @@ class VhdlUhdmBuilder::Impl {
     return a;
   }
 
+  // Whether running `x` may reach a wait statement: one of its own, or one
+  // of a procedure it calls (a VHDL procedure may wait).  A call of a
+  // procedure that is not bound may.
+  static bool mayWait(const any* x) {
+    std::set<const task*> seen;
+    return mayWait(x, seen);
+  }
+  // The statements below `x` only (a listener would also follow parents
+  // and references).
+  static bool mayWait(const any* x, std::set<const task*>& seen) {
+    if (x == nullptr) return false;
+    switch (x->UhdmType()) {
+      case uhdmwait_stmt:
+        return true;
+      case uhdmtask_call: {
+        const task* t = static_cast<const task_call*>(x)->Task();
+        if (t == nullptr) return true;
+        return seen.insert(t).second && mayWait(t->Stmt(), seen);
+      }
+      case uhdmbegin:
+      case uhdmnamed_begin: {
+        const VectorOfany* st =
+            x->UhdmType() == uhdmbegin
+                ? static_cast<const begin*>(x)->Stmts()
+                : static_cast<const named_begin*>(x)->Stmts();
+        if (st)
+          for (const any* y : *st)
+            if (mayWait(y, seen)) return true;
+        return false;
+      }
+      case uhdmif_stmt:
+        return mayWait(static_cast<const if_stmt*>(x)->VpiStmt(), seen);
+      case uhdmif_else:
+        return mayWait(static_cast<const if_else*>(x)->VpiStmt(), seen) ||
+               mayWait(static_cast<const if_else*>(x)->VpiElseStmt(), seen);
+      case uhdmcase_stmt:
+        if (const VectorOfcase_item* items =
+                static_cast<const case_stmt*>(x)->Case_items())
+          for (const case_item* ci : *items)
+            if (mayWait(ci->Stmt(), seen)) return true;
+        return false;
+      case uhdmfor_stmt:
+        return mayWait(static_cast<const for_stmt*>(x)->VpiStmt(), seen);
+      case uhdmwhile_stmt:
+        return mayWait(static_cast<const while_stmt*>(x)->VpiStmt(), seen);
+      case uhdmforever_stmt:
+        return mayWait(static_cast<const forever_stmt*>(x)->VpiStmt(), seen);
+      case uhdmrepeat:
+        return mayWait(static_cast<const repeat*>(x)->VpiStmt(), seen);
+      case uhdmdo_while:
+        return mayWait(static_cast<const do_while*>(x)->VpiStmt(), seen);
+      default:
+        // Assignments, assertions, reports, next / exit / return, null:
+        // no statement below them.
+        return false;
+    }
+  }
+
+  // process begin S; wait; end process -- no sensitivity list, and no wait
+  // but the last statement, which waits for nothing: S runs once at time
+  // 0 and the process then suspends for ever (LRM 11.3).  That is an
+  // initial block, which every reader knows, where an always that ends in
+  // a wait is read as a process running again and again.  Null when the
+  // process is anything else; `b` is left as it was.
+  initial* runOnceProcess(VP::Process_statementContext* p, begin* b) {
+    if (!p->KW_POSTPONED().empty()) return nullptr;
+    VectorOfany* st = b->Stmts();
+    if (st == nullptr || st->empty()) return nullptr;
+    const wait_stmt* last = any_cast<const wait_stmt*>(st->back());
+    if (last == nullptr ||
+        (last->Sensitivities() && !last->Sensitivities()->empty()) ||
+        last->VpiCondition() || last->Timeout())
+      return nullptr;
+    for (size_t k = 0; k + 1 < st->size(); k++)
+      if (mayWait((*st)[k])) return nullptr;
+    st->pop_back();
+    initial* in = loc(s.MakeInitial(), p);
+    b->VpiParent(in);
+    in->Stmt(b);
+    return in;
+  }
+
   process_stmt* buildProcess(VP::Process_statementContext* p, VScope& sc) {
     always* a = makeAlways(vpiAlways, p);
     if (!p->KW_POSTPONED().empty()) a->VhpiIsPostponedP(true);
@@ -13240,6 +13322,7 @@ class VhdlUhdmBuilder::Impl {
     b->Stmts(buildStmtList(p->sequential_statement(), ps, b));
     VP::Process_sensitivity_listContext* sl = p->process_sensitivity_list();
     if (sl == nullptr) {
+      if (initial* in = runOnceProcess(p, b)) return in;
       // Suspended by its wait statements.
       b->VpiParent(a);
       a->Stmt(b);

@@ -10250,8 +10250,7 @@ end architecture;
   EXPECT_EQ(fc->VpiName(), "fat1");
   // ...and the slice of it the process reads.
   ASSERT_NE(top->Process(), nullptr);
-  const begin* body = any_cast<const begin*>(
-      any_cast<const always*>(top->Process()->at(0))->Stmt());
+  const begin* body = any_cast<const begin*>(top->Process()->at(0)->Stmt());
   ASSERT_NE(body, nullptr);
   const assignment* as = any_cast<const assignment*>(body->Stmts()->at(0));
   ASSERT_NE(as, nullptr);
@@ -12203,10 +12202,13 @@ end behav;
       findNamed<module_inst>(d.get()->AllModules(), "work@paren9");
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->Process(), nullptr);
+  // A process that ends in its only wait runs once: an initial, without
+  // the wait.
+  ASSERT_NE(any_cast<const initial*>(m->Process()->at(0)), nullptr);
   const begin* b = any_cast<const begin*>(m->Process()->at(0)->Stmt());
   ASSERT_NE(b, nullptr);
   ASSERT_NE(b->Stmts(), nullptr);
-  ASSERT_EQ(b->Stmts()->size(), 3u);
+  ASSERT_EQ(b->Stmts()->size(), 2u);
   for (size_t k = 0; k < 2; k++) {
     SCOPED_TRACE(k);
     const immediate_assert* ia =
