@@ -2459,11 +2459,12 @@ Processing: -cd lower -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm while
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd misc -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bufr_test.vhd -l bufr_test.vhd.log
+[WRN:EL0561] ${SURELOG_DIR}/third_party/tests/NvcUnit/misc/bufr_test.vhd:5:4: Undefined imported package of a library no source provides: "unisim.vcomponents".
 [WRN:EL0500] ${SURELOG_DIR}/third_party/tests/NvcUnit/misc/bufr_test.vhd:25:19: Cannot find a module definition for "BUFR".
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 1
+[WARNING] : 2
 [   NOTE] : 0
 Processing: -cd misc -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm elide.vhd -l elide.vhd.log
 [  FATAL] : 0
@@ -2479,18 +2480,20 @@ Processing: -cd misc -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm kcuart
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd misc -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm lut4_test.vhd -l lut4_test.vhd.log
+[WRN:EL0561] ${SURELOG_DIR}/third_party/tests/NvcUnit/misc/lut4_test.vhd:5:4: Undefined imported package of a library no source provides: "unisim.vcomponents".
 [WRN:EL0500] ${SURELOG_DIR}/third_party/tests/NvcUnit/misc/lut4_test.vhd:15:9: Cannot find a module definition for "LUT4".
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 1
+[WARNING] : 2
 [   NOTE] : 0
 Processing: -cd misc -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ramb_test.vhd -l ramb_test.vhd.log
+[WRN:EL0561] ${SURELOG_DIR}/third_party/tests/NvcUnit/misc/ramb_test.vhd:8:4: Undefined imported package of a library no source provides: "unisim.vcomponents".
 [WRN:EL0500] ${SURELOG_DIR}/third_party/tests/NvcUnit/misc/ramb_test.vhd:33:22: Cannot find a module definition for "work.RAMB16BWER".
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 1
+[WARNING] : 2
 [   NOTE] : 0
 Processing: -cd model -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm alias1.vhd -l alias1.vhd.log
 [  FATAL] : 0
@@ -2791,11 +2794,12 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error5.vhd -l error5.vhd.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error5.vhd:2:4: Undefined imported package: "work.nothere".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error5.vhd:4:17: Unsupported data type "mytype".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error5.vhd:8:17: Unsupported data type "mytype".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
+[  ERROR] : 3
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error6.vhd -l error6.vhd.log
@@ -3216,10 +3220,11 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue457.vhd -l issue457.vhd.log
+[WRN:EL0561] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue457.vhd:7:4: Undefined imported package of a library no source provides: "test_context.test_context".
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 0
+[WARNING] : 1
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue458.vhd -l issue458.vhd.log
 [  FATAL] : 0
@@ -4814,10 +4819,11 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue40
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue465.vhd -l issue465.vhd.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/issue465.vhd:1:4: Undefined imported package: "work.testtest_pkg".
 [ERR:UH0701] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/issue465.vhd:11:6: Unsupported statement "aliasa_test_valistest_val.rec_val;".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue482.vhd -l issue482.vhd.log
@@ -5832,6 +5838,6 @@ Processing: -cd simp -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm table.
 Processed 910 tests.
 [  FATAL] : 0
 [ SYNTAX] : 153
-[  ERROR] : 123
-[WARNING] : 93
+[  ERROR] : 125
+[WARNING] : 97
 [   NOTE] : 0

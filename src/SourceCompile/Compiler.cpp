@@ -974,10 +974,16 @@ bool Compiler::addVhdlSvBind_() {
   } else {
     VhdlUhdmBuilder::SvMirror scan;
     scanSvSources_(scan);
+    const bool precompiled = m_commandLineParser->precompiledCacheAllowed() &&
+                             m_commandLineParser->getPrecompiledDirId();
     requests = VhdlUhdmBuilder::probe(
         getVhdlParseFiles(),
         std::vector<std::string>(userTops.begin(), userTops.end()), &scan,
-        &mirror);
+        &mirror,
+        precompiled ? FileSystem::getInstance()->toPlatformAbsPath(
+                          m_commandLineParser->getPrecompiledDirId())
+                    : std::filesystem::path(),
+        m_commandLineParser->gc());
     m_vhdlForcedMirror = mirror;
     dropKeywordRequests(requests);
     if (vhdlSvBindNeedsPreRun_(requests, scan)) {

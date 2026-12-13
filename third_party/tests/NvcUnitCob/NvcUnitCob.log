@@ -934,11 +934,12 @@ Processing: -cd lower -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm wait2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd misc -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bufr_test.cob.vhd -l bufr_test.cob.vhd.log
+[WRN:EL0561] ${SURELOG_DIR}/third_party/tests/NvcUnitCob/misc/bufr_test.cob.vhd:8:4: Undefined imported package of a library no source provides: "unisim.vcomponents".
 [WRN:EL0500] ${SURELOG_DIR}/third_party/tests/NvcUnitCob/misc/bufr_test.cob.vhd:31:19: Cannot find a module definition for "BUFR".
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 1
+[WARNING] : 2
 [   NOTE] : 0
 Processing: -cd model -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm basic1.cob.vhd -l basic1.cob.vhd.log
 [  FATAL] : 0
@@ -1728,5 +1729,5 @@ Processed 274 tests.
 [  FATAL] : 0
 [ SYNTAX] : 31
 [  ERROR] : 26
-[WARNING] : 25
+[WARNING] : 26
 [   NOTE] : 0

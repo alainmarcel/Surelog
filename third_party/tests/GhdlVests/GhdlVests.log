@@ -2892,6 +2892,8 @@ Processing: -cd vhdl-93/ashenden/non_compliant -parse -nocache -nobuiltin -nonot
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/ashenden/non_compliant -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ch_17_fg_17_14.vhd -l ch_17_fg_17_14.vhd.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/non_compliant/ch_17_fg_17_14.vhd:39:6: Undefined imported package: "work.stimulus_types".
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/non_compliant/ch_17_fg_17_14.vhd:53:38: Undefined imported package: "work.stimulus_element_ordered_collection_adt".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/non_compliant/ch_17_fg_17_14.vhd:55:57: Unsupported data type "ordered_collection".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/non_compliant/ch_17_fg_17_14.vhd:56:66: Unsupported data type "position".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/non_compliant/ch_17_fg_17_14.vhd:57:57: Unsupported data type "stimulus_element".
@@ -2903,7 +2905,7 @@ Processing: -cd vhdl-93/ashenden/non_compliant -parse -nocache -nobuiltin -nonot
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/non_compliant/ch_17_fg_17_14.vhd:68:26: Unsupported data type "stimulus_element".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 9
+[  ERROR] : 11
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/ashenden/non_compliant -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ch_17_fg_17_16.vhd -l ch_17_fg_17_16.vhd.log
@@ -12960,10 +12962,11 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1008.vhd -l tc1008.vhd.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1008.vhd:35:4: Undefined imported package: "work.ch0603_p00901_12_pkg".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1008.vhd:43:20: Unsupported data type "c06s03b00x00p09n01i01008pkg.NOTKNOWN".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc101.vhd -l tc101.vhd.log
@@ -21224,9 +21227,10 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc3027.vhd -l tc3027.vhd.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc3027.vhd:35:6: Undefined imported package: "work.unknown".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc3028.vhd -l tc3028.vhd.log
@@ -22700,9 +22704,10 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc899.vhd -l tc899.vhd.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc899.vhd:57:43: Undefined imported package: "work.c10s03b00x00p04n01i00899_pkg_2".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc9.vhd -l tc9.vhd.log
@@ -23053,9 +23058,10 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc994.vhd -l tc994.vhd.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc994.vhd:38:6: Undefined imported package: "work.a19a".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc997.vhd -l tc997.vhd.log
@@ -23877,6 +23883,6 @@ Processing: -cd vhdl-93/clifton-labs/compliant/functional/variable -parse -nocac
 Processed 3784 tests.
 [  FATAL] : 0
 [ SYNTAX] : 1091
-[  ERROR] : 57
+[  ERROR] : 63
 [WARNING] : 24
 [   NOTE] : 0

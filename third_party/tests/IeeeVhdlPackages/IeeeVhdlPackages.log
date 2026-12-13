@@ -47,9 +47,10 @@ Processing: -cd ieee -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm math_c
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd ieee -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm math_complex.vhdl -l math_complex.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/ieee/math_complex.vhdl:51:4: Undefined imported package: "work.math_real".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd ieee -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm math_real-body.vhdl -l math_real-body.vhdl.log
@@ -131,9 +132,10 @@ Processing: -cd ieee -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm std_lo
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd std -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm env.vhdl -l env.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/env.vhdl:39:4: Undefined imported package: "work.textio".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd std -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm reflection.vhdl -l reflection.vhdl.log
@@ -287,9 +289,10 @@ Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm t
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test_fixed_nr.vhdl -l test_fixed_nr.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/testbench/test_fixed_nr.vhdl:19:4: Undefined imported package: "work.fixed_noround_pkg".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test_fp32.vhdl -l test_fp32.vhdl.log
@@ -305,9 +308,10 @@ Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm t
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test_fphdl.vhdl -l test_fphdl.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/testbench/test_fphdl.vhdl:42:4: Undefined imported package: "work.float_roundneg_pkg".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test_fphdl128.vhdl -l test_fphdl128.vhdl.log
@@ -317,9 +321,10 @@ Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm t
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test_fphdl16.vhdl -l test_fphdl16.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/testbench/test_fphdl16.vhdl:41:4: Undefined imported package: "work.float_noround_pkg".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test_fphdl64.vhdl -l test_fphdl64.vhdl.log
@@ -397,7 +402,7 @@ Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm t
 Processed 65 tests.
 [  FATAL] : 0
 [ SYNTAX] : 6
-[  ERROR] : 0
+[  ERROR] : 5
 [WARNING] : 0
 [   NOTE] : 0
 

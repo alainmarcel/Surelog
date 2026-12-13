@@ -106,11 +106,15 @@ class VhdlUhdmBuilder final {
 
   // Runs the VHDL elaboration without building a model or reporting.  With
   // `mirror`, `mirrorSource` receives the SystemVerilog source of the
-  // packages it names that are VHDL ones.
+  // packages it names that are VHDL ones.  `precompiledDir`, as for
+  // setPrecompiledDir: the libraries whose subprograms fold the values of
+  // the constants mirrored (to_unsigned, ...).
   static std::vector<SvRequest> probe(
       const std::vector<VhdlParseFile*>& files,
       const std::vector<std::string>& requestedTops,
-      const SvMirror* mirror = nullptr, std::string* mirrorSource = nullptr);
+      const SvMirror* mirror = nullptr, std::string* mirrorSource = nullptr,
+      const std::filesystem::path& precompiledDir = {},
+      bool garbageCollected = false);
 
   // The SystemVerilog source of kSvBindModule; `instances` receives, for
   // each request key, the names of the instances standing for it.
@@ -147,19 +151,30 @@ class VhdlUhdmBuilder final {
   void setSvDefparams(std::vector<SvDefparam> defparams);
 
   // A SystemVerilog bind directive whose target is a VHDL entity:
-  // `bind <target> <module> #(<params>) <name> (<ports>);`.  The bound
-  // instance is added to every elaborated instance of the entity, its
-  // connections resolved in the entity's scope.  Questa-style.
+  // `bind <target>[: <instances>] <module> #(<params>) <name> (<ports>);`.
+  // The bound instance is added to every elaborated instance of the entity,
+  // or to those `instances` names, its connections resolved in the entity's
+  // scope.  Questa-style.
+  struct SvBindPort {
+    // Empty: positional; "*" stands for `.*`.
+    std::string formal;
+    // The actual as a VHDL expression (`t(3)`, `v(7 downto 0)`, `r.f`,
+    // `(a & b)`, `b"0011"`); empty leaves the port open.
+    std::string actual;
+    uint32_t line = 0;  // where the actual is
+    uint16_t column = 0;
+  };
   struct SvBind {
     std::string target;  // the entity, as written
+    // The instances of the entity the bind is into, as written (a name, with
+    // its constant index); empty: all of them.
+    std::vector<std::string> instances;
     std::string module;  // the bound SystemVerilog module
     std::string name;    // its instance name
     // (formal, SystemVerilog literal), as in SvRequest.
     std::vector<std::pair<std::string, std::string>> params;
-    // (formal, actual name): an empty formal is positional, "*" stands for
-    // `.*`, an empty actual leaves the port open.
-    std::vector<std::pair<std::string, std::string>> ports;
-    // A connection that is not a name, which is not supported.
+    std::vector<SvBindPort> ports;
+    // A connection that has no VHDL spelling, which is not supported.
     bool unsupportedPort = false;
     std::string file;  // where the bind is
     uint32_t line = 0;

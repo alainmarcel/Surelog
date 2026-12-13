@@ -548,6 +548,10 @@ bool ErrorDefinition::init() {
   rec(ELAB_NO_GENERIC_ACTUAL, ERROR, ELAB, "No actual for generic %s");
   rec(ELAB_UNCONSTRAINED_TOP_PORT, ERROR, ELAB,
       "Entity cannot be at the top of a design: %s");
+  rec(ELAB_UNMATCHED_BIND_INSTANCE, WARNING, ELAB,
+      "Bind target instance does not match any instance: \"%s\"");
+  rec(ELAB_UNDEFINED_LIBRARY_PACKAGE, WARNING, ELAB,
+      "Undefined imported package of a library no source provides: \"%s\"");
   rec(ELAB_SYSTEM_FATAL, FATAL, ELAB, "Fatal elaboration %s");
   rec(ELAB_SYSTEM_ERROR, ERROR, ELAB, "Elaboration error %s");
   rec(ELAB_SYSTEM_WARNING, WARNING, ELAB, "Elaboration warning %s");

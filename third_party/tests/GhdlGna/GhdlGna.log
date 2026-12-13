@@ -5413,9 +5413,10 @@ Processing: -cd gna/issue1486 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1490 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ent.vhdl -l ent.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1490/ent.vhdl:3:4: Undefined imported package: "work.ent".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1493 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test.vhdl -l test.vhdl.log
@@ -6955,17 +6956,19 @@ Processing: -cd gna/issue2026 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 Processing: -cd gna/issue2031 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm -map ../issue2031.bugtests.map entity.vhdl -l entity.vhdl.log
 [INF:PP0122] Preprocessing source file "${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2031.bugtests.map".
 [INF:PP0122] Preprocessing source file "${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2031.bugtests.map".
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2031/testbench.vhdl:2:4: Undefined imported package: "bugtests.abc".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2031 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm -map ../issue2031.bugtests.map entity.vhdl testbench.vhdl -l testbench.vhdl.log
 [INF:PP0122] Preprocessing source file "${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2031.bugtests.map".
 [INF:PP0122] Preprocessing source file "${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2031.bugtests.map".
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2031/testbench.vhdl:2:4: Undefined imported package: "bugtests.abc".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2038 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm -map ../issue2038.modulation_lib.map generic_stack_pkg.vhdl -l generic_stack_pkg.vhdl.log
@@ -7015,9 +7018,10 @@ Processing: -cd gna/issue204 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2048 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm icache.vhdl -l icache.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2048/icache.vhdl:2:4: Undefined imported package: "ieee.all".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2048 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm icache2.vhdl -l icache2.vhdl.log
@@ -17134,9 +17138,10 @@ Processing: -cd gna/issue521 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue521 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tieee.vhdl -l tieee.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue521/tieee.vhdl:2:4: Undefined imported package: "ieee.pkg".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue521 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tieee2.vhdl -l tieee2.vhdl.log
@@ -19484,10 +19489,12 @@ Processing: -cd gna/sr3028 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/sr3060 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm integer_class.vhdl -l integer_class.vhdl.log
+[WRN:EL0561] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/sr3060/integer_class.vhdl:19:6: Undefined imported package of a library no source provides: "vfp.std_verification".
+[WRN:EL0561] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/sr3060/integer_class.vhdl:20:6: Undefined imported package of a library no source provides: "vfp.integer_class".
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 0
+[WARNING] : 2
 [   NOTE] : 0
 Processing: -cd gna/sr3217 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tests.vhd -l tests.vhd.log
 [  FATAL] : 0
@@ -20520,6 +20527,6 @@ Processing: -cd gna/ticket98 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 Processed 3203 tests.
 [  FATAL] : 0
 [ SYNTAX] : 542
-[  ERROR] : 148
-[WARNING] : 45
+[  ERROR] : 153
+[WARNING] : 47
 [   NOTE] : 0

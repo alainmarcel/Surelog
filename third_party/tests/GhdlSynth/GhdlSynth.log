@@ -3532,9 +3532,10 @@ Processing: -cd synth/issue1076 -parse -nocache -nobuiltin -nonote -noinfo -elab
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd synth/issue1076 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ent3.vhdl -l ent3.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue1076/ent3.vhdl:5:5: Undefined imported package: "work.ext_comp".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd synth/issue1076 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ent.vhdl tb_ent.vhdl -l tb_ent.vhdl.log
@@ -6528,9 +6529,10 @@ Processing: -cd synth/issue2054 -parse -nocache -nobuiltin -nonote -noinfo -elab
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd synth/issue2062 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm fxt.vhdl -l fxt.vhdl.log
+[ERR:EL0528] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue2062/fxt.vhdl:5:4: Undefined imported package: "work.fixed_pkg".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 0
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd synth/issue2062 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm fxt2.vhdl -l fxt2.vhdl.log
@@ -13321,6 +13323,6 @@ Processing: -cd synth/warn01 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 Processed 2198 tests.
 [  FATAL] : 0
 [ SYNTAX] : 17
-[  ERROR] : 21
+[  ERROR] : 23
 [WARNING] : 40
 [   NOTE] : 0

@@ -3690,8 +3690,12 @@ void CompileHelper::compileBindStmt(DesignComponent* component,
   const std::string_view targetName = fC->SymName(Target_scope);
   NodeId Bind_instantiation = fC->Sibling(Target_scope);
   NodeId Instance_target;
-  if (fC->Type(Bind_instantiation) == VObjectType::slStringConst) {
-    Instance_target = Bind_instantiation;
+  // bind_target_instance_list: <name> <constant_bit_select> {, ...}.  The
+  // first is the instance the bind is into; a target onto a VHDL entity
+  // reads them all (UhdmWriter).
+  while (Bind_instantiation &&
+         fC->Type(Bind_instantiation) == VObjectType::slStringConst) {
+    if (!Instance_target) Instance_target = Bind_instantiation;
     NodeId Constant_bit_select = fC->Sibling(Bind_instantiation);
     Bind_instantiation = fC->Sibling(Constant_bit_select);
   }

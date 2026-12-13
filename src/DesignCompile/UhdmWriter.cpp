@@ -4984,14 +4984,207 @@ void UhdmWriter::writeInstance(ModuleDefinition* mod, ModuleInstance* instance,
   }
 }
 
+// The bits of a constant SystemVerilog value, MSB first, `size` of them:
+// false when one is not 0 or 1, or the value has no UHDM spelling.
+static bool svBitsOf(Value* v, std::string& bits) {
+  if (v == nullptr || !v->isValid()) return false;
+  const std::string u = v->uhdmValue();
+  const size_t colon = u.find(':');
+  if (colon == std::string::npos) return false;
+  const std::string kind = u.substr(0, colon);
+  const std::string digits = u.substr(colon + 1);
+  bits.clear();
+  if (kind == "BIN") {
+    bits = digits;
+  } else if (kind == "HEX" || kind == "OCT") {
+    const int per = kind == "HEX" ? 4 : 3;
+    for (char ch : digits) {
+      int d = 0;
+      if (ch >= '0' && ch <= '9')
+        d = ch - '0';
+      else if (ch >= 'a' && ch <= 'f')
+        d = ch - 'a' + 10;
+      else if (ch >= 'A' && ch <= 'F')
+        d = ch - 'A' + 10;
+      else
+        return false;
+      for (int k = per - 1; k >= 0; k--) bits += ((d >> k) & 1) ? '1' : '0';
+    }
+  } else if (kind == "UINT" || kind == "INT") {
+    const uint64_t x =
+        kind == "UINT"
+            ? std::strtoull(digits.c_str(), nullptr, 10)
+            : static_cast<uint64_t>(std::strtoll(digits.c_str(), nullptr, 10));
+    for (int k = 63; k >= 0; k--) bits += ((x >> k) & 1) ? '1' : '0';
+  } else {
+    return false;
+  }
+  if (bits.find_first_not_of("01") != std::string::npos) return false;
+  int32_t size = v->getSize();
+  if (size <= 0) size = kind == "UINT" || kind == "INT" ? 32 : bits.size();
+  const size_t n = static_cast<size_t>(size);
+  if (bits.size() > n)
+    bits = bits.substr(bits.size() - n);
+  else
+    bits.insert(
+        0, n - bits.size(),
+        kind == "INT" && !bits.empty() && bits.front() == '1' ? '1' : '0');
+  return true;
+}
+
+// A SystemVerilog identifier as VHDL spells it: an escaped one, `\a.b `,
+// is the extended identifier `\a.b\`.
+static std::string vhdlIdOf(std::string_view id) {
+  if (id.empty() || id.front() != '\\') return std::string(id);
+  std::string_view body = id.substr(1);
+  while (!body.empty() && body.back() == ' ') body.remove_suffix(1);
+  std::string out = "\\";
+  for (char ch : body) {
+    out += ch;
+    if (ch == '\\') out += '\\';
+  }
+  return out + "\\";
+}
+
+// The VHDL spelling of the actual `x` of a bind onto a VHDL entity, read in
+// the entity's scope: a name, a bit or a part select of it (constant
+// bounds), a field of a record, a concatenation, or a constant.  An index
+// is an integer, a constant operand a bit or a bit string.  False when `x`
+// is anything else.
+static bool vhdlActualOf(const FileContent* fC, NodeId x,
+                         ExprBuilder& exprBuilder, bool index,
+                         std::string& out) {
+  if (!x) return false;
+  const VObjectType t = fC->Type(x);
+  if (t != VObjectType::paExpression &&
+      t != VObjectType::paConstant_expression &&
+      t != VObjectType::paMintypmax_expression)
+    return false;
+  NodeId c = fC->Child(x);
+  if (c && !fC->Sibling(c) &&
+      fC->Type(c) == VObjectType::paMintypmax_expression)
+    return vhdlActualOf(fC, c, exprBuilder, index, out);
+  NodeId prim = (c && !fC->Sibling(c) &&
+                 (fC->Type(c) == VObjectType::paPrimary ||
+                  fC->Type(c) == VObjectType::paConstant_primary))
+                    ? fC->Child(c)
+                    : NodeId();
+  const VObjectType pt = prim ? fC->Type(prim) : VObjectType::sl_INVALID_;
+  if (pt == VObjectType::paPrimary_literal) {
+    NodeId lit = fC->Child(prim);
+    if (lit && fC->Type(lit) == VObjectType::slStringConst) {
+      out = vhdlIdOf(fC->SymName(lit));
+      return true;
+    }
+  } else if (pt == VObjectType::paConcatenation) {
+    if (index) return false;
+    std::string all;
+    for (NodeId e = fC->Child(prim); e; e = fC->Sibling(e)) {
+      std::string one;
+      if (!vhdlActualOf(fC, e, exprBuilder, false, one)) return false;
+      all += all.empty() ? one : StrCat(" & ", one);
+    }
+    if (all.empty()) return false;
+    out = StrCat("(", all, ")");
+    return true;
+  } else if (pt == VObjectType::paComplex_func_call) {
+    // name {. field} select: the select applies to the last name.
+    std::string name;
+    NodeId n = fC->Child(prim);
+    for (; n && fC->Type(n) == VObjectType::slStringConst; n = fC->Sibling(n))
+      name += name.empty() ? vhdlIdOf(fC->SymName(n))
+                           : StrCat(".", vhdlIdOf(fC->SymName(n)));
+    if (name.empty()) return false;
+    if (n && fC->Type(n) == VObjectType::paSelect) {
+      if (fC->Sibling(n)) return false;
+      for (NodeId sel = fC->Child(n); sel; sel = fC->Sibling(sel)) {
+        if (fC->Type(sel) == VObjectType::paBit_select) {
+          for (NodeId i = fC->Child(sel); i; i = fC->Sibling(i)) {
+            std::string idx;
+            if (!vhdlActualOf(fC, i, exprBuilder, true, idx)) return false;
+            name += StrCat("(", idx, ")");
+          }
+        } else if (fC->Type(sel) == VObjectType::paPart_select_range) {
+          NodeId range = fC->Child(sel);
+          if (!range || fC->Type(range) != VObjectType::paConstant_range)
+            return false;  // +: and -:
+          NodeId l = fC->Child(range);
+          NodeId r = l ? fC->Sibling(l) : NodeId();
+          Value* lv = exprBuilder.evalExpr(fC, l, nullptr, true);
+          Value* rv = r ? exprBuilder.evalExpr(fC, r, nullptr, true) : nullptr;
+          if (lv == nullptr || rv == nullptr || !lv->isValid() ||
+              !rv->isValid())
+            return false;
+          const int64_t li = static_cast<int64_t>(lv->getValueUL());
+          const int64_t ri = static_cast<int64_t>(rv->getValueUL());
+          name += StrCat("(", li, li >= ri ? " downto " : " to ", ri, ")");
+        } else {
+          return false;
+        }
+      }
+    } else if (n) {
+      return false;
+    }
+    out = name;
+    return true;
+  }
+  if (pt != VObjectType::paPrimary_literal && pt != VObjectType::sl_INVALID_)
+    return false;  // a call, a cast, ...
+  if (pt == VObjectType::paPrimary_literal && !index) {
+    // 1'b0, 1'b1: no value of the expression builder.
+    switch (fC->Type(fC->Child(prim))) {
+      case VObjectType::paNumber_1Tickb0:
+      case VObjectType::paNumber_1TickB0:
+        out = "'0'";
+        return true;
+      case VObjectType::paNumber_1Tickb1:
+      case VObjectType::paNumber_1TickB1:
+        out = "'1'";
+        return true;
+      default:
+        break;
+    }
+  }
+  // A constant: a literal, or an operation of constants.
+  Value* v = exprBuilder.evalExpr(fC, x, nullptr, true);
+  if (v == nullptr || !v->isValid()) return false;
+  if (index) {
+    out = v->uhdmValue().rfind("INT:", 0) == 0
+              ? std::to_string(static_cast<int64_t>(v->getValueUL()))
+              : std::to_string(v->getValueUL());
+    return true;
+  }
+  std::string bits;
+  if (!svBitsOf(v, bits)) return false;
+  out = bits.size() == 1 ? StrCat("'", bits, "'") : StrCat("b\"", bits, "\"");
+  return true;
+}
+
 // A bind directive onto a VHDL entity, for the VHDL builder: the bound
-// module, its parameter values as SystemVerilog literals, and its
-// connections by name.
+// module, the instances it is bound into, its parameter values as
+// SystemVerilog literals, and its connections as VHDL expressions.
 static VhdlUhdmBuilder::SvBind svBindOf(const BindStmt* bind,
                                         ExprBuilder& exprBuilder) {
   VhdlUhdmBuilder::SvBind b;
   const FileContent* fC = bind->getFileContent();
   b.target = fC->SymName(bind->getTargetModId());
+  // bind <entity> : <name> <constant_bit_select> {, ...}
+  for (NodeId n = fC->Sibling(bind->getTargetModId());
+       n && fC->Type(n) == VObjectType::slStringConst; n = fC->Sibling(n)) {
+    std::string inst(fC->SymName(n));
+    NodeId sel = fC->Sibling(n);
+    if (sel && fC->Type(sel) == VObjectType::paConstant_bit_select) {
+      for (NodeId i = fC->Child(sel); i; i = fC->Sibling(i)) {
+        std::string idx;
+        if (vhdlActualOf(fC, i, exprBuilder, true, idx))
+          inst += StrCat("(", idx, ")");
+        else
+          b.unsupportedPort = true;
+      }
+      n = sel;
+    }
+    b.instances.push_back(std::move(inst));
+  }
   b.module = fC->SymName(bind->getBindId());
   b.name = fC->SymName(bind->getInstanceId());
   b.file = FileSystem::getInstance()->toPath(fC->getFileId(bind->getStmtId()));
@@ -5027,50 +5220,46 @@ static VhdlUhdmBuilder::SvBind svBindOf(const BindStmt* bind,
       if (!list || fC->Type(list) != VObjectType::paList_of_port_connections)
         continue;
       for (NodeId pc = fC->Child(list); pc; pc = fC->Sibling(pc)) {
+        VhdlUhdmBuilder::SvBindPort port;
+        port.line = fC->Line(pc);
+        port.column = fC->Column(pc);
         const bool ordered =
             fC->Type(pc) == VObjectType::paOrdered_port_connection;
         NodeId formalId = fC->Child(pc);
         if (formalId && fC->Type(formalId) == VObjectType::paDOTSTAR) {
-          b.ports.emplace_back("*", "");
+          port.formal = "*";
+          b.ports.push_back(std::move(port));
           continue;
         }
-        std::string formal;
         NodeId x = formalId;
         if (!ordered) {
           if (!formalId) continue;
-          formal = fC->SymName(formalId);
+          port.formal = fC->SymName(formalId);
           x = fC->Sibling(formalId);
           if (x && fC->Type(x) == VObjectType::paOPEN_PARENS) {
             x = fC->Sibling(x);
             if (x && fC->Type(x) == VObjectType::paCLOSE_PARENS) {
-              b.ports.emplace_back(formal, "");  // .p(): open
+              b.ports.push_back(std::move(port));  // .p(): open
               continue;
             }
           } else if (!x) {
-            b.ports.emplace_back(formal, formal);  // .p: implicit
+            port.actual = vhdlIdOf(port.formal);  // .p: implicit
+            b.ports.push_back(std::move(port));
             continue;
           }
         }
         while (x && fC->Type(x) == VObjectType::paAttribute_instance)
           x = fC->Sibling(x);
-        if (!x) {
-          b.ports.emplace_back(formal, "");
-          continue;
+        if (x) {
+          port.line = fC->Line(x);
+          port.column = fC->Column(x);
+          if (!vhdlActualOf(fC, x, exprBuilder, false, port.actual)) {
+            // Reported; the port is left open, keeping the positions.
+            b.unsupportedPort = true;
+            port.actual.clear();
+          }
         }
-        // Only a name: Expression > Primary > Primary_literal > name.
-        NodeId primary = fC->Child(x);
-        NodeId literal = primary ? fC->Child(primary) : NodeId();
-        NodeId name = literal ? fC->Child(literal) : NodeId();
-        if (fC->Type(x) == VObjectType::paExpression && primary &&
-            !fC->Sibling(primary) &&
-            fC->Type(primary) == VObjectType::paPrimary &&
-            fC->Type(literal) == VObjectType::paPrimary_literal && name &&
-            fC->Type(name) == VObjectType::slStringConst &&
-            !fC->Sibling(name)) {
-          b.ports.emplace_back(formal, std::string(fC->SymName(name)));
-        } else {
-          b.unsupportedPort = true;
-        }
+        b.ports.push_back(std::move(port));
       }
     }
   }
@@ -5503,7 +5692,7 @@ vpiHandle UhdmWriter::write(PathId uhdmFileId) {
       {
         std::vector<VhdlUhdmBuilder::SvBind> binds;
         for (const auto& [target, bind] : m_design->getBindMap())
-          if (compiler->isVhdlEntity(target) && !bind->getTargetInstId())
+          if (compiler->isVhdlEntity(target))
             binds.push_back(svBindOf(bind, exprBuilder));
         vhdl.setSvBinds(std::move(binds));
       }

@@ -1423,6 +1423,386 @@ endmodule
   }
 }
 
+TEST(VhdlUhdmBuilder, MixedBindOntoVhdlInstances) {
+  // bind <entity>: <instances> (IEEE 1800 23.11): the checker is added to
+  // the named instances of the entity only, at any depth; a name no
+  // instance has is reported.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"vleaf.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity vleaf is
+  port (a : in std_logic_vector(7 downto 0);
+        y : out std_logic_vector(7 downto 0));
+end entity;
+architecture rtl of vleaf is
+begin
+  y <= not a;
+end architecture;
+)"},
+                                                            {"top.sv", R"(
+module a_chk (input logic [7:0] a, y);
+endmodule
+bind vleaf: u_v, u_l, u_none a_chk chk (.a(a), .y(y));
+module smid (input logic [7:0] a, output logic [7:0] y, z);
+  vleaf u_l (.a(a), .y(y));
+  vleaf u_k (.a(a), .y(z));
+endmodule
+module top (input logic [7:0] a, output logic [7:0] y, z, w, x);
+  vleaf u_v (.a(a), .y(y));
+  vleaf u_w (.a(a), .y(z));
+  smid u_m (.a(a), .y(w), .z(x));
+endmodule
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  const std::vector<std::string> unmatched =
+      d.reports(ErrorDefinition::ELAB_UNMATCHED_BIND_INSTANCE);
+  ASSERT_EQ(unmatched.size(), 1);
+  EXPECT_NE(unmatched[0].find("vleaf:u_none"), std::string::npos);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* top = d.get()->TopModules()->at(0);
+  const module_inst* m = findNamed<module_inst>(top->Modules(), "u_m");
+  ASSERT_NE(m, nullptr);
+  // Bound into u_v and u_m.u_l, not into u_w nor u_m.u_k.
+  for (const auto& [v, bound] :
+       std::vector<std::pair<const module_inst*, bool>>{
+           {findNamed<module_inst>(top->Modules(), "u_v"), true},
+           {findNamed<module_inst>(top->Modules(), "u_w"), false},
+           {findNamed<module_inst>(m->Modules(), "u_l"), true},
+           {findNamed<module_inst>(m->Modules(), "u_k"), false}}) {
+    ASSERT_NE(v, nullptr);
+    const module_inst* chk = findNamed<module_inst>(v->Modules(), "chk");
+    EXPECT_EQ(chk != nullptr, bound) << v->VpiFullName();
+    if (chk == nullptr) continue;
+    EXPECT_EQ(chk->VpiDefName(), "work@a_chk");
+    EXPECT_EQ(chk->VpiFullName(), StrCat(v->VpiFullName(), ".chk"));
+  }
+}
+
+TEST(VhdlUhdmBuilder, MixedBindActualsInEntityScope) {
+  // The actuals of a bind onto a VHDL entity that are not names, read in
+  // the entity's scope: a bit and a part select of a signal, a field of a
+  // record, a bit of that field, a concatenation, literals and a constant.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"vleaf.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity vleaf is
+  port (a : in std_logic_vector(7 downto 0);
+        y : out std_logic_vector(7 downto 0));
+end entity;
+architecture rtl of vleaf is
+  type rec_t is record
+    f : std_logic_vector(3 downto 0);
+    g : std_logic;
+  end record;
+  constant C : std_logic_vector(3 downto 0) := "1010";
+  signal t : std_logic_vector(7 downto 0);
+  signal r : rec_t;
+begin
+  t <= not a;
+  r.f <= a(3 downto 0);
+  r.g <= a(7);
+  y <= t;
+end architecture;
+)"},
+                                                            {"top.sv", R"(
+module e_chk (input logic b, input logic [3:0] lo, f, input logic fb,
+              input logic [8:0] cat, input logic [3:0] k, input logic one,
+              input logic [3:0] c);
+endmodule
+bind vleaf e_chk chk (.b(t[3]), .lo(a[3:0]), .f(r.f), .fb(r.f[1]),
+                      .cat({t, r.g}), .k(4'h5), .one(1'b1), .c(C));
+module top (input logic [7:0] a, output logic [7:0] y);
+  vleaf u_v (.a(a), .y(y));
+endmodule
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* v =
+      findNamed<module_inst>(d.get()->TopModules()->at(0)->Modules(), "u_v");
+  ASSERT_NE(v, nullptr);
+  const module_inst* chk = findNamed<module_inst>(v->Modules(), "chk");
+  ASSERT_NE(chk, nullptr);
+  ASSERT_NE(chk->Ports(), nullptr);
+  auto conn = [&](std::string_view name) -> const any* {
+    for (const port* p : *chk->Ports())
+      if (p->VpiName() == name) return p->High_conn();
+    return nullptr;
+  };
+  auto objectOf = [&](const any* x) -> std::string {
+    const ref_obj* r = any_cast<const ref_obj*>(x);
+    return (r && r->Actual_group()) ? std::string(r->Actual_group()->VpiName())
+                                    : std::string();
+  };
+  const bit_select* b = any_cast<const bit_select*>(conn("b"));
+  ASSERT_NE(b, nullptr);
+  EXPECT_EQ(b->VpiName(), "t");
+  ASSERT_NE(b->Actual_group(), nullptr);
+  EXPECT_EQ(any_cast<const nets*>(b->Actual_group())->VpiFullName(),
+            "work@top.u_v.t");
+  EXPECT_EQ(constValue(b->VpiIndex()), 3);
+  const part_select* lo = any_cast<const part_select*>(conn("lo"));
+  ASSERT_NE(lo, nullptr);
+  EXPECT_EQ(lo->VpiName(), "a");
+  EXPECT_EQ(constValue(lo->Left_range()), 3);
+  EXPECT_EQ(constValue(lo->Right_range()), 0);
+  const hier_path* f = any_cast<const hier_path*>(conn("f"));
+  ASSERT_NE(f, nullptr);
+  ASSERT_EQ(f->Path_elems()->size(), 2);
+  EXPECT_EQ(objectOf(f->Path_elems()->at(0)), "r");
+  EXPECT_EQ(f->Path_elems()->at(1)->VpiName(), "f");
+  const hier_path* fb = any_cast<const hier_path*>(conn("fb"));
+  ASSERT_NE(fb, nullptr);
+  ASSERT_EQ(fb->Path_elems()->size(), 2);
+  const bit_select* fbs = any_cast<const bit_select*>(fb->Path_elems()->at(1));
+  ASSERT_NE(fbs, nullptr);
+  EXPECT_EQ(fbs->VpiName(), "f");
+  EXPECT_EQ(constValue(fbs->VpiIndex()), 1);
+  const operation* cat = any_cast<const operation*>(conn("cat"));
+  ASSERT_NE(cat, nullptr);
+  EXPECT_EQ(cat->VpiOpType(), vpiConcatOp);
+  ASSERT_EQ(cat->Operands()->size(), 2);
+  EXPECT_EQ(objectOf(cat->Operands()->at(0)), "t");
+  EXPECT_EQ(any_cast<const hier_path*>(cat->Operands()->at(1))->VpiName(),
+            "r.g");
+  const constant* k = any_cast<const constant*>(conn("k"));
+  ASSERT_NE(k, nullptr);
+  EXPECT_EQ(k->VpiValue(), "BIN:0101");
+  EXPECT_EQ(k->VpiSize(), 4);
+  const constant* one = any_cast<const constant*>(conn("one"));
+  ASSERT_NE(one, nullptr);
+  EXPECT_EQ(one->VpiValue(), "BIN:1");
+  EXPECT_EQ(objectOf(conn("c")), "c");
+}
+
+TEST(VhdlUhdmBuilder, DirectInstanceOfSvModuleByExtendedId) {
+  // `entity work.\AluMid\` designates the SystemVerilog module of exactly
+  // that name, as the component form does: never another module of the
+  // same name in another case, which SystemVerilog elaboration found for
+  // the request without case.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"sv.sv", R"(
+module AluMid #(parameter int W = 4) (input logic [W-1:0] a,
+                                      output logic [W-1:0] y);
+  assign y = ~a;
+endmodule
+module alumid (input logic [5:0] a, output logic [5:0] y);
+  assign y = a;
+endmodule
+)"},
+                                                            {"top.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity top is
+  port (a : in std_logic_vector(5 downto 0);
+        y1, y2, y3 : out std_logic_vector(5 downto 0));
+end entity;
+architecture rtl of top is
+begin
+  u1 : entity work.\AluMid\ generic map (W => 6) port map (a => a, y => y1);
+  u2 : entity work.\alumid\ port map (a => a, y => y2);
+  u3 : entity work.\ALUMID\ port map (a => a, y => y3);
+end architecture;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.reports(ErrorDefinition::ELAB_NO_MODULE_DEFINITION),
+            std::vector<std::string>{"work.\\ALUMID\\"});
+  const module_inst* top = nullptr;
+  for (const module_inst* m : *d.get()->TopModules())
+    if (m->VpiName() == "work@top") top = m;
+  ASSERT_NE(top, nullptr);
+  const module_inst* u1 = findNamed<module_inst>(top->Modules(), "u1");
+  ASSERT_NE(u1, nullptr);
+  EXPECT_EQ(u1->VpiDefName(), "work@AluMid");
+  EXPECT_EQ(paramValue(u1, "W"), 6);
+  ASSERT_NE(u1->Ports(), nullptr);
+  EXPECT_EQ(u1->Ports()->size(), 2);
+  const module_inst* u2 = findNamed<module_inst>(top->Modules(), "u2");
+  ASSERT_NE(u2, nullptr);
+  EXPECT_EQ(u2->VpiDefName(), "work@alumid");
+  const module_inst* u3 = findNamed<module_inst>(top->Modules(), "u3");
+  if (u3 != nullptr) {
+    EXPECT_NE(u3->VpiDefName(), "work@AluMid");
+    EXPECT_NE(u3->VpiDefName(), "work@alumid");
+  }
+}
+
+TEST(VhdlUhdmBuilder, BindingPortMapToSvModule) {
+  // A binding indication with a port map to a SystemVerilog module (LRM
+  // 7.3.2.2): the map associates the module's ports with the component's,
+  // which the instance associates with its actuals.  A module port given a
+  // value takes it; one left out, or open, is unconnected, and so is a
+  // component port the map does not name.  It was reported unsupported.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"sv.sv", R"(
+module sv_mod #(parameter int W = 4)
+  (input logic [W-1:0] x, input logic [W-1:0] k, input logic en,
+   output logic [W-1:0] y, output logic [W-1:0] z);
+  assign y = en ? x + k : x;
+  assign z = ~x;
+endmodule
+)"},
+                                                            {"top.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity top is
+  port (a : in std_logic_vector(7 downto 0);
+        b, c : out std_logic_vector(7 downto 0);
+        e : out std_logic_vector(3 downto 0));
+end entity;
+architecture rtl of top is
+  component comp is
+    generic (n : integer := 8);
+    port (i : in std_logic_vector(7 downto 0);
+          o, o2 : out std_logic_vector(7 downto 0));
+  end component;
+  component comp2 is
+    port (i : in std_logic_vector(3 downto 0);
+          o : out std_logic_vector(3 downto 0));
+  end component;
+  for w : comp2 use entity work.sv_mod port map (x => i, z => o);
+begin
+  u : comp port map (i => a, o => b, o2 => c);
+  v : comp port map (a, c, open);
+  w : comp2 port map (i => a(3 downto 0), o => e);
+end architecture;
+configuration cfg of top is
+  for rtl
+    for u : comp use entity work.sv_mod generic map (W => n)
+      port map (x => i, y => o, k => x"05", en => '1', z => open);
+    end for;
+    for v : comp use entity work.sv_mod generic map (W => n)
+      port map (y => o, x => i, en => '0');
+    end for;
+  end for;
+end configuration;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  EXPECT_TRUE(d.reports(ErrorDefinition::UHDM_UNSUPPORTED_STMT).empty());
+  const module_inst* top = nullptr;
+  for (const module_inst* m : *d.get()->TopModules())
+    if (m->VpiName() == "work@top") top = m;
+  ASSERT_NE(top, nullptr);
+  // Each port's high connection: the actual's name, its constant value, or
+  // "-" for none.  (The port map of w's binding is a configuration
+  // specification's, and with no generic map of its own.)
+  auto conns = [&](std::string_view inst) {
+    std::map<std::string, std::string> out;
+    const module_inst* m = findNamed<module_inst>(top->Modules(), inst);
+    if (m == nullptr || m->Ports() == nullptr) return out;
+    for (const port* p : *m->Ports()) {
+      const any* hc = p->High_conn();
+      std::string v = "-";
+      if (const ref_obj* r = any_cast<const ref_obj*>(hc))
+        v = std::string(r->VpiName());
+      else if (const constant* c = any_cast<const constant*>(hc))
+        v = std::string(c->VpiValue());
+      else if (hc != nullptr)
+        v = "?";
+      out[std::string(p->VpiName())] = v;
+    }
+    return out;
+  };
+  using M = std::map<std::string, std::string>;
+  EXPECT_EQ(conns("u"), (M{{"x", "a"},
+                           {"k", "BIN:00000101"},
+                           {"en", "BIN:1"},
+                           {"y", "b"},
+                           {"z", "-"}}));
+  EXPECT_EQ(
+      conns("v"),
+      (M{{"x", "a"}, {"k", "-"}, {"en", "BIN:0"}, {"y", "c"}, {"z", "-"}}));
+  EXPECT_EQ(conns("w"),
+            (M{{"x", "a"}, {"k", "-"}, {"en", "-"}, {"y", "-"}, {"z", "e"}}));
+  EXPECT_EQ(paramValue(findNamed<module_inst>(top->Modules(), "u"), "W"), 8);
+  EXPECT_EQ(paramValue(findNamed<module_inst>(top->Modules(), "v"), "W"), 8);
+  EXPECT_EQ(paramValue(findNamed<module_inst>(top->Modules(), "w"), "W"), 4);
+}
+
+TEST(VhdlUhdmBuilder, UseClauseOfUnknownPackage) {
+  // A use clause whose prefix denotes no library unit is an error (LRM
+  // 12.4): it was ignored, and a name the package was meant to supply
+  // failed later or bound to something else.  A VHDL package, a
+  // SystemVerilog package, an IEEE or std package, an instance of a generic
+  // package, `use lib.all`, and `use work.u` of an entity, a configuration
+  // or a context are all units; so is a standard unit of ieee or std that
+  // is not precompiled.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"mylib/q.vhd", R"(
+package q is
+  constant D : integer := 2;
+end package;
+)"},
+                                                            {"svp.sv", R"(
+package svp;
+  parameter int K = 3;
+endpackage
+)"},
+                                                            {"top.vhd", R"(
+package p is
+  constant C : integer := 1;
+end package;
+package gen is
+  generic (width : natural);
+  constant W : natural := width;
+end package;
+package gi is new work.gen generic map (width => 4);
+context ctx is
+  library ieee;
+  use ieee.std_logic_1164.all;
+end context;
+entity leaf is
+  port (a : in bit; y : out bit);
+end entity;
+architecture rtl of leaf is begin y <= a; end architecture;
+configuration leaf_cfg of leaf is
+  for rtl end for;
+end configuration;
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+use std.textio.all;
+use std.env.all;
+use ieee.vital_timing.all;
+use work.all;
+use work.p.all;
+use work.p.C;
+use work.gi.all;
+use work.svp.all;
+use work.leaf;
+use work.leaf_cfg;
+use work.ctx;
+use work.no_such_pkg.all;
+use work.nothing;
+use ieee.no_pkg.all;
+library mylib;
+use mylib.q.all;
+use mylib.nope.all;
+library vendor;
+use vendor.vcomponents.all;
+entity top is
+  port (a : in std_logic; y : out std_logic);
+end entity;
+architecture rtl of top is
+begin
+  y <= a;
+end architecture;
+)"}},
+      "library mylib mylib/*.vhd;\n");
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.reports(ErrorDefinition::ELAB_UNDEFINED_PACKAGE),
+            (std::vector<std::string>{"work.no_such_pkg", "work.nothing",
+                                      "mylib.nope"}));
+  // A library no source provides a unit of: its sources are elsewhere.
+  // (ieee is not precompiled here.)
+  EXPECT_EQ(d.reports(ErrorDefinition::ELAB_UNDEFINED_LIBRARY_PACKAGE),
+            (std::vector<std::string>{"ieee.no_pkg", "vendor.vcomponents"}));
+}
+
 TEST(VhdlUhdmBuilder, MixedExtendedIdentifiers) {
   // VHDL names SystemVerilog modules, ports and parameters by extended
   // identifiers, which designate them exactly: a mixed-case name, an
@@ -1552,6 +1932,176 @@ endmodule
   ASSERT_EQ(st->Members()->size(), 2);
   EXPECT_EQ(st->Members()->at(0)->VpiName(), "op");
   EXPECT_EQ(st->Members()->at(1)->VpiName(), "a");
+}
+
+TEST(VhdlUhdmBuilder, MixedSvImportsVhdlPackageTypes) {
+  // The VHDL package SystemVerilog imports mirrors an enumeration, arrays of
+  // vectors and of records (unpacked), a ranged subtype, boolean, natural
+  // and positive constants, and constants whose values elaboration folds: a
+  // call of a function of the package, and aggregates.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"vpkg.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+package cfg_pkg is
+  type state_t is (IDLE, RUN, DONE);
+  subtype byte_t is std_logic_vector(7 downto 0);
+  type bytes_t is array (0 to 3) of byte_t;
+  type rec_t is record
+    a : std_logic_vector(3 downto 0);
+    b : std_logic;
+  end record;
+  type recs_t is array (0 to 1) of rec_t;
+  subtype small_t is integer range 0 to 15;
+  constant EN : boolean := true;
+  constant N : natural := 5;
+  constant P : positive := 3;
+  constant S : small_t := 9;
+  constant ST : state_t := DONE;
+  function f(x : integer) return integer;
+  constant FW : integer := f(4);
+  constant AG : std_logic_vector(7 downto 0) := (7 => '1', 0 => '1',
+                                                 others => '0');
+  constant TB : bytes_t := (x"01", x"02", x"03", x"04");
+  constant TR : recs_t := ((x"5", '1'), (x"a", '0'));
+end package;
+package body cfg_pkg is
+  function f(x : integer) return integer is
+  begin
+    return x * 3;
+  end function;
+end package body;
+)"},
+                                                            {"top.sv", R"(
+import cfg_pkg::*;
+module top (input logic [7:0] a, output logic [7:0] y);
+  state_t s;
+  bytes_t b;
+  recs_t r;
+  small_t k;
+  localparam int VEN = EN;
+  localparam int VN = N;
+  localparam int VP = P;
+  localparam int VS = S;
+  localparam int VST = ST;
+  localparam int VDONE = DONE;
+  localparam int VFW = FW;
+  localparam int VAG = AG;
+  localparam int VTB = TB[1];
+  localparam int VTR = TR[1].a;
+  assign s = RUN;
+  assign y = a;
+endmodule
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* top = d.get()->TopModules()->at(0);
+  EXPECT_EQ(paramValue(top, "VEN"), 1);
+  EXPECT_EQ(paramValue(top, "VN"), 5);
+  EXPECT_EQ(paramValue(top, "VP"), 3);
+  EXPECT_EQ(paramValue(top, "VS"), 9);
+  EXPECT_EQ(paramValue(top, "VST"), 2);
+  EXPECT_EQ(paramValue(top, "VDONE"), 2);
+  EXPECT_EQ(paramValue(top, "VFW"), 12);
+  // Vectors are binary constants.
+  auto bits = [&](std::string_view name) -> std::string {
+    for (const param_assign* pa : *top->Param_assigns())
+      if (pa->Lhs()->VpiName() == name)
+        if (const constant* c = any_cast<const constant*>(pa->Rhs()))
+          return std::string(c->VpiValue());
+    return "";
+  };
+  EXPECT_EQ(bits("VAG"), "BIN:10000001");
+  EXPECT_EQ(bits("VTB"), "BIN:00000010");
+  EXPECT_EQ(bits("VTR"), "BIN:1010");
+  // The type of a variable or a net, by how the model declares it.
+  auto typeOf = [&](std::string_view name) -> const typespec* {
+    const ref_typespec* rts = nullptr;
+    if (top->Variables())
+      for (const variables* v : *top->Variables())
+        if (v->VpiName() == name) rts = v->Typespec();
+    if (top->Nets())
+      for (const nets* n : *top->Nets())
+        if (n->VpiName() == name) rts = n->Typespec();
+    if (top->Array_nets())
+      for (const array_net* n : *top->Array_nets())
+        if (n->VpiName() == name) rts = n->Typespec();
+    return rts ? rts->Actual_typespec() : nullptr;
+  };
+  const enum_typespec* et = any_cast<const enum_typespec*>(typeOf("s"));
+  ASSERT_NE(et, nullptr);
+  ASSERT_NE(et->Enum_consts(), nullptr);
+  ASSERT_EQ(et->Enum_consts()->size(), 3);
+  // Spelled as SystemVerilog spells them; IDLE, which it does not name,
+  // as VHDL does.
+  EXPECT_EQ(et->Enum_consts()->at(0)->VpiName(), "idle");
+  EXPECT_EQ(et->Enum_consts()->at(1)->VpiName(), "RUN");
+  EXPECT_EQ(et->Enum_consts()->at(2)->VpiName(), "DONE");
+  // Unpacked arrays of a vector and of a packed struct.
+  for (const auto& [name, elem] :
+       std::vector<std::pair<std::string_view, UHDM_OBJECT_TYPE>>{
+           {"b", uhdmlogic_typespec}, {"r", uhdmstruct_typespec}}) {
+    const array_typespec* at = any_cast<const array_typespec*>(typeOf(name));
+    ASSERT_NE(at, nullptr) << name;
+    ASSERT_NE(at->Ranges(), nullptr) << name;
+    ASSERT_EQ(at->Ranges()->size(), 1) << name;
+    EXPECT_EQ(constValue(at->Ranges()->at(0)->Left_expr()), 0) << name;
+    ASSERT_NE(at->Elem_typespec(), nullptr) << name;
+    EXPECT_EQ(at->Elem_typespec()->Actual_typespec()->UhdmType(), elem) << name;
+  }
+  EXPECT_NE(any_cast<const int_typespec*>(typeOf("k")), nullptr);
+}
+
+TEST(VhdlUhdmBuilder, MixedSvImportsVhdlPackagePrecompiledCall) {
+  // A constant of a VHDL package SystemVerilog imports, whose value is a
+  // call of ieee.numeric_std's to_unsigned, restored from the precompiled
+  // library: the mirror folds it as elaboration does.
+  constexpr std::string_view kLibrary = R"(
+package numeric_std is
+  type unsigned is array (natural range <>) of bit;
+  function to_unsigned (arg, size : natural) return unsigned;
+end package;
+package body numeric_std is
+  function to_unsigned (arg, size : natural) return unsigned is
+    variable r : unsigned(size - 1 downto 0);
+  begin
+    return r;
+  end function;
+end package body;
+)";
+  VhdlDesign lib({{"ieee/numeric_std.vhd", kLibrary}},
+                 "library ieee ieee/*.vhd;\n");
+  ASSERT_NE(lib.get(), nullptr);
+  ASSERT_TRUE(fs::exists(lib.uhdm()));
+  VhdlDesign::Options options;
+  options.precompiledLibrary = "ieee";
+  options.precompiledUhdm = lib.uhdm();
+  VhdlDesign d({{"vpkg.vhd", R"(
+library ieee;
+use ieee.numeric_std.all;
+package cfg_pkg is
+  constant U : unsigned(7 downto 0) := to_unsigned(200, 8);
+end package;
+)"},
+                {"top.sv", R"(
+import cfg_pkg::*;
+module top (input logic [7:0] a, output logic [7:0] y);
+  localparam logic [7:0] VU = U;
+  assign y = a;
+endmodule
+)"}},
+               {}, options);
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* top = d.get()->TopModules()->at(0);
+  ASSERT_NE(top->Param_assigns(), nullptr);
+  const constant* vu = nullptr;
+  for (const param_assign* pa : *top->Param_assigns())
+    if (pa->Lhs()->VpiName() == "VU") vu = any_cast<const constant*>(pa->Rhs());
+  ASSERT_NE(vu, nullptr);
+  EXPECT_EQ(vu->VpiValue(), "BIN:11001000");
 }
 
 TEST(VhdlUhdmBuilder, SlicesAndRangeChoices) {
