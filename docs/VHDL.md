@@ -120,6 +120,10 @@ architecture can instantiate a SystemVerilog module (or UDP), by name, with
 generics / parameters and ports mapped by name or by position. The bound
 instance appears in the elaborated tree under its parent like any other.
 
+A VHDL design unit can also `use` a SystemVerilog package of the design
+(`use work.pkg.all;`, as Questa's `-mixedsvvh` allows): its parameters,
+types and subprograms are visible as those of a VHDL package.
+
 ## Not supported yet
 
 Each of these is reported at the construct and tracked by an issue:

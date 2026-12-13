@@ -650,7 +650,8 @@ class VhdlUhdmBuilder::Impl {
         it = m_packages.find(packageKey(library, name));
       if (it == m_packages.end() && loadStdSource(library, name))
         it = m_packages.find(packageKey(library, name));
-      if (it == m_packages.end()) return nullptr;
+      if (it == m_packages.end())
+        return library == "work" ? svPackage(name) : nullptr;
       adopt(it->second);
       return &it->second;
     }
@@ -658,7 +659,36 @@ class VhdlUhdmBuilder::Impl {
     if (it != m_packages.end()) return &it->second;
     for (auto& [key, p] : m_packages)
       if (p.name == name) return &p;
-    return nullptr;
+    return svPackage(name);
+  }
+
+  // A SystemVerilog package of the design, named from VHDL (`use
+  // work.pkg.all`, as Questa's -mixedsvvh allows): its declarations --
+  // parameters with their values, types, subprograms -- are visible as a
+  // VHDL package's, read from its UHDM as a precompiled package's are.  The
+  // package is in the design already.  SystemVerilog names are
+  // case-sensitive: a name two packages spell alike but for case is
+  // ambiguous, and not taken.
+  PackageInfo* svPackage(const std::string& name) {
+    if (m_design == nullptr || m_design->AllPackages() == nullptr)
+      return nullptr;
+    package* found = nullptr;
+    for (package* pk : *m_design->AllPackages()) {
+      if (pk->VpiLanguage() == vpiVhdlLanguage ||
+          lower(pk->VpiName()) != name || pk->VpiName() == "builtin")
+        continue;
+      if (found) return nullptr;
+      found = pk;
+    }
+    if (found == nullptr) return nullptr;
+    PackageInfo& p = m_packages[packageKey("work", name)];
+    p.name = name;
+    p.uhdm = found;
+    p.built = true;
+    p.scope.parent = &m_global;
+    p.scope.fullName = std::string(found->VpiName());
+    scopeFromUhdm(found, p.scope);
+    return &p;
   }
   bool isLibrary(const std::string& name) const {
     return m_libraries.count(name) != 0;
@@ -1387,6 +1417,21 @@ class VhdlUhdmBuilder::Impl {
       for (const udp_defn* u : *v)
         if (named(u->VpiDefName())) return true;
     return false;
+  }
+
+  // The SystemVerilog module definition `name` designates, if any.
+  const module_inst* svDefinition(const std::string& name) const {
+    if (m_design == nullptr || m_design->AllModules() == nullptr)
+      return nullptr;
+    for (const module_inst* m : *m_design->AllModules()) {
+      if (m->VpiLanguage() == vpiVhdlLanguage) continue;
+      std::string_view def = m->VpiDefName();
+      if (const size_t at = def.find('@'); at != std::string_view::npos)
+        def.remove_prefix(at + 1);
+      if (def.find("::") == std::string_view::npos && lower(def) == name)
+        return m;
+    }
+    return nullptr;
   }
 
   // logic [w-1:0], w = ceil(log2 n) and at least 1: the base type of an
@@ -15478,12 +15523,17 @@ class VhdlUhdmBuilder::Impl {
   // of its generics cannot be expressed (an unfolded positional actual).
   // SystemVerilog names are case-sensitive: a generic keeps the spelling of
   // its declaration in the component, or of its formal in the map.
+  // `bindGenerics`: the generic map of the binding indication that binds the
+  // component instance to the module (`for u : c use entity work.m generic
+  // map (W => 6);`, LRM 7.3.2.2).  It alone associates the module's
+  // parameters; the instance's own map associates the component's generics,
+  // whose values an actual of the binding naming one of them reads.
   bool svRequest(VP::Component_instantiation_statementContext* ci,
                  const std::string& unitName,
                  VP::Component_declarationContext* comp, VScope& sc,
-                 SvRequest& r) {
+                 SvRequest& r,
+                 VP::Generic_map_aspectContext* bindGenerics = nullptr) {
     r.module = unitName;
-    if (ci->generic_map_aspect() == nullptr) return true;
     std::vector<std::string> generics;
     if (comp && comp->generic_clause())
       for (VP::Interface_elementContext* ie : comp->generic_clause()
@@ -15492,36 +15542,95 @@ class VhdlUhdmBuilder::Impl {
                                                   ->interface_element())
         for (VP::IdentifierContext* id : interfaceIds(ie))
           generics.push_back(id->getText());
-    size_t pos = 0;
-    for (VP::Association_elementContext* ae :
-         ci->generic_map_aspect()->association_list()->association_element()) {
-      std::string formal;
-      if (VP::Formal_partContext* fp = ae->formal_part()) {
-        if (fp->name().size() != 1 || fp->LPAREN() ||
-            fp->name(0)->name() != nullptr)
-          return false;
-        formal = fp->name(0)->getText();
-      } else if (pos < generics.size()) {
-        formal = generics[pos++];
+    // (formal, literal) of a generic map, positional formals in `names`, its
+    // actuals read in `esc`.  `locals`: the literals of the component's
+    // generics, by name, for an actual that is one of them.
+    auto params = [&](VP::Generic_map_aspectContext* gm,
+                      const std::vector<std::string>& names, VScope& esc,
+                      const std::map<std::string, std::string>* locals,
+                      std::vector<std::pair<std::string, std::string>>& out) {
+      size_t pos = 0;
+      for (VP::Association_elementContext* ae :
+           gm->association_list()->association_element()) {
+        std::string formal;
+        if (VP::Formal_partContext* fp = ae->formal_part()) {
+          if (fp->name().size() != 1 || fp->LPAREN() ||
+              fp->name(0)->name() != nullptr)
+            return false;
+          formal = fp->name(0)->getText();
+        } else if (pos < names.size()) {
+          formal = names[pos++];
+        }
+        VP::Actual_designatorContext* ad =
+            ae->actual_part() ? ae->actual_part()->actual_designator()
+                              : nullptr;
+        if (ad == nullptr || ad->KW_OPEN()) {
+          if (formal.empty()) return false;
+          continue;  // the SystemVerilog default
+        }
+        const bool value =
+            ad->expression() && ae->actual_part()->name() == nullptr;
+        VP::NameContext* nm = value ? bareName(ad->expression()) : nullptr;
+        const bool simple = nm && nm->name_literal() && nm->name() == nullptr;
+        std::string lit;
+        int64_t v = 0;
+        if (simple && locals && locals->count(idOf(nm)) != 0) {
+          lit = locals->at(idOf(nm));
+        } else if (value && evalExpr(ad->expression(), esc, v)) {
+          lit = std::to_string(v);
+        } else if (!svLiteral(buildActual(ae->actual_part(), esc), lit)) {
+          if (formal.empty()) return false;
+          continue;
+        }
+        out.emplace_back(formal, lit);
       }
-      VP::Actual_designatorContext* ad =
-          ae->actual_part() ? ae->actual_part()->actual_designator() : nullptr;
-      if (ad == nullptr || ad->KW_OPEN()) {
-        if (formal.empty()) return false;
-        continue;  // the SystemVerilog default
-      }
-      std::string lit;
-      int64_t v = 0;
-      if (ad->expression() && ae->actual_part()->name() == nullptr &&
-          evalExpr(ad->expression(), sc, v)) {
-        lit = std::to_string(v);
-      } else if (!svLiteral(buildActual(ae->actual_part(), sc), lit)) {
-        if (formal.empty()) return false;
-        continue;
-      }
-      r.params.emplace_back(formal, lit);
+      return true;
+    };
+    if (bindGenerics == nullptr)
+      return ci->generic_map_aspect() == nullptr ||
+             params(ci->generic_map_aspect(), generics, sc, nullptr, r.params);
+    // The values of the component's generics: the instance's actuals, else
+    // the component's static defaults.  The binding's actuals are read where
+    // they are constants of those values.
+    std::map<std::string, std::string> locals;
+    if (ci->generic_map_aspect()) {
+      std::vector<std::pair<std::string, std::string>> given;
+      if (!params(ci->generic_map_aspect(), generics, sc, nullptr, given))
+        return false;
+      for (const auto& [formal, lit] : given) locals[lower(formal)] = lit;
     }
-    return true;
+    if (comp && comp->generic_clause())
+      for (VP::Interface_elementContext* ie : comp->generic_clause()
+                                                  ->generic_list()
+                                                  ->interface_list()
+                                                  ->interface_element()) {
+        VP::Interface_object_declarationContext* o =
+            ie->interface_declaration()->interface_object_declaration();
+        VP::Conditional_expressionContext* init =
+            (o && o->interface_constant_declaration())
+                ? o->interface_constant_declaration()->conditional_expression()
+                : nullptr;
+        int64_t v = 0;
+        if (init == nullptr || init->expression().size() != 1 ||
+            !evalStatic(init->expression(0), sc, v))
+          continue;
+        for (VP::IdentifierContext* id : interfaceIds(ie))
+          locals.emplace(idOf(id), std::to_string(v));
+      }
+    VScope csc;
+    csc.parent = &sc;
+    csc.fullName = sc.fullName;
+    for (const auto& [name, lit] : locals) {
+      Sym sy;
+      char* end = nullptr;
+      const long long v = std::strtoll(lit.c_str(), &end, 10);
+      sy.hasValue = !lit.empty() && end && *end == '\0';
+      sy.value = v;
+      csc.add(name, sy);
+    }
+    // A positional actual of the binding stays positional: the module's
+    // parameter order.
+    return params(bindGenerics, {}, csc, &locals, r.params);
   }
 
   // Renames every full name under `from` (the instance in kSvBindModule) to
@@ -15569,10 +15678,11 @@ class VhdlUhdmBuilder::Impl {
   bool instantiateSv(VP::Component_instantiation_statementContext* ci,
                      const std::string& unitName,
                      VP::Component_declarationContext* comp, const Formals& f,
-                     const std::string& label, VScope& sc, C* cont) {
+                     const std::string& label, VScope& sc, C* cont,
+                     VP::Generic_map_aspectContext* bindGenerics = nullptr) {
     const bool viaComponent = comp != nullptr;
     SvRequest r;
-    if (!svRequest(ci, unitName, comp, sc, r)) return false;
+    if (!svRequest(ci, unitName, comp, sc, r, bindGenerics)) return false;
     if (m_probe) {
       m_requests.push_back(std::move(r));
       return true;
@@ -15627,12 +15737,20 @@ class VhdlUhdmBuilder::Impl {
     if (!viaComponent && sv->Ports())
       for (const port* p : *sv->Ports()) formals.push_back(lower(p->VpiName()));
     if (ci->port_map_aspect()) {
-      for (auto& [formal, ae] :
-           associate(ci->port_map_aspect()->association_list(), formals)) {
-        port* p = nullptr;
+      auto portNamed = [&](const std::string& formal) -> port* {
         if (sv->Ports())
           for (port* q : *sv->Ports())
-            if (lower(q->VpiName()) == formal) p = q;
+            if (lower(q->VpiName()) == formal) return q;
+        return nullptr;
+      };
+      // Ports associated piece by piece (LRM 6.5.7.1): `d(15 downto 8) =>
+      // hi, d(7 downto 0) => lo` connects d to {hi, lo}, in the order of
+      // the port's own range, as for a VHDL entity.
+      Partials partial;
+      for (auto& [formal, ae] :
+           associate(ci->port_map_aspect()->association_list(), formals, false,
+                     &partial)) {
+        port* p = portNamed(formal);
         if (p == nullptr) {
           unsupported(ae, ErrorDefinition::UHDM_UNSUPPORTED_STMT);
           continue;
@@ -15642,10 +15760,272 @@ class VhdlUhdmBuilder::Impl {
         x->VpiParent(p);
         p->High_conn(x);
       }
+      for (const auto& [formal, els] : partial) {
+        port* p = portNamed(formal);
+        const typespec* ts =
+            (p && p->Typespec()) ? p->Typespec()->Actual_typespec() : nullptr;
+        if (p == nullptr || ts == nullptr || p->High_conn()) {
+          unsupported(els.front(), ErrorDefinition::UHDM_UNSUPPORTED_STMT);
+          continue;
+        }
+        // An interface port, member by member: connected to an instance
+        // like the one SystemVerilog made for the port left unconnected.
+        const ref_obj* lc = any_cast<const ref_obj*>(p->Low_conn());
+        const interface_inst* proto =
+            lc ? any_cast<const interface_inst*>(lc->Actual_group()) : nullptr;
+        expr* x = any_cast<const interface_typespec*>(ts)
+                      ? (proto ? interfaceMemberConn(sv, p, proto, label, els,
+                                                     sc, cont)
+                               : nullptr)
+                      : partialHighConn(ts, els, sc);
+        if (x == nullptr && proto == nullptr &&
+            any_cast<const interface_typespec*>(ts))
+          unsupported(els.front(), ErrorDefinition::UHDM_UNSUPPORTED_STMT);
+        if (x == nullptr) continue;  // reported
+        x->VpiParent(p);
+        p->High_conn(x);
+      }
     }
     loc(sv, ci);
     addModule(cont, sv);
     return true;
+  }
+
+  // The members of the interface port `port` that the assignments of a
+  // SystemVerilog module write: `port.member`, selected or not.
+  class InterfaceMemberWrites final : public UhdmListener {
+   public:
+    explicit InterfaceMemberWrites(const std::string& port) : m_port(port) {}
+    std::set<std::string> written;
+    void enterAny(const any* const object) final {
+      if (const cont_assign* ca = any_cast<const cont_assign*>(object))
+        target(ca->Lhs());
+      else if (const assignment* a = any_cast<const assignment*>(object))
+        target(a->Lhs());
+    }
+
+   private:
+    void target(const any* x) {
+      if (x == nullptr) return;
+      if (const operation* op = any_cast<const operation*>(x)) {
+        if (op->Operands())
+          for (const any* y : *op->Operands()) target(y);
+        return;
+      }
+      // `m.y`, `m.y[3]`: by the name as written.
+      const std::string n = lower(x->VpiName());
+      if (n.size() > m_port.size() + 1 &&
+          n.compare(0, m_port.size(), m_port) == 0 && n[m_port.size()] == '.') {
+        const std::string rest = n.substr(m_port.size() + 1);
+        written.insert(rest.substr(0, rest.find_first_of(".[")));
+        return;
+      }
+      // A reference bound to the member of the port's interface instance.
+      if (const ref_obj* r = any_cast<const ref_obj*>(x))
+        if (const any* a = r->Actual_group())
+          if (const interface_inst* ii =
+                  any_cast<const interface_inst*>(a->VpiParent()))
+            if (lower(ii->VpiName()) == m_port)
+              written.insert(lower(a->VpiName()));
+    }
+    const std::string m_port;
+  };
+
+  // The interface a SystemVerilog interface port is of: the definition of
+  // the interface of its type, or of the interface its modport is of.
+  const interface_inst* interfaceOfPort(const port* p) const {
+    const interface_typespec* it = (p && p->Typespec())
+                                       ? any_cast<const interface_typespec*>(
+                                             p->Typespec()->Actual_typespec())
+                                       : nullptr;
+    if (it && it->VpiIsModPort())
+      it = any_cast<const interface_typespec*>(it->VpiParent());
+    if (it == nullptr || m_design == nullptr || !m_design->AllInterfaces())
+      return nullptr;
+    const std::string name = lower(it->VpiName());
+    for (const interface_inst* ii : *m_design->AllInterfaces()) {
+      std::string_view def = ii->VpiDefName();
+      if (const size_t at = def.find('@'); at != std::string_view::npos)
+        def.remove_prefix(at + 1);
+      if (lower(def) == name) return ii;
+    }
+    return nullptr;
+  }
+
+  // The interface port `p` of the SystemVerilog module `mod` associated
+  // member by member (`m.op => op, m.y => y`, LRM 6.5.7.1, the members of an
+  // interface being the elements of a record).  The instantiating region
+  // gets the interface instance the port is connected to, named
+  // <label>__<port> (a VHDL identifier has no double underscore), and a
+  // continuous assignment per member between the member and its actual: to
+  // the actual for a member the module writes, from it otherwise.  `proto`:
+  // in the elaborated view, the instance SystemVerilog made for the port,
+  // copied for the region's; the definition view refers to the instance by
+  // name only, as a SystemVerilog definition does.  The high connection of
+  // the port, or null when it is reported.
+  template <class C>
+  expr* interfaceMemberConn(
+      const module_inst* mod, const port* p, const interface_inst* proto,
+      const std::string& label,
+      const std::vector<VP::Association_elementContext*>& els, VScope& sc,
+      C* cont) {
+    const interface_inst* shape = proto ? proto : interfaceOfPort(p);
+    if (shape == nullptr) {
+      unsupported(els.front(), ErrorDefinition::UHDM_UNSUPPORTED_STMT);
+      return nullptr;
+    }
+    // The members, by lower-case name.
+    std::map<std::string, std::string> members;
+    if (shape->Variables())
+      for (const variables* v : *shape->Variables())
+        members.emplace(lower(v->VpiName()), std::string(v->VpiName()));
+    if (shape->Nets())
+      for (const net* n : *shape->Nets())
+        members.emplace(lower(n->VpiName()), std::string(n->VpiName()));
+    std::vector<std::pair<std::string, VP::Association_elementContext*>>
+        byMember;
+    std::set<std::string> seen;
+    for (VP::Association_elementContext* ae : els) {
+      std::vector<VP::NameContext*> chain;
+      nameChain(ae->formal_part()->name(0), chain);
+      const std::string m = (chain.size() == 2 && chain[1]->suffix() &&
+                             chain[1]->suffix()->name_literal())
+                                ? idOf(chain[1]->suffix()->name_literal())
+                                : std::string();
+      if (m.empty() || members.count(m) == 0 || !seen.insert(m).second) {
+        unsupported(ae, ErrorDefinition::UHDM_UNSUPPORTED_STMT);
+        return nullptr;
+      }
+      byMember.emplace_back(m, ae);
+    }
+    const std::string portName(p->VpiName());
+    // (The module's own statements only: a listener on the module would
+    // walk up to its parent and the whole design.)
+    InterfaceMemberWrites writes(lower(portName));
+    std::function<void(const VectorOfprocess_stmt*, const VectorOfcont_assign*,
+                       const VectorOfgen_scope_array*)>
+        scan = [&](const VectorOfprocess_stmt* ps,
+                   const VectorOfcont_assign* cs,
+                   const VectorOfgen_scope_array* gas) {
+          if (ps)
+            for (const process_stmt* p : *ps) writes.listenAny(p);
+          if (cs)
+            for (const cont_assign* c : *cs) writes.listenAny(c);
+          if (gas)
+            for (const gen_scope_array* ga : *gas)
+              if (ga->Gen_scopes())
+                for (const gen_scope* g : *ga->Gen_scopes())
+                  scan(g->Process(), g->Cont_assigns(), g->Gen_scope_arrays());
+        };
+    // ... nor through the references the statements make: the units are
+    // where a walk would leave them.
+    {
+      auto& stop = writes.getVisited();
+      stop.insert(mod);
+      if (m_design) {
+        stop.insert(m_design);
+        for (const VectorOfmodule_inst* v :
+             {m_design->AllModules(), m_design->TopModules()})
+          if (v)
+            for (const module_inst* m : *v) stop.insert(m);
+        if (m_design->AllInterfaces())
+          for (const interface_inst* ii : *m_design->AllInterfaces())
+            stop.insert(ii);
+      }
+      for (const any* up = mod->VpiParent(); up; up = up->VpiParent())
+        stop.insert(up);
+      if (mod->Instance()) stop.insert(mod->Instance());
+      if (m_curModule) stop.insert(m_curModule);
+    }
+    scan(mod->Process(), mod->Cont_assigns(), mod->Gen_scope_arrays());
+    const std::string name = label + "__" + lower(portName);
+    const std::string fullName = sc.fullName + "." + name;
+    interface_inst* inst = nullptr;
+    if (proto) {
+      // The members of the instance SystemVerilog made, of the same types.
+      inst = loc(s.MakeInterface_inst(), els.front());
+      inst->VpiName(name);
+      inst->VpiFullName(fullName);
+      inst->VpiDefName(proto->VpiDefName());
+      inst->VpiParent(cont);
+      VScope isc;
+      isc.fullName = fullName;
+      auto typeOf = [](const auto* o) -> typespec* {
+        return o->Typespec()
+                   ? const_cast<typespec*>(o->Typespec()->Actual_typespec())
+                   : nullptr;
+      };
+      if (proto->Variables()) {
+        inst->Variables(s.MakeVariablesVec());
+        for (const variables* v : *proto->Variables()) {
+          variables* c =
+              makeVar(std::string(v->VpiName()), typeOf(v), els.front(), isc);
+          c->VpiParent(inst);
+          inst->Variables()->push_back(c);
+        }
+      }
+      if (proto->Nets()) {
+        inst->Nets(s.MakeNetVec());
+        for (const net* n : *proto->Nets()) {
+          any* c =
+              makeNet(std::string(n->VpiName()), typeOf(n), els.front(), isc);
+          if (net* cn = any_cast<net*>(c)) {
+            cn->VpiParent(inst);
+            inst->Nets()->push_back(cn);
+          }
+        }
+      }
+      if (cont->Interfaces() == nullptr)
+        cont->Interfaces(s.MakeInterface_instVec());
+      cont->Interfaces()->push_back(inst);
+    }
+    // `<name>.<member>`, bound to the member of the region's instance.
+    auto memberRef = [&](const std::string& m, Ctx* c) -> expr* {
+      const std::string& spelled = members.at(m);
+      ref_obj* head = loc(s.MakeRef_obj(), c);
+      head->VpiName(name);
+      head->VpiFullName(fullName);
+      head->Actual_group(inst);
+      ref_obj* tail = loc(s.MakeRef_obj(), c);
+      tail->VpiName(spelled);
+      if (inst) {
+        tail->VpiFullName(fullName + "." + spelled);
+        if (inst->Variables())
+          for (variables* v : *inst->Variables())
+            if (lower(v->VpiName()) == m) tail->Actual_group(v);
+        if (inst->Nets())
+          for (net* n : *inst->Nets())
+            if (lower(n->VpiName()) == m) tail->Actual_group(n);
+      }
+      hier_path* hp = loc(s.MakeHier_path(), c);
+      hp->VpiName(name + "." + spelled);
+      if (inst) hp->VpiFullName(fullName + "." + spelled);
+      hp->Path_elems(s.MakeAnyVec());
+      head->VpiParent(hp);
+      tail->VpiParent(hp);
+      hp->Path_elems()->push_back(head);
+      hp->Path_elems()->push_back(tail);
+      return hp;
+    };
+    for (const auto& [m, ae] : byMember) {
+      expr* actual = buildActual(ae->actual_part(), sc);
+      if (actual == nullptr) continue;  // open
+      expr* member = memberRef(m, ae);
+      cont_assign* a = loc(s.MakeCont_assign(), ae);
+      const bool out = writes.written.count(m) != 0;
+      expr* lhs = out ? actual : member;
+      expr* rhs = out ? member : actual;
+      lhs->VpiParent(a);
+      rhs->VpiParent(a);
+      a->Lhs(lhs);
+      a->Rhs(rhs);
+      addContAssign(cont, a);
+    }
+    ref_obj* hc = loc(s.MakeRef_obj(), els.front());
+    hc->VpiName(name);
+    if (inst) hc->VpiFullName(fullName);
+    hc->Actual_group(inst);
+    return hc;
   }
 
   // A user-defined primitive: its terminals are its header's ports, in order,
@@ -16098,7 +16478,12 @@ class VhdlUhdmBuilder::Impl {
     // instance designates: not one of several of that name in as many
     // libraries.
     const bool entityKnown = ent != nullptr;
-    if (bindGenerics || bindPorts) {
+    // A binding to a SystemVerilog module: its generic map gives the
+    // module's parameters (see svRequest).  (The probe has no SystemVerilog
+    // design to look the module up in, and reports nothing.)
+    const bool svBound = ent == nullptr && bindGenerics && !bindPorts &&
+                         (m_probe || svUnitExists(unitName));
+    if ((bindGenerics || bindPorts) && !svBound) {
       bool ok = ent != nullptr && comp != nullptr;
       const Formals ef =
           ok ? formalsOf(ent->ctx->generic_clause(), ent->ctx->port_clause())
@@ -16171,7 +16556,8 @@ class VhdlUhdmBuilder::Impl {
                                         ent->ctx->port_clause())
                             : Formals());
     if (m_elab && ent == nullptr &&
-        instantiateSv(ci, unitName, comp, f, label, sc, cont))
+        instantiateSv(ci, unitName, comp, f, label, sc, cont,
+                      svBound ? bindGenerics : nullptr))
       return;
     // A unit that is neither a VHDL entity nor a SystemVerilog module or
     // primitive: reported once, as SystemVerilog reports an undefined
@@ -16394,7 +16780,9 @@ class VhdlUhdmBuilder::Impl {
     if (ci->port_map_aspect()) {
       for (auto& [local, ae] : associate(
                ci->port_map_aspect()->association_list(), f.ports, unknownUnit,
-               (ent || (comp && !rebound)) ? &partial : nullptr,
+               (ent || (comp && !rebound) || (unknownUnit && !m_unitMissing))
+                   ? &partial
+                   : nullptr,
                (unknownUnit || rebound) ? nullptr : &conv)) {
         if (!unknownUnit &&
             noFormal(ae, local, f.ports, false, unitDecl, nullptr))
@@ -16718,6 +17106,26 @@ class VhdlUhdmBuilder::Impl {
       for (const auto& [formal, els] : partial)
         unsupported(els.front(), ErrorDefinition::UHDM_UNSUPPORTED_STMT);
     }
+
+    // The definition view of an instance of a SystemVerilog module whose
+    // interface port is associated member by member: the instance of the
+    // interface and the members' assignments, by name.
+    if (!m_elab && unknownUnit && !m_unitMissing && !partial.empty())
+      if (const module_inst* def = svDefinition(lower(unitName)))
+        for (auto it = partial.begin(); it != partial.end();) {
+          const port* p = nullptr;
+          if (def->Ports())
+            for (const port* q : *def->Ports())
+              if (lower(q->VpiName()) == it->first) p = q;
+          if (p == nullptr || interfaceOfPort(p) == nullptr) {
+            ++it;
+            continue;
+          }
+          if (expr* x = interfaceMemberConn(def, p, nullptr, label, it->second,
+                                            sc, cont))
+            conns.emplace_back(std::string(p->VpiName()), x);
+          it = partial.erase(it);
+        }
 
     // An entity's definition is `<library>@<name>`; a name that designates
     // no entity is a SystemVerilog module, in work.

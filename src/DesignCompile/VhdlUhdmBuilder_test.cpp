@@ -735,6 +735,323 @@ end architecture;
   }
 }
 
+TEST(VhdlUhdmBuilder, ConfigurationGivesSvModuleParameters) {
+  // A configuration binds component instances to a SystemVerilog module
+  // with a generic map of its own (LRM 7.3.2.2): a literal, an actual that
+  // reads the component's generic, and, through a nested block
+  // configuration, an instance one level down.  The binding's map alone
+  // gives the module's parameters.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"leaf.sv", R"(
+module lf_sv #(parameter int W = 4) (input logic [7:0] a,
+                                     output logic [7:0] y);
+  assign y = a + 8'(W);
+endmodule
+)"},
+                                                            {"top.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity cmid is
+  port (a : in std_logic_vector(7 downto 0);
+        y : out std_logic_vector(7 downto 0));
+end entity;
+architecture rtl of cmid is
+  component leaf_c is
+    port (a : in std_logic_vector(7 downto 0);
+          y : out std_logic_vector(7 downto 0));
+  end component;
+begin
+  u_s : leaf_c port map (a => a, y => y);
+end architecture;
+
+library ieee;
+use ieee.std_logic_1164.all;
+entity top is
+  port (a : in std_logic_vector(7 downto 0);
+        y1, y2, y3 : out std_logic_vector(7 downto 0));
+end entity;
+architecture rtl of top is
+  component leaf_c is
+    port (a : in std_logic_vector(7 downto 0);
+          y : out std_logic_vector(7 downto 0));
+  end component;
+  component leaf_g is
+    generic (n : integer := 2);
+    port (a : in std_logic_vector(7 downto 0);
+          y : out std_logic_vector(7 downto 0));
+  end component;
+  component mid_c is
+    port (a : in std_logic_vector(7 downto 0);
+          y : out std_logic_vector(7 downto 0));
+  end component;
+begin
+  u_s : leaf_c port map (a => a, y => y1);
+  u_g : leaf_g generic map (n => 3) port map (a => a, y => y2);
+  u_m : mid_c port map (a => a, y => y3);
+end architecture;
+
+configuration top_cfg of top is
+  for rtl
+    for u_s : leaf_c
+      use entity work.lf_sv generic map (W => 6);
+    end for;
+    for u_g : leaf_g
+      use entity work.lf_sv generic map (W => n + 0);
+    end for;
+    for u_m : mid_c
+      use entity work.cmid;
+      for rtl
+        for u_s : leaf_c
+          use entity work.lf_sv generic map (W => 7);
+        end for;
+      end for;
+    end for;
+  end for;
+end configuration;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  ASSERT_NE(d.get()->TopModules(), nullptr);
+  const module_inst* top = nullptr;
+  for (const module_inst* m : *d.get()->TopModules())
+    if (m->VpiName() == "work@top") top = m;
+  ASSERT_NE(top, nullptr);
+  const module_inst* s = findNamed<module_inst>(top->Modules(), "u_s");
+  ASSERT_NE(s, nullptr);
+  EXPECT_EQ(s->VpiDefName(), "work@lf_sv");
+  EXPECT_EQ(paramValue(s, "W"), 6);
+  const module_inst* g = findNamed<module_inst>(top->Modules(), "u_g");
+  ASSERT_NE(g, nullptr);
+  EXPECT_EQ(g->VpiDefName(), "work@lf_sv");
+  EXPECT_EQ(paramValue(g, "W"), 3);
+  const module_inst* m = findNamed<module_inst>(top->Modules(), "u_m");
+  ASSERT_NE(m, nullptr);
+  const module_inst* ms = findNamed<module_inst>(m->Modules(), "u_s");
+  ASSERT_NE(ms, nullptr);
+  EXPECT_EQ(ms->VpiDefName(), "work@lf_sv");
+  EXPECT_EQ(ms->VpiFullName(), "work@top.u_m.u_s");
+  EXPECT_EQ(paramValue(ms, "W"), 7);
+}
+
+TEST(VhdlUhdmBuilder, IndividualAssociationOfSvPorts) {
+  // Ports of a SystemVerilog module associated piece by piece (LRM 6.5.7.1)
+  // from VHDL, by component and by direct entity instantiation: each port
+  // is connected to the concatenation of its pieces' actuals, in the order
+  // of the port's own range -- descending, ascending, or bit by bit.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"core.sv", R"(
+module mul_sv (input logic [15:0] d, output logic [15:0] y);
+  assign y = d[15:8] * d[7:0];
+endmodule
+module asc_sv (input logic [0:3] d, output logic [0:3] y);
+  assign y = ~d;
+endmodule
+)"},
+                                                            {"top.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity top is
+  port (d : in std_logic_vector(15 downto 0);
+        y : out std_logic_vector(15 downto 0);
+        e : in std_logic_vector(3 downto 0);
+        z : out std_logic_vector(3 downto 0));
+end entity;
+architecture rtl of top is
+  component mul_sv is
+    port (d : in std_logic_vector(15 downto 0);
+          y : out std_logic_vector(15 downto 0));
+  end component;
+  signal hi, lo, yh, yl : std_logic_vector(7 downto 0);
+begin
+  hi <= d(15 downto 8);
+  lo <= d(7 downto 0);
+  u : mul_sv port map (d(7 downto 0) => lo, d(15 downto 8) => hi,
+                       y(15 downto 8) => yh, y(7 downto 0) => yl);
+  y <= yh & yl;
+  v : entity work.asc_sv port map (d(2 to 3) => e(1 downto 0),
+                                   d(0) => e(3), d(1) => e(2),
+                                   y(0 to 1) => z(3 downto 2),
+                                   y(2 to 3) => z(1 downto 0));
+end architecture;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  ASSERT_NE(d.get()->TopModules(), nullptr);
+  const module_inst* top = nullptr;
+  for (const module_inst* m : *d.get()->TopModules())
+    if (m->VpiName() == "work@top") top = m;
+  ASSERT_NE(top, nullptr);
+  // The operands of the concatenation a port is connected to, as text.
+  auto pieces = [](const module_inst* m, std::string_view name) {
+    std::vector<std::string> out;
+    const port* p = findNamed<port>(m->Ports(), name);
+    if (p == nullptr) return out;
+    const operation* op = any_cast<const operation*>(p->High_conn());
+    if (op == nullptr || op->VpiOpType() != vpiConcatOp || !op->Operands())
+      return out;
+    for (const any* x : *op->Operands()) {
+      std::string t(x->VpiName());
+      if (const bit_select* bs = any_cast<const bit_select*>(x)) {
+        int64_t i = 0;
+        if (const constant* k = any_cast<const constant*>(bs->VpiIndex()))
+          i = std::stoll(
+              std::string(k->VpiValue().substr(k->VpiValue().find(':') + 1)));
+        t += StrCat("(", i, ")");
+      } else if (any_cast<const part_select*>(x)) {
+        t += "()";
+      }
+      out.push_back(t);
+    }
+    return out;
+  };
+  const module_inst* u = findNamed<module_inst>(top->Modules(), "u");
+  ASSERT_NE(u, nullptr);
+  EXPECT_EQ(u->VpiDefName(), "work@mul_sv");
+  EXPECT_EQ(pieces(u, "d"), (std::vector<std::string>{"hi", "lo"}));
+  EXPECT_EQ(pieces(u, "y"), (std::vector<std::string>{"yh", "yl"}));
+  const module_inst* v = findNamed<module_inst>(top->Modules(), "v");
+  ASSERT_NE(v, nullptr);
+  EXPECT_EQ(v->VpiDefName(), "work@asc_sv");
+  EXPECT_EQ(pieces(v, "d"), (std::vector<std::string>{"e(3)", "e(2)", "e()"}));
+  EXPECT_EQ(pieces(v, "y"), (std::vector<std::string>{"z()", "z()"}));
+}
+
+TEST(VhdlUhdmBuilder, IndividualAssociationOfSvInterfacePort) {
+  // The interface port of a SystemVerilog module associated member by
+  // member from VHDL (`m.op => op`, the members of an interface being the
+  // elements of a record): the architecture gets an instance of the
+  // interface, connected to the port, and an assignment per member, from
+  // the actual to a member the module reads and to the actual from one it
+  // writes.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"core.sv", R"(
+interface alu_if;
+  logic [1:0] op;
+  logic [7:0] a, b, y;
+endinterface
+module alu_ifc (alu_if m);
+  always_comb
+    case (m.op)
+      2'd0: m.y = m.a + m.b;
+      default: m.y = m.a ^ m.b;
+    endcase
+endmodule
+)"},
+                                                            {"top.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity top is
+  port (op   : in  std_logic_vector(1 downto 0);
+        a, b : in  std_logic_vector(7 downto 0);
+        y    : out std_logic_vector(7 downto 0));
+end entity;
+architecture rtl of top is
+begin
+  u : entity work.alu_ifc
+    port map (m.op => op, m.a => a, m.b => b, m.y => y);
+end architecture;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  // Each view: the assignments, as "<lhs> <- <rhs>".
+  auto assigns = [](const module_inst* m) {
+    std::set<std::string> out;
+    if (m->Cont_assigns())
+      for (const cont_assign* ca : *m->Cont_assigns())
+        out.insert(StrCat(ca->Lhs()->VpiName(), " <- ", ca->Rhs()->VpiName()));
+    return out;
+  };
+  const std::set<std::string> want{"u__m.op <- op", "u__m.a <- a",
+                                   "u__m.b <- b", "y <- u__m.y"};
+  const module_inst* top = nullptr;
+  for (const module_inst* m : *d.get()->TopModules())
+    if (m->VpiName() == "work@top") top = m;
+  ASSERT_NE(top, nullptr);
+  EXPECT_EQ(assigns(top), want);
+  ASSERT_NE(top->Interfaces(), nullptr);
+  ASSERT_EQ(top->Interfaces()->size(), 1);
+  const interface_inst* inst = top->Interfaces()->at(0);
+  EXPECT_EQ(inst->VpiName(), "u__m");
+  EXPECT_EQ(inst->VpiFullName(), "work@top.u__m");
+  EXPECT_EQ(inst->VpiDefName(), "work@alu_if");
+  ASSERT_NE(inst->Variables(), nullptr);
+  EXPECT_EQ(inst->Variables()->size(), 4);
+  const module_inst* u = findNamed<module_inst>(top->Modules(), "u");
+  ASSERT_NE(u, nullptr);
+  const port* m = findNamed<port>(u->Ports(), "m");
+  ASSERT_NE(m, nullptr);
+  const ref_obj* hc = any_cast<const ref_obj*>(m->High_conn());
+  ASSERT_NE(hc, nullptr);
+  EXPECT_EQ(hc->Actual_group(), inst);
+  // The members' references are bound to the instance's members.
+  for (const cont_assign* ca : *top->Cont_assigns())
+    for (const expr* x : {ca->Lhs(), ca->Rhs()})
+      if (const hier_path* hp = any_cast<const hier_path*>(x)) {
+        ASSERT_EQ(hp->Path_elems()->size(), 2);
+        const ref_obj* tail = any_cast<const ref_obj*>(hp->Path_elems()->at(1));
+        ASSERT_NE(tail, nullptr);
+        ASSERT_NE(tail->Actual_group(), nullptr);
+        EXPECT_EQ(tail->Actual_group()->VpiParent(), inst);
+      }
+
+  // The definition: the same assignments, and the reference to the
+  // instance, by name.
+  const module_inst* def = nullptr;
+  for (const module_inst* x : *d.get()->AllModules())
+    if (x->VpiDefName() == "work@top") def = x;
+  ASSERT_NE(def, nullptr);
+  EXPECT_EQ(assigns(def), want);
+  ASSERT_NE(def->Ref_modules(), nullptr);
+  const ref_module* rm = def->Ref_modules()->at(0);
+  const port* dm = findNamed<port>(rm->Ports(), "m");
+  ASSERT_NE(dm, nullptr);
+  ASSERT_NE(dm->High_conn(), nullptr);
+  EXPECT_EQ(dm->High_conn()->VpiName(), "u__m");
+}
+
+TEST(VhdlUhdmBuilder, SvPackageUsedFromVhdl) {
+  // A SystemVerilog package named by a VHDL use clause (Questa's
+  // -mixedsvvh): its parameters are VHDL constants of their values, sizing
+  // the entity's ports and read in its declarations.  Before, the use
+  // clause was ignored and the names were left unresolved, unreported.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"pkg.sv", R"(
+package sv_cfg_pkg;
+  localparam int DW  = 6;
+  localparam int KEY = 37;
+endpackage
+)"},
+                                                            {"top.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+use work.sv_cfg_pkg.all;
+entity top is
+  port (a : in  std_logic_vector(DW - 1 downto 0);
+        y : out std_logic_vector(DW - 1 downto 0));
+end entity;
+architecture rtl of top is
+  constant K2 : integer := work.sv_cfg_pkg.KEY + 1;
+begin
+  y <= a;
+end architecture;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  const module_inst* top = nullptr;
+  for (const module_inst* m : *d.get()->TopModules())
+    if (m->VpiName() == "work@top") top = m;
+  ASSERT_NE(top, nullptr);
+  EXPECT_EQ(paramValue(top, "k2"), 38);
+  const logic_net* a = findNamed<logic_net>(top->Nets(), "a");
+  ASSERT_NE(a, nullptr);
+  ASSERT_NE(a->Typespec(), nullptr);
+  const logic_typespec* ts =
+      any_cast<const logic_typespec*>(a->Typespec()->Actual_typespec());
+  ASSERT_NE(ts, nullptr);
+  ASSERT_NE(ts->Ranges(), nullptr);
+  EXPECT_EQ(constValue(ts->Ranges()->at(0)->Left_expr()), 5);
+}
+
 TEST(VhdlUhdmBuilder, SlicesAndRangeChoices) {
   // A slice of a record field and of an indexed element, and an aggregate
   // with a range choice.
