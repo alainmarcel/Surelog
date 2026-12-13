@@ -893,6 +893,58 @@ end architecture;
   EXPECT_EQ(paramValue(t, "h"), 3);
 }
 
+TEST(VhdlUhdmBuilder, InitialValuesOnNets) {
+  // A signal's `:= v` and a port's default, of any mode, are the net's
+  // initial value (vpiExpr), not a driver (uhdm2rtlil #2041).
+  VhdlDesign d({R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity t is
+  port (a : in    std_logic := '0';
+        o : out   std_logic := '1';
+        b : inout std_logic_vector(3 downto 0) := (others => '0');
+        n : out   std_logic);
+end entity;
+architecture rtl of t is
+  signal s : std_logic := '1';
+  signal u : std_logic;
+  signal ch : character := '0';
+begin
+  n <= a and s and u and (ch ?= '0');
+end architecture;
+)"});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  for (const module_inst* t : {d.get()->TopModules()->at(0)}) {
+    for (const char* name : {"a", "o", "b", "s"}) {
+      const nets* nt = findNamed<logic_net>(t->Nets(), name);
+      ASSERT_NE(nt, nullptr) << name;
+      ASSERT_NE(nt->Expr(), nullptr) << name;
+      EXPECT_EQ(nt->Expr()->VpiParent(), nt) << name;
+    }
+    for (const char* name : {"n", "u"}) {
+      const nets* nt = findNamed<logic_net>(t->Nets(), name);
+      ASSERT_NE(nt, nullptr) << name;
+      EXPECT_EQ(nt->Expr(), nullptr) << name;
+    }
+    const logic_net* o = findNamed<logic_net>(t->Nets(), "o");
+    const constant* c = any_cast<const constant*>(o->Expr());
+    ASSERT_NE(c, nullptr);
+    EXPECT_EQ(c->VpiValue(), "BIN:1");
+    // A character signal's initial value is the character's code.
+    const nets* ch = nullptr;
+    for (const nets* x : *t->Nets())
+      if (x->VpiName() == "ch") ch = x;
+    ASSERT_NE(ch, nullptr);
+    const constant* cc = any_cast<const constant*>(ch->Expr());
+    ASSERT_NE(cc, nullptr);
+    EXPECT_EQ(cc->VpiValue(), "UINT:48");
+    // No driver was added for the defaults: the only cont_assign is n's.
+    size_t assigns = t->Cont_assigns() ? t->Cont_assigns()->size() : 0;
+    EXPECT_LE(assigns, 1u);
+  }
+}
+
 TEST(VhdlUhdmBuilder, OverloadAcrossScopes) {
   // An architecture's from_slv(x) overloads the package's from_slv(x, w)
   // instead of hiding it: its call of the two-argument form is bound to
@@ -1129,6 +1181,10 @@ architecture a of lits is
   constant huge  : integer := 99999999999999999999;
   constant wide  : bit_vector(3 downto 0) := 32222222222sb"1";
   constant empty : string := d"";
+  -- NvcRegress issue731: a decimal bit string wider than 64 bits.
+  constant big   : bit_vector(186 downto 0) :=
+    d"98234789237429847239487234982347239487239487238947492783";
+  constant dzero : bit_vector(3 downto 0) := 4d"0";
 begin
 end architecture;
 )"});
@@ -1145,6 +1201,16 @@ end architecture;
   EXPECT_EQ(constValue(rhs["based"]), 0xFF * 16);
   EXPECT_NE(any_cast<const unsupported_expr*>(rhs["huge"]), nullptr);
   EXPECT_NE(any_cast<const unsupported_expr*>(rhs["wide"]), nullptr);
+  const constant* big = any_cast<const constant*>(rhs["big"]);
+  ASSERT_NE(big, nullptr);
+  EXPECT_EQ(big->VpiSize(), 187);
+  EXPECT_EQ(big->VpiValue(),
+            "BIN:1000000000110011110011110100101110010110101110101110010010011"
+            "1110010010000001110100100011011011011000101111111100111011101011"
+            "01011111100001110111010010110111101111010100000101001110101111");
+  const constant* dz = any_cast<const constant*>(rhs["dzero"]);
+  ASSERT_NE(dz, nullptr);
+  EXPECT_EQ(dz->VpiValue(), "BIN:0000");
 }
 
 // A design unit is analyzed into the library of its file (the -map library
@@ -14146,6 +14212,100 @@ end architecture;
   EXPECT_EQ(names, (std::set<std::string>{"clk", "a", "q", "r"}));
   ASSERT_NE(top->Cont_assigns(), nullptr);
   EXPECT_EQ(top->Cont_assigns()->size(), 1);
+}
+
+TEST(VhdlUhdmBuilder, CharacterLiteralOfCharacterType) {
+  // A character literal has the type its context requires (LRM 9.3.2):
+  // where that is CHARACTER, '0' is the character, code 48 on 8 bits, not
+  // the std_ulogic value; where it is std_ulogic it stays one bit.
+  VhdlDesign d({R"(library ieee;
+use ieee.std_logic_1164.all;
+entity t is
+  port (x : in character; s : out std_logic; o : out integer;
+        b : out boolean);
+end entity;
+architecture rtl of t is
+  constant k : character := 'W';
+  function f return character is
+    variable c : character;
+  begin
+    c := '0';
+    if c = '1' then
+      return 'Z';
+    end if;
+    return c;
+  end function;
+  function g (c : character) return integer is
+  begin
+    return character'pos(c);
+  end function;
+  signal y : character;
+  signal u : std_ulogic;
+  constant s1 : string(1 to 3) := "a" & 'H' & 'b';
+  constant s2 : string(1 to 3) := ('x', '0', 'y');
+  constant v : std_ulogic_vector(1 to 2) := ('Z', 'W');
+begin
+  process (x)
+  begin
+    s <= '1';
+    b <= x = 'X';
+    case x is
+      when 'U' => o <= g('L');
+      when others => o <= character'pos(f) + character'pos(k);
+    end case;
+  end process;
+  y <= 'H';
+  u <= '-';
+end architecture;
+)"});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0u);
+  // Every constant written as a character literal, by its spelling.
+  struct Chars : public UhdmListener {
+    std::map<std::string, std::set<std::string>> values;
+    void enterConstant(const constant* c) override {
+      const std::string_view text = c->VpiDecompile();
+      if (text.size() == 3 && text.front() == '\'')
+        values[std::string(text)].insert(
+            StrCat(c->VpiValue(), "/", c->VpiSize()));
+    }
+  } chars;
+  chars.listenAny(d.get());
+  const std::map<std::string, std::string> want{
+      // character: a constant's value, a variable assignment, a comparison
+      // with a character, a return of a function returning character, a
+      // case choice on a character, an actual of a character formal, a
+      // concurrent assignment to a character signal.
+      {"'0'", "UINT:48/8"},
+      {"'1'", ""},  // both: '1' compared with c, and s <= '1'
+      {"'Z'", ""},  // both: returned as a character, an element of v
+      {"'X'", "UINT:88/8"},
+      {"'U'", "UINT:85/8"},
+      {"'L'", "UINT:76/8"},
+      {"'H'", "UINT:72/8"},   // also an operand of a string concatenation
+      {"'x'", "UINT:120/8"},  // an element of a string aggregate
+      // std_ulogic: one bit, also as an element of a std_ulogic_vector.
+      {"'-'", "BIN:x/1"},
+      {"'W'", ""},  // both: the character k and an element of v
+  };
+  for (const auto& [text, value] : want) {
+    SCOPED_TRACE(text);
+    auto it = chars.values.find(text);
+    ASSERT_NE(it, chars.values.end());
+    if (text == "'Z'") {
+      EXPECT_EQ(it->second, (std::set<std::string>{"BIN:z/1", "UINT:90/8"}));
+      continue;
+    }
+    if (text == "'W'") {
+      EXPECT_EQ(it->second, (std::set<std::string>{"BIN:x/1", "UINT:87/8"}));
+      continue;
+    }
+    if (text == "'1'") {
+      EXPECT_EQ(it->second, (std::set<std::string>{"BIN:1/1", "UINT:49/8"}));
+      continue;
+    }
+    EXPECT_EQ(it->second, std::set<std::string>{value});
+  }
 }
 
 }  // namespace SURELOG

@@ -28,7 +28,7 @@ chandle_var                                            4
 class_defn                                            10
 class_typespec                                         6
 class_var                                              5
-constant                                            5830
+constant                                            5838
 cont_assign                                            6
 design                                                 1
 enum_const                                            37
@@ -52,7 +52,7 @@ logic_var                                            844
 method_task_call                                       2
 module_inst                                            2
 null_stmt                                              2
-operation                                           5453
+operation                                           5455
 package                                                4
 param_assign                                         587
 parameter                                            587
@@ -62,13 +62,13 @@ range                                                724
 real_typespec                                          2
 real_var                                             100
 ref_obj                                             9800
-ref_typespec                                        6041
+ref_typespec                                        6043
 return_stmt                                         1803
-string_typespec                                      147
+string_typespec                                      149
 struct_typespec                                        2
 struct_var                                           105
 sys_func_call                                        314
-tagged_pattern                                       145
+tagged_pattern                                       147
 task                                                  64
 task_call                                             83
 time_typespec                                          2
@@ -97,7 +97,7 @@ chandle_var                                            4
 class_defn                                            10
 class_typespec                                         6
 class_var                                              5
-constant                                            5831
+constant                                            5839
 cont_assign                                            6
 design                                                 1
 enum_const                                            42
@@ -121,7 +121,7 @@ logic_var                                           1120
 method_task_call                                       2
 module_inst                                            2
 null_stmt                                              4
-operation                                           7054
+operation                                           7056
 package                                                4
 param_assign                                         868
 parameter                                           1149
@@ -131,13 +131,13 @@ range                                                777
 real_typespec                                          2
 real_var                                             100
 ref_obj                                            13313
-ref_typespec                                        7895
+ref_typespec                                        7897
 return_stmt                                         2410
-string_typespec                                      147
+string_typespec                                      149
 struct_typespec                                        2
 struct_var                                           105
 sys_func_call                                        464
-tagged_pattern                                       145
+tagged_pattern                                       147
 task                                                 108
 task_call                                            138
 time_typespec                                          2
@@ -129892,6 +129892,31 @@ design: (dut)
     |vpiName:r
     |vpiFullName:work@dut.r
     |vpiNetType:36
+    |vpiExpr:
+    \_operation: , line:12:46, endln:12:61
+      |vpiParent:
+      \_logic_net: (work@dut.r), line:12:10, endln:12:11
+      |vpiOpType:75
+      |vpiOperand:
+      \_tagged_pattern: , line:12:47, endln:12:53
+        |vpiParent:
+        \_operation: , line:12:46, endln:12:61
+        |vpiPattern:
+        \_constant: , line:12:57, endln:12:60
+          |vpiParent:
+          \_tagged_pattern: , line:12:47, endln:12:53
+          |vpiDecompile:'0'
+          |vpiSize:1
+          |BIN:0
+          |vpiConstType:3
+        |vpiTypespec:
+        \_ref_typespec: (work@dut.r.default)
+          |vpiParent:
+          \_tagged_pattern: , line:12:47, endln:12:53
+          |vpiName:default
+          |vpiFullName:work@dut.r.default
+          |vpiActual:
+          \_string_typespec: (default), line:12:47, endln:12:53
   |vpiNet:
   \_logic_net: (work@dut.osc), line:15:10, endln:15:13
     |vpiParent:
@@ -129907,6 +129932,14 @@ design: (dut)
     |vpiName:osc
     |vpiFullName:work@dut.osc
     |vpiNetType:36
+    |vpiExpr:
+    \_constant: , line:15:29, endln:15:32
+      |vpiParent:
+      \_logic_net: (work@dut.osc), line:15:10, endln:15:13
+      |vpiDecompile:'0'
+      |vpiSize:1
+      |BIN:0
+      |vpiConstType:3
   |vpiNet:
   \_logic_net: (work@dut.dly), line:16:10, endln:16:13
     |vpiParent:
@@ -130780,6 +130813,31 @@ design: (dut)
     |vpiName:r
     |vpiFullName:work@dut.r
     |vpiNetType:36
+    |vpiExpr:
+    \_operation: , line:12:46, endln:12:61
+      |vpiParent:
+      \_logic_net: (work@dut.r), line:12:10, endln:12:11
+      |vpiOpType:75
+      |vpiOperand:
+      \_tagged_pattern: , line:12:47, endln:12:53
+        |vpiParent:
+        \_operation: , line:12:46, endln:12:61
+        |vpiPattern:
+        \_constant: , line:12:57, endln:12:60
+          |vpiParent:
+          \_tagged_pattern: , line:12:47, endln:12:53
+          |vpiDecompile:'0'
+          |vpiSize:1
+          |BIN:0
+          |vpiConstType:3
+        |vpiTypespec:
+        \_ref_typespec: (work@dut.r.default)
+          |vpiParent:
+          \_tagged_pattern: , line:12:47, endln:12:53
+          |vpiName:default
+          |vpiFullName:work@dut.r.default
+          |vpiActual:
+          \_string_typespec: (default), line:12:47, endln:12:53
   |vpiNet:
   \_logic_net: (work@dut.osc), line:15:10, endln:15:13
     |vpiParent:
@@ -130795,6 +130853,14 @@ design: (dut)
     |vpiName:osc
     |vpiFullName:work@dut.osc
     |vpiNetType:36
+    |vpiExpr:
+    \_constant: , line:15:29, endln:15:32
+      |vpiParent:
+      \_logic_net: (work@dut.osc), line:15:10, endln:15:13
+      |vpiDecompile:'0'
+      |vpiSize:1
+      |BIN:0
+      |vpiConstType:3
   |vpiNet:
   \_logic_net: (work@dut.dly), line:16:10, endln:16:13
     |vpiParent:
@@ -221927,6 +221993,10 @@ design: (dut)
   |vpiFullName:work@dut.counter_t.incr
   |vpiStmt:
   \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
+\_string_typespec: (default), line:12:47, endln:12:53
+  |vpiParent:
+  \_tagged_pattern: , line:12:47, endln:12:53
+  |vpiName:default
 \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
   |vpiParent:
   \_class_defn: (work@dut.counter_t), file:${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd, line:4:3, endln:6:17
@@ -221984,6 +222054,10 @@ design: (dut)
   |vpiFullName:work@dut.counter_t.incr
   |vpiStmt:
   \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
+\_string_typespec: (default), line:12:47, endln:12:53
+  |vpiParent:
+  \_tagged_pattern: , line:12:47, endln:12:53
+  |vpiName:default
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0

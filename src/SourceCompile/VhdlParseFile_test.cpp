@@ -107,6 +107,44 @@ TEST(VhdlParseFile, ToolDirectives) {
   EXPECT_EQ(VhdlParseFile::applyToolDirectives("no directive"), "no directive");
 }
 
+TEST(VhdlParseFile, TranslateOff) {
+  // GhdlGna issue578 generics.vhdl: the region may start and end mid-line.
+  const std::string src =
+      "constant synthesis : boolean := true -- synthesis translate_off\n"
+      "  and false -- synthesis translate_on\n;\n";
+  const std::string out = VhdlParseFile::applyTranslateOff(src);
+  EXPECT_EQ(out.size(), src.size());
+  EXPECT_EQ(std::count(out.begin(), out.end(), '\n'), 3);
+  EXPECT_EQ(out.find("false"), std::string::npos);
+  EXPECT_NE(out.find(":= true"), std::string::npos);
+  EXPECT_NE(out.find(';'), std::string::npos);
+  // Every prefix, any case; rtl_synthesis off/on (IEEE 1076.6).
+  for (const char* p :
+       {"-- pragma translate_off\nx\n-- pragma translate_on\ny",
+        "--SYNOPSYS Translate_Off\nx\n--synopsys translate_on\ny",
+        "-- rtl_synthesis off\nx\n-- rtl_synthesis on\ny"}) {
+    const std::string o = VhdlParseFile::applyTranslateOff(p);
+    EXPECT_EQ(o.find('x'), std::string::npos) << p;
+    EXPECT_NE(o.find('y'), std::string::npos) << p;
+  }
+  // Not a comment: `--` inside a string or a character literal.
+  const std::string lit =
+      "s := \"-- synthesis translate_off\"; c := '-'; d := '-';\nx\n";
+  EXPECT_EQ(VhdlParseFile::applyTranslateOff(lit), lit);
+  // A tick after a name is an attribute, not a character literal.
+  const std::string attr =
+      "a := t'high; -- pragma translate_off\nb\n-- pragma translate_on\n";
+  EXPECT_EQ(VhdlParseFile::applyTranslateOff(attr).find('b'),
+            std::string::npos);
+  // An ordinary comment and text without a pragma are untouched.
+  EXPECT_EQ(VhdlParseFile::applyTranslateOff("a -- translate_off\nb"),
+            "a -- translate_off\nb");
+  // An unterminated region runs to the end of the file.
+  EXPECT_EQ(VhdlParseFile::applyTranslateOff("a\n-- pragma translate_off\nb\nc")
+                .find_first_of("bc"),
+            std::string::npos);
+}
+
 TEST(VhdlParseFile, ToolDirectiveMessages) {
   // `warning and `error report their string only in text that is analyzed,
   // at any depth of nesting.

@@ -3820,7 +3820,6 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm vests
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm vhdl2008.vhd -l vhdl2008.vhd.log
-[ERR:UH0700] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vhdl2008.vhd:119:13: Unsupported expression "120d"83298148949012041209428481024019511"".
 [ERR:UH0700] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vhdl2008.vhd:126:13: Unsupported expression "d"C4"".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vhdl2008.vhd:186:25: Unsupported data type "b4'subtype".
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vhdl2008.vhd:188:25: Unsupported data type "y'element".
@@ -3833,7 +3832,7 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm vhdl2
 [ERR:UH0705] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vhdl2008.vhd:324:22: Unsupported data type "p(p'low)'subtype".
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 11
+[  ERROR] : 10
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm vhdl2019.vhd -l vhdl2019.vhd.log
@@ -5833,6 +5832,6 @@ Processing: -cd simp -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm table.
 Processed 910 tests.
 [  FATAL] : 0
 [ SYNTAX] : 153
-[  ERROR] : 124
+[  ERROR] : 123
 [WARNING] : 93
 [   NOTE] : 0

@@ -380,6 +380,109 @@ std::string VhdlParseFile::applyToolDirectives(
   return out;
 }
 
+// Whether `comment` (from its `--`) is a translate_off (1) / translate_on (2)
+// pragma, else 0.
+static int translatePragma(std::string_view comment) {
+  std::string c(comment.substr(2));
+  for (char& ch : c) ch = static_cast<char>(tolower(ch));
+  std::vector<std::string> words;
+  size_t i = 0;
+  while (i < c.size() && words.size() < 3) {
+    while (i < c.size() && isspace(static_cast<unsigned char>(c[i]))) ++i;
+    size_t b = i;
+    while (i < c.size() && !isspace(static_cast<unsigned char>(c[i]))) ++i;
+    if (i > b) words.emplace_back(c.substr(b, i - b));
+  }
+  if (words.size() < 2) return 0;
+  const std::string& p = words[0];
+  const std::string& w = words[1];
+  if (p == "pragma" || p == "synthesis" || p == "synopsys") {
+    if (w == "translate_off") return 1;
+    if (w == "translate_on") return 2;
+  } else if (p == "rtl_synthesis") {
+    if (w == "off") return 1;
+    if (w == "on") return 2;
+  }
+  return 0;
+}
+
+std::string VhdlParseFile::applyTranslateOff(const std::string& text) {
+  if (text.find("translate_o") == std::string::npos &&
+      text.find("rtl_synthesis") == std::string::npos) {
+    std::string lowered = text;
+    for (char& ch : lowered) ch = static_cast<char>(tolower(ch));
+    if (lowered.find("translate_o") == std::string::npos &&
+        lowered.find("rtl_synthesis") == std::string::npos)
+      return text;
+  }
+  std::string out = text;
+  bool off = false;
+  // The last non-blank character outside a comment: a tick after a name or
+  // a closing bracket is an attribute, not a character literal.
+  char prev = 0;
+  const size_t n = text.size();
+  size_t i = 0;
+  auto blank = [&](size_t b, size_t e) {
+    if (!off) return;
+    for (size_t k = b; k < e && k < n; ++k)
+      if (out[k] != '\n' && out[k] != '\r') out[k] = ' ';
+  };
+  while (i < n) {
+    const char ch = text[i];
+    if (ch == '-' && i + 1 < n && text[i + 1] == '-') {
+      size_t e = text.find('\n', i);
+      if (e == std::string::npos) e = n;
+      const int p = translatePragma(std::string_view(text).substr(i, e - i));
+      if (p == 1) {
+        off = true;
+      } else if (p == 2) {
+        off = false;
+      } else {
+        blank(i, e);
+      }
+      i = e;
+      continue;
+    }
+    if (ch == '/' && i + 1 < n && text[i + 1] == '*') {
+      size_t e = text.find("*/", i + 2);
+      e = e == std::string::npos ? n : e + 2;
+      blank(i, e);
+      i = e;
+      continue;
+    }
+    if (ch == '"') {
+      size_t e = i + 1;
+      while (e < n && text[e] != '\n') {
+        if (text[e] == '"') {
+          if (e + 1 < n && text[e + 1] == '"') {
+            e += 2;
+            continue;
+          }
+          ++e;
+          break;
+        }
+        ++e;
+      }
+      blank(i, e);
+      prev = '"';
+      i = e;
+      continue;
+    }
+    if (ch == '\'' && i + 2 < n && text[i + 2] == '\'' &&
+        !(isalnum(static_cast<unsigned char>(prev)) || prev == '_' ||
+          prev == ')' || prev == ']')) {
+      blank(i, i + 3);
+      prev = '\'';
+      i += 3;
+      continue;
+    }
+    blank(i, i + 1);
+    if (!isspace(static_cast<unsigned char>(ch))) prev = ch;
+    ++i;
+  }
+  return out;
+}
+
 bool VhdlParseFile::parse() {
   FileSystem* const fileSystem = FileSystem::getInstance();
   std::string content;
@@ -393,6 +496,7 @@ bool VhdlParseFile::parse() {
   std::vector<DirectiveMessage> messages;
   std::string text =
       applyToolDirectives(toUtf8(content), m_condIdentifiers, &messages);
+  if (m_filterTranslateOff) text = applyTranslateOff(text);
   bool directiveError = false;
   for (const DirectiveMessage& m : messages) {
     Location loc(m_fileId, m.line, m.column,

@@ -785,6 +785,9 @@ bool Compiler::parseVhdl_() {
     const auto* conds = m_commandLineParser->getVhdlFileConditions(fileId);
     parser->setCondIdentifiers(
         conds ? *conds : m_commandLineParser->getVhdlCondIdentifiers());
+    parser->setFilterTranslateOff(
+        m_commandLineParser->reportNonSynthesizable() ||
+        m_commandLineParser->filterProtectedRegions());
     ok &= parser->parse();
     for (const std::string& name : parser->entityNames())
       m_vhdlEntities.insert(name);

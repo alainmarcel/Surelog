@@ -98,6 +98,16 @@ class VhdlParseFile final {
     m_condIdentifiers = user;
   }
 
+  // Synthesis pragmas: the text between a `-- pragma translate_off` comment
+  // (or the `synthesis` / `synopsys` prefix, or `-- rtl_synthesis off`, IEEE
+  // 1076.6) and the matching `translate_on` / `rtl_synthesis on` comment is
+  // blanked, newlines kept, so that every line keeps its number.  The
+  // comments themselves stay.  A `--` inside a string or character literal
+  // is not a comment.  Applied under -synth and -filterprotected, as the
+  // SystemVerilog preprocessor does.
+  static std::string applyTranslateOff(const std::string& text);
+  void setFilterTranslateOff(bool filter) { m_filterTranslateOff = filter; }
+
   PathId getFileId() const { return m_fileId; }
   SymbolTable* getSymbolTable() const { return m_symbolTable; }
   ErrorContainer* getErrorContainer() const { return m_errors; }
@@ -128,6 +138,7 @@ class VhdlParseFile final {
   uint32_t m_syntaxErrors = 0;
   std::string m_library = "work";
   bool m_libraryCell = false;
+  bool m_filterTranslateOff = false;
   CondIdentifiers m_condIdentifiers;
 
   std::unique_ptr<antlr4::ANTLRInputStream> m_input;
