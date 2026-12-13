@@ -26,6 +26,7 @@
 #include <parser/SV3_1aLexer.h>
 
 #include <algorithm>
+#include <cctype>
 #include <climits>
 #include <cmath>
 #include <cstddef>
@@ -827,17 +828,11 @@ static bool isSvKeyword(std::string_view name) {
   return keywords.find(name) != keywords.end();
 }
 
-bool Compiler::addVhdlSvBind_() {
-  if (m_vhdlParseFiles.empty() || !m_commandLineParser->elaborate())
-    return true;
-  // A parse tree recovered from a syntax error is never built.
-  if (m_errors->getErrorStats().nbSyntax != 0) return true;
-  auto& userTops = m_commandLineParser->getTopLevelModules();
-  std::vector<VhdlUhdmBuilder::SvRequest> requests = VhdlUhdmBuilder::probe(
-      getVhdlParseFiles(),
-      std::vector<std::string>(userTops.begin(), userTops.end()));
-  // A unit named by a keyword is no SystemVerilog module this source can
-  // name; its instance stays an unresolved reference.
+// A request SystemVerilog cannot express: a unit named by a keyword is no
+// SystemVerilog module this source can name; its instance stays an
+// unresolved reference.
+static void dropKeywordRequests(
+    std::vector<VhdlUhdmBuilder::SvRequest>& requests) {
   requests.erase(std::remove_if(requests.begin(), requests.end(),
                                 [](const VhdlUhdmBuilder::SvRequest& r) {
                                   return isSvKeyword(r.module) ||
@@ -848,18 +843,152 @@ bool Compiler::addVhdlSvBind_() {
                                              });
                                 }),
                  requests.end());
-  if (requests.empty()) return true;
+}
+
+static std::vector<std::string> requestKeys(
+    const std::vector<VhdlUhdmBuilder::SvRequest>& requests) {
+  std::vector<std::string> keys;
+  keys.reserve(requests.size());
+  for (const VhdlUhdmBuilder::SvRequest& r : requests) keys.push_back(r.key());
+  std::sort(keys.begin(), keys.end());
+  return keys;
+}
+
+// The probe elaborates the VHDL design alone: a VHDL entity instantiated
+// from SystemVerilog is elaborated with its generic defaults, not with the
+// values SystemVerilog gives it, and the defparams and binds of the
+// SystemVerilog sources are not seen.  Only a compilation of the whole design
+// tells what it asks for, and it is needed only when a SystemVerilog source
+// names a VHDL entity.
+// The identifiers of the SystemVerilog sources, and those written before
+// `::` (a package or a class).  Comments and strings are not skipped: a
+// name there only costs a compilation that changes nothing.
+void Compiler::scanSvSources_(VhdlUhdmBuilder::SvMirror& scan) const {
+  FileSystem* const fileSystem = FileSystem::getInstance();
+  for (const PathId& fileId : m_commandLineParser->getSourceFiles()) {
+    if (std::find(m_vhdlFiles.begin(), m_vhdlFiles.end(), fileId) !=
+        m_vhdlFiles.end())
+      continue;
+    std::string text;
+    if (!fileSystem->readContent(fileId, text)) continue;
+    std::string previous;
+    for (size_t i = 0; i < text.size();) {
+      const unsigned char c = text[i];
+      if (!(std::isalpha(c) || c == '_')) {
+        ++i;
+        continue;
+      }
+      size_t j = i;
+      while (j < text.size() &&
+             (std::isalnum(static_cast<unsigned char>(text[j])) ||
+              text[j] == '_' || text[j] == '$'))
+        ++j;
+      std::string word = text.substr(i, j - i);
+      size_t k = j;
+      while (k < text.size() && (text[k] == ' ' || text[k] == '\t')) ++k;
+      if (text.compare(k, 2, "::") == 0) scan.packages.insert(word);
+      if (previous == "package") scan.declared.insert(word);
+      scan.words.insert(word);
+      previous = std::move(word);
+      i = j;
+    }
+  }
+}
+
+// The probe elaborates the VHDL design alone: a VHDL entity instantiated
+// from SystemVerilog is elaborated with its generic defaults, not with the
+// values SystemVerilog gives it, and the defparams and binds of the
+// SystemVerilog sources are not seen.  Only a compilation of the whole design
+// tells what it asks for, and it is needed only when a SystemVerilog source
+// names a VHDL entity.
+bool Compiler::vhdlSvBindNeedsPreRun_(
+    const std::vector<VhdlUhdmBuilder::SvRequest>& requests,
+    const VhdlUhdmBuilder::SvMirror& scan) const {
+  if (m_commandLineParser->link() || m_commandLineParser->sepComp())
+    return false;
+  bool namesEntity = false;
+  bool hasBind = false;
+  for (const std::string& word : scan.words) {
+    std::string w = word;
+    std::transform(w.begin(), w.end(), w.begin(),
+                   [](unsigned char c) { return std::tolower(c); });
+    if (w == "bind") hasBind = true;
+    if (m_vhdlEntities.find(w) != m_vhdlEntities.end()) namesEntity = true;
+  }
+  return namesEntity && (hasBind || !requests.empty());
+}
+
+// Compiles the design, quietly and in memory, with the source generated from
+// `requests`; `asked` receives what its VHDL elaboration asked for.
+bool Compiler::preRunVhdlSvBind_(
+    const std::vector<VhdlUhdmBuilder::SvRequest>& requests,
+    std::vector<VhdlUhdmBuilder::SvRequest>& asked) {
+  ErrorContainer errors(m_symbolTable);
+  std::unique_ptr<CommandLineParser> clp =
+      m_commandLineParser->quietCopy(&errors);
+  errors.registerCmdLine(clp.get());
+  Compiler nested(clp.get(), &errors, m_symbolTable);
+  nested.m_vhdlForcedSvRequests = &requests;
+  nested.m_vhdlForcedMirror = m_vhdlForcedMirror;
+  const bool ok = nested.compile();
+  if (CompileDesign* comp = nested.m_compileDesign) {
+    comp->getSerializer().Purge();
+    delete comp;
+    nested.m_compileDesign = nullptr;
+  }
+  if (!ok || !nested.m_vhdlAskedSvRequestsSet) return false;
+  asked = std::move(nested.m_vhdlAskedSvRequests);
+  return true;
+}
+
+bool Compiler::addVhdlSvBind_() {
+  if (m_vhdlParseFiles.empty() || !m_commandLineParser->elaborate())
+    return true;
+  // A parse tree recovered from a syntax error is never built.
+  if (m_errors->getErrorStats().nbSyntax != 0) return true;
+  auto& userTops = m_commandLineParser->getTopLevelModules();
+  std::vector<VhdlUhdmBuilder::SvRequest> requests;
+  std::string mirror;
+  if (m_vhdlForcedSvRequests != nullptr) {
+    requests = *m_vhdlForcedSvRequests;
+    mirror = m_vhdlForcedMirror;
+  } else {
+    VhdlUhdmBuilder::SvMirror scan;
+    scanSvSources_(scan);
+    requests = VhdlUhdmBuilder::probe(
+        getVhdlParseFiles(),
+        std::vector<std::string>(userTops.begin(), userTops.end()), &scan,
+        &mirror);
+    m_vhdlForcedMirror = mirror;
+    dropKeywordRequests(requests);
+    if (vhdlSvBindNeedsPreRun_(requests, scan)) {
+      // Each round elaborates what the previous one asked for, which may
+      // ask for more: a chain SystemVerilog -> VHDL -> SystemVerilog ->
+      // VHDL -> ... settles in one round per crossing.
+      constexpr int kMaxRounds = 4;
+      for (int round = 0; round < kMaxRounds; ++round) {
+        std::vector<VhdlUhdmBuilder::SvRequest> asked;
+        if (!preRunVhdlSvBind_(requests, asked)) break;
+        dropKeywordRequests(asked);
+        const bool settled = requestKeys(asked) == requestKeys(requests);
+        requests = std::move(asked);
+        if (settled) break;
+      }
+    }
+  }
+  if (requests.empty() && mirror.empty()) return true;
   FileSystem* const fileSystem = FileSystem::getInstance();
   const PathId dirId = m_commandLineParser->getCompileDirId();
   fileSystem->mkdirs(dirId);
   const PathId fileId =
       fileSystem->getChild(dirId, "vhdl_sv_bind.sv", m_symbolTable);
-  if (!fileSystem->writeContent(
-          fileId, VhdlUhdmBuilder::svBindSource(requests, m_vhdlSvInstances)))
-    return false;
+  std::string source = mirror;
+  if (!requests.empty())
+    source += VhdlUhdmBuilder::svBindSource(requests, m_vhdlSvInstances);
+  if (!fileSystem->writeContent(fileId, source)) return false;
   m_vhdlSvBindFileId = fileId;
   // With explicit tops, the bind module must be elaborated too.
-  if (!userTops.empty())
+  if (!userTops.empty() && !requests.empty())
     m_commandLineParser->setTopLevelModule(VhdlUhdmBuilder::kSvBindModule);
   CompilationUnit* compUnit = m_commonCompilationUnit;
   addSourceFile_(fileId, compUnit);

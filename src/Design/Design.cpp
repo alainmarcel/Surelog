@@ -428,15 +428,44 @@ bool Design::isSimpleDefParamPath(DefParam* def) const {
   return true;
 }
 
-void Design::checkDefParamUsage(DefParam* parent) {
+bool Design::isExternalDefParam(
+    DefParam* def,
+    const std::function<bool(std::string_view)>& isExternal) const {
+  if (!isExternal) return false;
+  for (DefParam* p = def->getParent(); p; p = p->getParent()) {
+    if (ModuleInstance* inst = findInstance(p->getFullName()))
+      return inst->getDefinition() == nullptr &&
+             isExternal(inst->getModuleName());
+  }
+  return false;
+}
+
+void Design::collectExternalDefParams(
+    std::vector<DefParam*>& out,
+    const std::function<bool(std::string_view)>& isExternal, DefParam* parent) {
+  if (parent == nullptr) {
+    for (const auto& top : m_defParams)
+      collectExternalDefParams(out, isExternal, top.second);
+    return;
+  }
+  if (parent->getValue() && !parent->isUsed() &&
+      isExternalDefParam(parent, isExternal))
+    out.push_back(parent);
+  for (const auto& child : parent->getChildren())
+    collectExternalDefParams(out, isExternal, child.second);
+}
+
+void Design::checkDefParamUsage(
+    DefParam* parent, const std::function<bool(std::string_view)>& isExternal) {
   if (parent == nullptr) {
     // Start by all the top defs of the trie
     for (const auto& top : m_defParams) {
-      checkDefParamUsage(top.second);
+      checkDefParamUsage(top.second, isExternal);
     }
   } else {
     // Check the leaf
-    if (parent->getValue() && (!parent->isUsed())) {
+    if (parent->getValue() && (!parent->isUsed()) &&
+        !isExternalDefParam(parent, isExternal)) {
       if (parent->getParent()) {
         ModuleInstance* inst = findInstance(parent->getParent()->getFullName());
         if (inst && (!inst->getDefinition())) {
@@ -463,7 +492,7 @@ void Design::checkDefParamUsage(DefParam* parent) {
       m_errors->addError(err);
     }
     for (const auto& param : parent->getChildren()) {
-      checkDefParamUsage(param.second);
+      checkDefParamUsage(param.second, isExternal);
     }
   }
 }

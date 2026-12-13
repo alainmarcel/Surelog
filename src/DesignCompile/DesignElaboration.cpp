@@ -3157,7 +3157,11 @@ std::vector<std::string_view> DesignElaboration::collectParams_(
 
 void DesignElaboration::checkElaboration_() {
   Design* design = m_compileDesign->getCompiler()->getDesign();
-  design->checkDefParamUsage();
+  // A defparam into a VHDL instance is applied by the VHDL elaboration.
+  Compiler* const compiler = m_compileDesign->getCompiler();
+  design->checkDefParamUsage(nullptr, [compiler](std::string_view name) {
+    return compiler->isVhdlEntity(name);
+  });
   checkConfigurations_();
 
   // Command line override

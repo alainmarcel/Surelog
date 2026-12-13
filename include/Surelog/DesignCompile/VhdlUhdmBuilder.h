@@ -40,8 +40,10 @@
 #define SURELOG_VHDLUHDMBUILDER_H
 #pragma once
 
+#include <cstdint>
 #include <filesystem>
 #include <map>
+#include <set>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -87,10 +89,28 @@ class VhdlUhdmBuilder final {
   };
   static constexpr std::string_view kSvBindModule = "surelog_vhdl_sv_bind";
 
-  // Runs the VHDL elaboration without building a model or reporting.
+  // VHDL packages SystemVerilog imports (Questa's -mixedsvvh): each is
+  // mirrored as a SystemVerilog package of the same name, its constants as
+  // localparams and its record types as packed structs, so that
+  // SystemVerilog compiles against it.  The VHDL package itself is the one
+  // the model keeps.  `packages`: the names SystemVerilog writes before
+  // `::`; `words`: its identifiers, whose spelling a VHDL name -- which has
+  // no case -- takes.
+  // `declared`: the packages SystemVerilog declares itself, which are not
+  // mirrored.
+  struct SvMirror {
+    std::set<std::string> packages;
+    std::set<std::string> words;
+    std::set<std::string> declared;
+  };
+
+  // Runs the VHDL elaboration without building a model or reporting.  With
+  // `mirror`, `mirrorSource` receives the SystemVerilog source of the
+  // packages it names that are VHDL ones.
   static std::vector<SvRequest> probe(
       const std::vector<VhdlParseFile*>& files,
-      const std::vector<std::string>& requestedTops);
+      const std::vector<std::string>& requestedTops,
+      const SvMirror* mirror = nullptr, std::string* mirrorSource = nullptr);
 
   // The SystemVerilog source of kSvBindModule; `instances` receives, for
   // each request key, the names of the instances standing for it.
@@ -109,6 +129,56 @@ class VhdlUhdmBuilder final {
 
   // The instances svBindSource() named, for build() to bind.
   void setSvInstances(const std::multimap<std::string, std::string>* instances);
+
+  // A SystemVerilog defparam that names an object at or below a VHDL
+  // instance (Design::collectExternalDefParams): the parameter of a
+  // SystemVerilog module VHDL instantiates, or a generic of a VHDL entity.
+  // Not standard -- Questa refuses a defparam across the boundary -- but
+  // applied as Quartus does.
+  struct SvDefparam {
+    std::string path;   // as SystemVerilog spells it: work@top.u_v.g[2].u_s.W
+    std::string value;  // as UHDM spells a value: UINT:6, STRING:abc, ...
+    int32_t size = 0;
+    std::string file;  // where the defparam is
+    uint32_t line = 0;
+    uint16_t column = 0;
+  };
+  // Applied by build(); one no instance takes is reported.
+  void setSvDefparams(std::vector<SvDefparam> defparams);
+
+  // A SystemVerilog bind directive whose target is a VHDL entity:
+  // `bind <target> <module> #(<params>) <name> (<ports>);`.  The bound
+  // instance is added to every elaborated instance of the entity, its
+  // connections resolved in the entity's scope.  Questa-style.
+  struct SvBind {
+    std::string target;  // the entity, as written
+    std::string module;  // the bound SystemVerilog module
+    std::string name;    // its instance name
+    // (formal, SystemVerilog literal), as in SvRequest.
+    std::vector<std::pair<std::string, std::string>> params;
+    // (formal, actual name): an empty formal is positional, "*" stands for
+    // `.*`, an empty actual leaves the port open.
+    std::vector<std::pair<std::string, std::string>> ports;
+    // A connection that is not a name, which is not supported.
+    bool unsupportedPort = false;
+    std::string file;  // where the bind is
+    uint32_t line = 0;
+    uint16_t column = 0;
+    uint32_t endLine = 0;
+    uint16_t endColumn = 0;
+  };
+  void setSvBinds(std::vector<SvBind> binds);
+
+  // A value as UHDM spells it (UINT:6, STRING:abc, ...) as a SystemVerilog
+  // literal of `size` bits; false when it has no such spelling.
+  static bool svLiteralOf(std::string_view value, int64_t size,
+                          std::string& out);
+
+  // The requests build() made, in order, whether the generated source had an
+  // instance for each or not.  A probe sees no SystemVerilog, so the generics
+  // SystemVerilog gives a VHDL instance are not its own: a compilation of the
+  // design with the probed source tells what the design actually asks for.
+  const std::vector<SvRequest>& askedSvRequests() const;
 
  private:
   class Impl;

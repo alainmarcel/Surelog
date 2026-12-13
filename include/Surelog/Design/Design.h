@@ -144,7 +144,24 @@ class Design final {
   std::map<std::string, DefParam*>& getDefParams() { return m_defParams; }
 
   bool isSimpleDefParamPath(DefParam* def) const;
-  void checkDefParamUsage(DefParam* parent = nullptr);
+  // `isExternal` tells a module name of another language (a VHDL entity):
+  // a defparam that names an object at or below an instance of one is left
+  // to that language's elaboration.
+  void checkDefParamUsage(
+      DefParam* parent = nullptr,
+      const std::function<bool(std::string_view)>& isExternal = nullptr);
+  // Whether `def` names an object at or below an instance that elaboration
+  // left without a definition and that `isExternal` claims: the deepest
+  // instance of its path.
+  bool isExternalDefParam(
+      DefParam* def,
+      const std::function<bool(std::string_view)>& isExternal) const;
+  // The defparams with a value no SystemVerilog parameter took that are
+  // external (isExternalDefParam).
+  void collectExternalDefParams(
+      std::vector<DefParam*>& out,
+      const std::function<bool(std::string_view)>& isExternal,
+      DefParam* parent = nullptr);
 
   ModuleInstance* findInstance(const std::vector<std::string>& path,
                                ModuleInstance* scope = nullptr) const;

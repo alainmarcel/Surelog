@@ -180,6 +180,31 @@ std::string idOf(antlr4::tree::ParseTree* t) {
   return lower(text);
 }
 
+// Whether `id` is an extended identifier (\Foo\).
+bool isExtendedId(std::string_view id) {
+  return id.size() >= 2 && id.front() == '\\' && id.back() == '\\';
+}
+
+// The name a VHDL identifier designates in SystemVerilog: an extended
+// identifier its characters, case kept (\\ is one backslash), a basic one
+// as it is spelled.
+std::string svNameOf(std::string_view id) {
+  if (!isExtendedId(id)) return std::string(id);
+  std::string out;
+  for (size_t k = 1; k + 1 < id.size(); k++) {
+    out.push_back(id[k]);
+    if (id[k] == '\\' && k + 2 < id.size() && id[k + 1] == '\\') k++;
+  }
+  return out;
+}
+
+// Whether the SystemVerilog name `sv` is the one the VHDL identifier `id`
+// (as idOf spells it) designates: exactly for an extended identifier,
+// without case for a basic one.
+bool svNameIs(std::string_view sv, std::string_view id) {
+  return isExtendedId(id) ? sv == svNameOf(id) : lower(sv) == id;
+}
+
 struct PackageInfo;
 struct GenericSubprogram;
 
@@ -1150,6 +1175,88 @@ class VhdlUhdmBuilder::Impl {
   // order of m_svInstances; filled the first time a key is asked for.
   std::unordered_map<std::string, std::deque<const std::string*>> m_svFree;
   module_inst* m_svBind = nullptr;
+  struct SvDefparamUse {
+    SvDefparam d;
+    std::string lowerPath;
+    bool used = false;
+  };
+  std::vector<SvDefparamUse> m_svDefparams;
+  std::vector<SvBind> m_svBinds;
+
+  // The defparams naming a parameter or generic of the instance `fullName`:
+  // the name as the defparam spells it.  Instance names compare as VHDL
+  // compares them, without case.
+  std::vector<std::pair<std::string, SvDefparamUse*>> defparamsOf(
+      std::string_view fullName) {
+    std::vector<std::pair<std::string, SvDefparamUse*>> out;
+    if (m_svDefparams.empty() || m_probe) return out;
+    const std::string prefix = lower(fullName) + ".";
+    for (SvDefparamUse& dp : m_svDefparams) {
+      if (dp.lowerPath.rfind(prefix, 0) != 0) continue;
+      std::string_view rest = std::string_view(dp.d.path).substr(prefix.size());
+      if (rest.empty() || rest.find_first_of(".[") != std::string_view::npos)
+        continue;
+      out.emplace_back(std::string(rest), &dp);
+    }
+    return out;
+  }
+
+  // A defparam's value as the actual of a generic.
+  bool genericOfValue(const SvDefparam& d, GenericActual& ga) {
+    const std::string_view v = d.value;
+    const size_t colon = v.find(':');
+    if (colon == std::string_view::npos) return false;
+    const std::string_view kind = v.substr(0, colon);
+    int type = 0;
+    if (kind == "INT")
+      type = vpiIntConst;
+    else if (kind == "UINT")
+      type = vpiUIntConst;
+    else if (kind == "DEC")
+      type = vpiDecConst;
+    else if (kind == "REAL")
+      type = vpiRealConst;
+    else if (kind == "BIN")
+      type = vpiBinaryConst;
+    else if (kind == "HEX")
+      type = vpiHexConst;
+    else if (kind == "OCT")
+      type = vpiOctConst;
+    else if (kind == "STRING")
+      type = vpiStringConst;
+    else
+      return false;
+    constant* k = s.MakeConstant();
+    k->VpiValue(d.value);
+    k->VpiDecompile(std::string(v.substr(colon + 1)));
+    k->VpiConstType(type);
+    k->VpiSize(d.size);
+    k->VpiFile(d.file);
+    k->VpiLineNo(d.line);
+    k->VpiColumnNo(d.column);
+    ga.ex = k;
+    if (type == vpiStringConst) {
+      ga.hasStr = true;
+      ga.str = std::string(v.substr(colon + 1));
+    } else if (type != vpiRealConst && constValue(k, ga.value)) {
+      ga.hasValue = true;
+    }
+    return true;
+  }
+
+  // A defparam no instance took names nothing.
+  void reportUnusedDefparams() {
+    if (m_probe) return;
+    for (const SvDefparamUse& dp : m_svDefparams) {
+      if (dp.used) continue;
+      const PathId fileId =
+          FileSystem::getInstance()->toPathId(dp.d.file, m_symbols);
+      Location l(fileId, dp.d.line, dp.d.column,
+                 m_symbols->registerSymbol(dp.d.path));
+      Error err(ErrorDefinition::ELAB_UNMATCHED_DEFPARAM, l);
+      m_errors->addError(err);
+    }
+  }
   // Where the objects of a vector of kSvBindModule are, by name: a design
   // with thousands of instances would otherwise scan the vector once per
   // instance.  The last one of a name is the one a scan from the front
@@ -1396,18 +1503,15 @@ class VhdlUhdmBuilder::Impl {
   }
 
   // A SystemVerilog module or user-defined primitive of the name `name`
-  // (VHDL's, so of any case) is defined.
+  // (VHDL's, so of any case) is defined.  // An extended identifier names it
+  // exactly.
   bool svUnitExists(const std::string& name) const {
     if (m_design == nullptr) return false;
     auto named = [&name](std::string_view def) {
       if (const size_t at = def.find('@'); at != std::string_view::npos)
         def.remove_prefix(at + 1);  // the library
       if (def.find("::") != std::string_view::npos) return false;
-      return def.size() == name.size() &&
-             std::equal(def.begin(), def.end(), name.begin(),
-                        [](unsigned char a, unsigned char b) {
-                          return std::tolower(a) == std::tolower(b);
-                        });
+      return svNameIs(def, name);
     };
     if (const VectorOfmodule_inst* v = m_design->AllModules())
       for (const module_inst* m : *v)
@@ -1428,7 +1532,7 @@ class VhdlUhdmBuilder::Impl {
       std::string_view def = m->VpiDefName();
       if (const size_t at = def.find('@'); at != std::string_view::npos)
         def.remove_prefix(at + 1);
-      if (def.find("::") == std::string_view::npos && lower(def) == name)
+      if (def.find("::") == std::string_view::npos && svNameIs(def, name))
         return m;
     }
     return nullptr;
@@ -15490,33 +15594,22 @@ class VhdlUhdmBuilder::Impl {
     return true;
   }
 
+  // A string as a SystemVerilog string literal.
+  static std::string svString(std::string_view body) {
+    std::string out = "\"";
+    for (char ch : body) {
+      if (ch == '"' || ch == '\\') out.push_back('\\');
+      out.push_back(ch);
+    }
+    out.push_back('"');
+    return out;
+  }
+
   // A folded VHDL constant as a SystemVerilog literal.
   static bool svLiteral(const any* e, std::string& out) {
     const constant* k = any_cast<const constant*>(e);
     if (k == nullptr) return false;
-    std::string_view v = k->VpiValue();
-    const size_t colon = v.find(':');
-    if (colon == std::string_view::npos) return false;
-    const std::string_view kind = v.substr(0, colon);
-    const std::string body(v.substr(colon + 1));
-    if (kind == "INT" || kind == "UINT" || kind == "DEC" || kind == "REAL") {
-      out = body;
-    } else if (kind == "BIN" || kind == "HEX" || kind == "OCT") {
-      if (body.empty()) return false;
-      const char base = kind == "BIN" ? 'b' : (kind == "HEX" ? 'h' : 'o');
-      out = (k->VpiSize() > 0 ? std::to_string(k->VpiSize()) : "") + "'" +
-            base + body;
-    } else if (kind == "STRING") {
-      out = "\"";
-      for (char ch : body) {
-        if (ch == '"' || ch == '\\') out.push_back('\\');
-        out.push_back(ch);
-      }
-      out.push_back('"');
-    } else {
-      return false;
-    }
-    return true;
+    return svLiteralOf(k->VpiValue(), k->VpiSize(), out);
   }
 
   // The request a VHDL instance of a non-VHDL unit makes; false when one
@@ -15574,10 +15667,16 @@ class VhdlUhdmBuilder::Impl {
         const bool simple = nm && nm->name_literal() && nm->name() == nullptr;
         std::string lit;
         int64_t v = 0;
+        std::string str;
         if (simple && locals && locals->count(idOf(nm)) != 0) {
           lit = locals->at(idOf(nm));
         } else if (value && evalExpr(ad->expression(), esc, v)) {
           lit = std::to_string(v);
+        } else if (simple && nm->name_literal()->identifier() &&
+                   evalString(nm, esc, str)) {
+          // A string generic or constant: its value, which a reference to
+          // it in the generated source could not name.
+          lit = svString(str);
         } else if (!svLiteral(buildActual(ae->actual_part(), esc), lit)) {
           if (formal.empty()) return false;
           continue;
@@ -15683,52 +15782,38 @@ class VhdlUhdmBuilder::Impl {
     const bool viaComponent = comp != nullptr;
     SvRequest r;
     if (!svRequest(ci, unitName, comp, sc, r, bindGenerics)) return false;
+    // A defparam onto a parameter of the instance overrides its actual.
+    for (auto& [name, dp] : defparamsOf(sc.fullName + "." + label)) {
+      std::string lit;
+      if (!svLiteralOf(dp->d.value, dp->d.size, lit)) continue;
+      dp->used = true;
+      auto it = std::find_if(r.params.begin(), r.params.end(),
+                             [&name = name](const auto& p) {
+                               return lower(p.first) == lower(name);
+                             });
+      if (it != r.params.end())
+        it->second = lit;
+      else
+        r.params.emplace_back(name, lit);
+    }
     if (m_probe) {
       m_requests.push_back(std::move(r));
       return true;
     }
-    if (m_svInstances == nullptr || m_svBind == nullptr) return false;
     const std::string key = r.key();
+    m_requests.push_back(std::move(r));
+    if (m_svInstances == nullptr || m_svBind == nullptr) return false;
     module_inst* sv = nullptr;
     udp* prim = nullptr;
     size_t pos = kNoSvObject;
-    auto [fit, fresh] = m_svFree.try_emplace(key);
-    std::deque<const std::string*>& free = fit->second;
-    if (fresh) {
-      auto [lo, hi] = m_svInstances->equal_range(key);
-      for (auto it = lo; it != hi; ++it) free.push_back(&it->second);
-    }
-    for (auto it = free.begin(); it != free.end(); ++it) {
-      const std::string& name = **it;
-      pos = svObjectNamed(m_svModuleIndex, m_svBind->Modules(), name,
-                          [](const module_inst*) { return true; });
-      if (pos != kNoSvObject) {
-        sv = (*m_svBind->Modules())[pos];
-      } else {
-        pos = svObjectNamed(
-            m_svUdpIndex, m_svBind->Primitives(), name,
-            [](const primitive* q) { return q->UhdmType() == uhdmudp; });
-        if (pos != kNoSvObject)
-          prim = static_cast<udp*>((*m_svBind->Primitives())[pos]);
-      }
-      if (sv || prim) {
-        free.erase(it);
-        break;
-      }
-    }
+    takeSvObject(key, sv, prim, pos);
     if (prim != nullptr)
       return instantiateUdp(ci, prim, pos, comp, f, label, sc, cont);
     // An undefined module is elaborated as work@<parent>::<name>.
     if (sv == nullptr || sv->VpiDefName().find("::") != std::string::npos)
       return false;
     const std::string fullName = sc.fullName + "." + label;
-    FullNameRenamer renamer(std::string(sv->VpiFullName()), fullName);
-    renamer.listenAny(sv);
-    m_svModuleIndex.rename(sv->VpiName(), label, pos);
-    sv->VpiName(label);
-    sv->VpiFullName(fullName);
-    sv->VpiTop(false);
-    sv->Instance(m_curModule);
+    moveSvModule(sv, pos, label, fullName);
     sv->VhpiCompInstKindP(viaComponent ? vhpiComp : vhpiDirect);
     if (viaComponent) sv->VhpiCompNameP(unitName);
 
@@ -15740,7 +15825,7 @@ class VhdlUhdmBuilder::Impl {
       auto portNamed = [&](const std::string& formal) -> port* {
         if (sv->Ports())
           for (port* q : *sv->Ports())
-            if (lower(q->VpiName()) == formal) return q;
+            if (svNameIs(q->VpiName(), formal)) return q;
         return nullptr;
       };
       // Ports associated piece by piece (LRM 6.5.7.1): `d(15 downto 8) =>
@@ -16026,6 +16111,132 @@ class VhdlUhdmBuilder::Impl {
     if (inst) hc->VpiFullName(fullName);
     hc->Actual_group(inst);
     return hc;
+  }
+
+  // Takes the next instance of kSvBindModule standing for `key`: a module
+  // or a UDP, at `pos` in its vector.
+  void takeSvObject(const std::string& key, module_inst*& sv, udp*& prim,
+                    size_t& pos) {
+    auto [fit, fresh] = m_svFree.try_emplace(key);
+    std::deque<const std::string*>& free = fit->second;
+    if (fresh) {
+      auto [lo, hi] = m_svInstances->equal_range(key);
+      for (auto it = lo; it != hi; ++it) free.push_back(&it->second);
+    }
+    for (auto it = free.begin(); it != free.end(); ++it) {
+      const std::string& name = **it;
+      pos = svObjectNamed(m_svModuleIndex, m_svBind->Modules(), name,
+                          [](const module_inst*) { return true; });
+      if (pos != kNoSvObject) {
+        sv = (*m_svBind->Modules())[pos];
+      } else {
+        pos = svObjectNamed(
+            m_svUdpIndex, m_svBind->Primitives(), name,
+            [](const primitive* q) { return q->UhdmType() == uhdmudp; });
+        if (pos != kNoSvObject)
+          prim = static_cast<udp*>((*m_svBind->Primitives())[pos]);
+      }
+      if (sv || prim) {
+        free.erase(it);
+        break;
+      }
+    }
+  }
+
+  // Moves the instance of kSvBindModule at `pos` under the unit being
+  // built, as `label`.
+  void moveSvModule(module_inst* sv, size_t pos, const std::string& label,
+                    const std::string& fullName) {
+    FullNameRenamer renamer(std::string(sv->VpiFullName()), fullName);
+    renamer.listenAny(sv);
+    m_svModuleIndex.rename(sv->VpiName(), label, pos);
+    sv->VpiName(label);
+    sv->VpiFullName(fullName);
+    sv->VpiTop(false);
+    sv->Instance(m_curModule);
+  }
+
+  // The SystemVerilog binds onto the entity `e`, added to its instance `m`:
+  // each bound module is requested as an instance VHDL makes, and its ports
+  // are connected to the objects of the entity its actuals name.
+  void buildSvBinds(const EntityInfo& e, VScope& sc, module_inst* m) {
+    for (const SvBind& b : m_svBinds) {
+      if (lower(b.target) != e.name) continue;
+      SvRequest r;
+      r.module = b.module;
+      r.params = b.params;
+      const std::string key = r.key();
+      m_requests.push_back(std::move(r));
+      if (m_probe || m_svInstances == nullptr || m_svBind == nullptr) continue;
+      const PathId fileId =
+          FileSystem::getInstance()->toPathId(b.file, m_symbols);
+      auto reportBind = [&](ErrorDefinition::ErrorType type,
+                            const std::string& text) {
+        Location l(fileId, b.line, b.column, m_symbols->registerSymbol(text));
+        Error err(type, l);
+        m_errors->addError(err);
+      };
+      module_inst* sv = nullptr;
+      udp* prim = nullptr;
+      size_t pos = kNoSvObject;
+      takeSvObject(key, sv, prim, pos);
+      if (sv == nullptr || sv->VpiDefName().find("::") != std::string::npos)
+        continue;  // SystemVerilog reported the undefined module
+      if (b.unsupportedPort)
+        reportBind(ErrorDefinition::UHDM_UNSUPPORTED_STMT,
+                   StrCat("bind ", b.target, " ", b.module, " ", b.name));
+      moveSvModule(sv, pos, b.name, sc.fullName + "." + b.name);
+      sv->VpiFile(b.file);
+      sv->VpiLineNo(b.line);
+      sv->VpiColumnNo(b.column);
+      sv->VpiEndLineNo(b.endLine);
+      sv->VpiEndColumnNo(b.endColumn);
+      auto connect = [&](port* p, const std::string& actual) {
+        const std::vector<Sym>* syms = sc.findAll(lower(actual));
+        if (syms == nullptr || syms->empty() || syms->front().obj == nullptr) {
+          reportBind(ErrorDefinition::UHDM_UNDECLARED_IDENTIFIER, actual);
+          return;
+        }
+        ref_obj* x = refTo(lower(actual), &syms->front(), nullptr, sc);
+        if (syms->front().ts) x->Typespec(refTs(syms->front().ts, x));
+        x->VpiFile(b.file);
+        x->VpiLineNo(b.line);
+        x->VpiColumnNo(b.column);
+        x->VpiParent(p);
+        p->High_conn(x);
+      };
+      if (sv->Ports()) {
+        size_t index = 0;
+        for (const auto& [formal, actual] : b.ports) {
+          if (formal == "*") {
+            // .*: each port not connected otherwise, to the object of its
+            // name.
+            for (port* p : *sv->Ports()) {
+              if (p->High_conn()) continue;
+              const std::vector<Sym>* syms = sc.findAll(lower(p->VpiName()));
+              if (syms && !syms->empty() && syms->front().obj)
+                connect(p, std::string(p->VpiName()));
+            }
+            continue;
+          }
+          port* p = nullptr;
+          if (formal.empty()) {
+            if (index < sv->Ports()->size()) p = sv->Ports()->at(index);
+            ++index;
+          } else {
+            for (port* q : *sv->Ports())
+              if (q->VpiName() == formal) p = q;
+          }
+          if (p == nullptr) {
+            reportBind(ErrorDefinition::ELAB_UNKNOWN_PORT,
+                       StrCat(b.module, ".", formal));
+            continue;
+          }
+          if (!actual.empty()) connect(p, actual);
+        }
+      }
+      addModule(m, sv);
+    }
   }
 
   // A user-defined primitive: its terminals are its header's ports, in order,
@@ -17111,12 +17322,13 @@ class VhdlUhdmBuilder::Impl {
     // interface port is associated member by member: the instance of the
     // interface and the members' assignments, by name.
     if (!m_elab && unknownUnit && !m_unitMissing && !partial.empty())
-      if (const module_inst* def = svDefinition(lower(unitName)))
+      if (const module_inst* def =
+              svDefinition(isExtendedId(unitName) ? unitName : lower(unitName)))
         for (auto it = partial.begin(); it != partial.end();) {
           const port* p = nullptr;
           if (def->Ports())
             for (const port* q : *def->Ports())
-              if (lower(q->VpiName()) == it->first) p = q;
+              if (svNameIs(q->VpiName(), it->first)) p = q;
           if (p == nullptr || interfaceOfPort(p) == nullptr) {
             ++it;
             continue;
@@ -19121,6 +19333,27 @@ class VhdlUhdmBuilder::Impl {
                            const std::map<std::string, GenericActual>* actuals,
                            const std::string& name,
                            const std::string& fullName) {
+    // A defparam onto a generic of the instance overrides its actual.
+    std::map<std::string, GenericActual> overridden;
+    if (m_elab && !m_svDefparams.empty()) {
+      std::vector<std::pair<std::string, SvDefparamUse*>> dps =
+          defparamsOf(fullName);
+      if (!dps.empty()) {
+        if (actuals) overridden = *actuals;
+        const Formals f = formalsOf(e.ctx->generic_clause(), nullptr);
+        for (auto& [name, dp] : dps) {
+          const std::string generic = lower(name);
+          GenericActual ga;
+          if (std::find(f.generics.begin(), f.generics.end(), generic) ==
+                  f.generics.end() ||
+              !genericOfValue(dp->d, ga))
+            continue;
+          dp->used = true;
+          overridden[generic] = ga;
+        }
+        actuals = &overridden;
+      }
+    }
     const VConfig* const config = m_instConfig;
     m_instConfig = nullptr;
     const std::string savedFile = m_file;
@@ -19395,6 +19628,7 @@ class VhdlUhdmBuilder::Impl {
           if (v.arch.empty() || v.arch == a->name) buildVunit(v, sc, m, built);
       }
     }
+    if (m_elab && !m_svBinds.empty()) buildSvBinds(e, sc, m);
     if (!m_unitTaskFuncs->empty()) m->Task_funcs(m_unitTaskFuncs);
 
     m_file = savedFile;
@@ -19770,6 +20004,121 @@ class VhdlUhdmBuilder::Impl {
     }
   }
 
+  // ------------------------------------------- VHDL packages mirrored to SV
+ public:
+  // The spellings SystemVerilog gives the VHDL name `name` (which has no
+  // case): those of its identifiers that are `name` without case, else the
+  // name itself.
+  static std::vector<std::string> svSpellings(
+      const std::string& name, const std::set<std::string>& words) {
+    std::vector<std::string> out;
+    for (const std::string& w : words)
+      if (lower(w) == name) out.push_back(w);
+    if (out.empty()) out.push_back(name);
+    return out;
+  }
+
+  // A typespec as a SystemVerilog data type; empty when it has none here.
+  static std::string svTypeOf(const typespec* ts,
+                              const std::set<std::string>& words) {
+    if (ts == nullptr) return "";
+    auto ranges = [](const VectorOfrange* rs, std::string& out) {
+      if (rs == nullptr) return true;
+      for (const range* r : *rs) {
+        int64_t l = 0, h = 0;
+        if (!constValue(r->Left_expr(), l) || !constValue(r->Right_expr(), h))
+          return false;
+        StrAppend(&out, " [", l, ":", h, "]");
+      }
+      return true;
+    };
+    std::string out;
+    if (const logic_typespec* lt = any_cast<const logic_typespec*>(ts)) {
+      if (lt->Elem_typespec()) return "";
+      out = "logic";
+      if (!ranges(lt->Ranges(), out)) return "";
+    } else if (const bit_typespec* bt = any_cast<const bit_typespec*>(ts)) {
+      out = "bit";
+      if (!ranges(bt->Ranges(), out)) return "";
+    } else if (any_cast<const int_typespec*>(ts) ||
+               any_cast<const integer_typespec*>(ts)) {
+      out = "int";
+    } else if (const struct_typespec* st =
+                   any_cast<const struct_typespec*>(ts)) {
+      if (st->Members() == nullptr) return "";
+      out = "struct packed {";
+      for (const typespec_member* m : *st->Members()) {
+        const std::string t = svTypeOf(
+            m->Typespec() ? m->Typespec()->Actual_typespec() : nullptr, words);
+        if (t.empty()) return "";
+        const std::vector<std::string> names =
+            svSpellings(std::string(m->VpiName()), words);
+        // A field has one name: the one SystemVerilog spells, if only one.
+        StrAppend(&out, " ", t, " ",
+                  names.size() == 1 ? names[0] : std::string(m->VpiName()),
+                  ";");
+      }
+      out += " }";
+    } else {
+      return "";
+    }
+    return out;
+  }
+
+  // The SystemVerilog source of the VHDL packages of `d` that `mirror`
+  // names.
+  static std::string svMirrorSource(const design* d, const SvMirror& mirror) {
+    std::string src;
+    if (d->AllPackages() == nullptr) return src;
+    for (const std::string& svName : mirror.packages) {
+      if (mirror.declared.count(svName) != 0) continue;
+      const package* pkg = nullptr;
+      for (const package* p : *d->AllPackages())
+        if (p->VpiLanguage() == vpiVhdlLanguage &&
+            p->VpiDefName() == StrCat("work@", lower(svName)))
+          pkg = p;
+      if (pkg == nullptr) continue;
+      StrAppend(&src, "package ", svName, ";\n");
+      if (pkg->Typespecs())
+        for (const typespec* ts : *pkg->Typespecs()) {
+          if (ts->VpiName().empty() ||
+              any_cast<const struct_typespec*>(ts) == nullptr)
+            continue;
+          const std::string t = svTypeOf(ts, mirror.words);
+          if (t.empty()) continue;
+          for (const std::string& n :
+               svSpellings(std::string(ts->VpiName()), mirror.words))
+            StrAppend(&src, "  typedef ", t, " ", n, ";\n");
+        }
+      if (pkg->Param_assigns())
+        for (const param_assign* pa : *pkg->Param_assigns()) {
+          const parameter* p = any_cast<const parameter*>(pa->Lhs());
+          const constant* k = any_cast<const constant*>(pa->Rhs());
+          if (p == nullptr || k == nullptr) continue;
+          std::string lit;
+          if (!VhdlUhdmBuilder::svLiteralOf(k->VpiValue(), k->VpiSize(), lit))
+            continue;
+          const typespec* pts =
+              p->Typespec() ? p->Typespec()->Actual_typespec() : nullptr;
+          std::string t;
+          if (k->VpiValue().rfind("STRING:", 0) == 0)
+            t = "string";
+          else if (pts == nullptr || any_cast<const int_typespec*>(pts) ||
+                   any_cast<const integer_typespec*>(pts))
+            t = "int";
+          else
+            t = svTypeOf(pts, mirror.words);
+          if (t.empty()) continue;
+          for (const std::string& n :
+               svSpellings(std::string(p->VpiName()), mirror.words))
+            StrAppend(&src, "  localparam ", t, " ", n, " = ", lit, ";\n");
+        }
+      src += "endpackage\n";
+    }
+    return src;
+  }
+
+ private:
   // ------------------------------------------------- mixed-language binding
   // The VHDL entity a SystemVerilog instance designates, when SystemVerilog
   // elaboration left the instance without a definition of its own.
@@ -19808,10 +20157,17 @@ class VhdlUhdmBuilder::Impl {
       for (param_assign* pa : *sv->Param_assigns()) {
         if (pa->Lhs() == nullptr) continue;
         GenericActual ga;
-        if (constValue(pa->Rhs(), ga.value))
+        if (constValue(pa->Rhs(), ga.value)) {
           ga.hasValue = true;
-        else
+        } else {
           ga.ex = dynamic_cast<expr*>(pa->Rhs());
+          // A string: its characters, for what is folded from it.
+          if (const constant* k = any_cast<const constant*>(pa->Rhs());
+              k && k->VpiValue().rfind("STRING:", 0) == 0) {
+            ga.hasStr = true;
+            ga.str = std::string(k->VpiValue().substr(7));
+          }
+        }
         generics[lower(pa->Lhs()->VpiName())] = ga;
       }
     }
@@ -20163,6 +20519,7 @@ class VhdlUhdmBuilder::Impl {
       for (VectorOfmodule_inst* v : {d->TopModules(), d->AllModules()})
         if (v) v->erase(std::remove_if(v->begin(), v->end(), isBind), v->end());
     }
+    reportUnusedDefparams();
     dropUnusedPrecompiled();
     return tops.empty() ? std::string() : m_entities[tops.front()].name;
   }
@@ -20185,7 +20542,46 @@ class VhdlUhdmBuilder::Impl {
     m_svInstances = inst;
     m_svFree.clear();
   }
+
+  const std::vector<SvRequest>& askedSvRequests() const { return m_requests; }
+
+  void setSvBinds(std::vector<SvBind> binds) { m_svBinds = std::move(binds); }
+
+  void setSvDefparams(std::vector<SvDefparam> defparams) {
+    m_svDefparams.clear();
+    for (SvDefparam& d : defparams) {
+      SvDefparamUse u;
+      u.lowerPath = lower(d.path);
+      u.d = std::move(d);
+      m_svDefparams.push_back(std::move(u));
+    }
+  }
 };
+
+bool VhdlUhdmBuilder::svLiteralOf(std::string_view v, int64_t size,
+                                  std::string& out) {
+  const size_t colon = v.find(':');
+  if (colon == std::string_view::npos) return false;
+  const std::string_view kind = v.substr(0, colon);
+  const std::string body(v.substr(colon + 1));
+  if (kind == "INT" || kind == "UINT" || kind == "DEC" || kind == "REAL") {
+    out = body;
+  } else if (kind == "BIN" || kind == "HEX" || kind == "OCT") {
+    if (body.empty()) return false;
+    const char base = kind == "BIN" ? 'b' : (kind == "HEX" ? 'h' : 'o');
+    out = (size > 0 ? std::to_string(size) : "") + "'" + base + body;
+  } else if (kind == "STRING") {
+    out = "\"";
+    for (char ch : body) {
+      if (ch == '"' || ch == '\\') out.push_back('\\');
+      out.push_back(ch);
+    }
+    out.push_back('"');
+  } else {
+    return false;
+  }
+  return true;
+}
 
 std::string VhdlUhdmBuilder::SvRequest::key() const {
   std::string k = module;
@@ -20196,13 +20592,17 @@ std::string VhdlUhdmBuilder::SvRequest::key() const {
 
 std::vector<VhdlUhdmBuilder::SvRequest> VhdlUhdmBuilder::probe(
     const std::vector<VhdlParseFile*>& files,
-    const std::vector<std::string>& requestedTops) {
+    const std::vector<std::string>& requestedTops, const SvMirror* mirror,
+    std::string* mirrorSource) {
   // A model and reports of its own, both discarded.
   Serializer scratch;
   SymbolTable symbols;
   ErrorContainer errors(&symbols);
   Impl impl(scratch, &symbols, &errors);
-  return impl.probe(scratch.MakeDesign(), files, requestedTops);
+  design* d = scratch.MakeDesign();
+  std::vector<SvRequest> requests = impl.probe(d, files, requestedTops);
+  if (mirror && mirrorSource) *mirrorSource = Impl::svMirrorSource(d, *mirror);
+  return requests;
 }
 
 std::string VhdlUhdmBuilder::svBindSource(
@@ -20216,7 +20616,12 @@ std::string VhdlUhdmBuilder::svBindSource(
   for (const SvRequest& r : requests) {
     const std::string inst = StrCat("u", n++);
     instances.emplace(r.key(), inst);
-    StrAppend(&src, "  ", r.module);
+    // An extended identifier names a SystemVerilog name exactly, which an
+    // escaped identifier spells whatever its characters.
+    auto svId = [](const std::string& id) {
+      return isExtendedId(id) ? StrCat("\\", svNameOf(id), " ") : id;
+    };
+    StrAppend(&src, "  ", svId(r.module));
     if (!r.params.empty()) {
       src += " #(";
       for (size_t i = 0; i < r.params.size(); i++) {
@@ -20225,7 +20630,7 @@ std::string VhdlUhdmBuilder::svBindSource(
         if (formal.empty())
           src += value;
         else
-          StrAppend(&src, ".", formal, "(", value, ")");
+          StrAppend(&src, ".", svId(formal), "(", value, ")");
       }
       src += ")";
     }
@@ -20243,6 +20648,19 @@ void VhdlUhdmBuilder::setPrecompiledDir(const std::filesystem::path& dir,
 void VhdlUhdmBuilder::setSvInstances(
     const std::multimap<std::string, std::string>* instances) {
   m_impl->setSvInstances(instances);
+}
+
+void VhdlUhdmBuilder::setSvBinds(std::vector<SvBind> binds) {
+  m_impl->setSvBinds(std::move(binds));
+}
+
+void VhdlUhdmBuilder::setSvDefparams(std::vector<SvDefparam> defparams) {
+  m_impl->setSvDefparams(std::move(defparams));
+}
+
+const std::vector<VhdlUhdmBuilder::SvRequest>&
+VhdlUhdmBuilder::askedSvRequests() const {
+  return m_impl->askedSvRequests();
 }
 
 VhdlUhdmBuilder::VhdlUhdmBuilder(Serializer& serializer, SymbolTable* symbols,

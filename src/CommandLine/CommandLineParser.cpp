@@ -852,6 +852,39 @@ void CommandLineParser::processOutputDirectory_(
   }
 }
 
+std::unique_ptr<CommandLineParser> CommandLineParser::quietCopy(
+    ErrorContainer* errors) const {
+  std::unique_ptr<CommandLineParser> c(new CommandLineParser(*this));
+  c->m_errors = errors;
+  c->m_muteStdout = true;
+  c->m_verbose = false;
+  c->m_profile = false;
+  c->m_writeUhdm = false;
+  c->m_dumpUhdm = false;
+  c->m_coverUhdm = false;
+  c->m_uhdmStats = false;
+  c->m_showVpiIDs = false;
+  c->m_debugAstModel = false;
+  c->m_debugInstanceTree = false;
+  c->m_debugLibraryDef = false;
+  c->m_debugIncludeFileInfo = false;
+  c->m_debugCache = false;
+  c->m_debugFSConfig = false;
+  c->m_cacheAllowed = false;
+  c->m_writeCache = false;
+  c->m_createCache = false;
+  c->m_nbMaxProcesses = 0;
+  c->m_lowMem = false;
+  c->m_replay = false;
+  c->m_pythonListener = false;
+  c->m_pythonEvalScript = false;
+  c->m_pythonEvalScriptPerFile = false;
+  c->m_pythonAllowed = false;
+  c->m_note = false;
+  c->m_info = false;
+  return c;
+}
+
 bool CommandLineParser::parseCommandLine(int32_t argc, const char** argv) {
   FileSystem* const fileSystem = FileSystem::getInstance();
   std::string pname = argv[0];

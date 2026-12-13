@@ -46,8 +46,10 @@
 #include "Surelog/Common/FileSystem.h"
 #include "Surelog/Common/NodeId.h"
 #include "Surelog/Common/SymbolId.h"
+#include "Surelog/Design/BindStmt.h"
 #include "Surelog/Design/ClockingBlock.h"
 #include "Surelog/Design/DataType.h"
+#include "Surelog/Design/DefParam.h"
 #include "Surelog/Design/DesignElement.h"
 #include "Surelog/Design/FileContent.h"
 #include "Surelog/Design/ModPort.h"
@@ -4982,6 +4984,99 @@ void UhdmWriter::writeInstance(ModuleDefinition* mod, ModuleInstance* instance,
   }
 }
 
+// A bind directive onto a VHDL entity, for the VHDL builder: the bound
+// module, its parameter values as SystemVerilog literals, and its
+// connections by name.
+static VhdlUhdmBuilder::SvBind svBindOf(const BindStmt* bind,
+                                        ExprBuilder& exprBuilder) {
+  VhdlUhdmBuilder::SvBind b;
+  const FileContent* fC = bind->getFileContent();
+  b.target = fC->SymName(bind->getTargetModId());
+  b.module = fC->SymName(bind->getBindId());
+  b.name = fC->SymName(bind->getInstanceId());
+  b.file = FileSystem::getInstance()->toPath(fC->getFileId(bind->getStmtId()));
+  b.line = fC->Line(bind->getStmtId());
+  b.column = fC->Column(bind->getStmtId());
+  b.endLine = fC->EndLine(bind->getStmtId());
+  b.endColumn = fC->EndColumn(bind->getStmtId());
+  for (NodeId n = fC->Sibling(bind->getBindId()); n; n = fC->Sibling(n)) {
+    if (fC->Type(n) == VObjectType::paParameter_value_assignment) {
+      NodeId list = fC->Child(n);
+      for (NodeId pa = list ? fC->Child(list) : NodeId(); pa;
+           pa = fC->Sibling(pa)) {
+        std::string formal;
+        NodeId value;
+        if (fC->Type(pa) == VObjectType::paNamed_parameter_assignment) {
+          NodeId id = fC->Child(pa);
+          formal = fC->SymName(id);
+          value = fC->Sibling(id);
+        } else {
+          value = fC->Child(pa);
+        }
+        if (!value) continue;
+        Value* v = exprBuilder.evalExpr(fC, value, nullptr, true);
+        std::string lit;
+        if (v && v->isValid() &&
+            VhdlUhdmBuilder::svLiteralOf(v->uhdmValue(), v->getSize(), lit))
+          b.params.emplace_back(formal, lit);
+        else
+          b.unsupportedPort = true;
+      }
+    } else if (fC->Type(n) == VObjectType::paHierarchical_instance) {
+      NodeId list = fC->Sibling(fC->Child(n));
+      if (!list || fC->Type(list) != VObjectType::paList_of_port_connections)
+        continue;
+      for (NodeId pc = fC->Child(list); pc; pc = fC->Sibling(pc)) {
+        const bool ordered =
+            fC->Type(pc) == VObjectType::paOrdered_port_connection;
+        NodeId formalId = fC->Child(pc);
+        if (formalId && fC->Type(formalId) == VObjectType::paDOTSTAR) {
+          b.ports.emplace_back("*", "");
+          continue;
+        }
+        std::string formal;
+        NodeId x = formalId;
+        if (!ordered) {
+          if (!formalId) continue;
+          formal = fC->SymName(formalId);
+          x = fC->Sibling(formalId);
+          if (x && fC->Type(x) == VObjectType::paOPEN_PARENS) {
+            x = fC->Sibling(x);
+            if (x && fC->Type(x) == VObjectType::paCLOSE_PARENS) {
+              b.ports.emplace_back(formal, "");  // .p(): open
+              continue;
+            }
+          } else if (!x) {
+            b.ports.emplace_back(formal, formal);  // .p: implicit
+            continue;
+          }
+        }
+        while (x && fC->Type(x) == VObjectType::paAttribute_instance)
+          x = fC->Sibling(x);
+        if (!x) {
+          b.ports.emplace_back(formal, "");
+          continue;
+        }
+        // Only a name: Expression > Primary > Primary_literal > name.
+        NodeId primary = fC->Child(x);
+        NodeId literal = primary ? fC->Child(primary) : NodeId();
+        NodeId name = literal ? fC->Child(literal) : NodeId();
+        if (fC->Type(x) == VObjectType::paExpression && primary &&
+            !fC->Sibling(primary) &&
+            fC->Type(primary) == VObjectType::paPrimary &&
+            fC->Type(literal) == VObjectType::paPrimary_literal && name &&
+            fC->Type(name) == VObjectType::slStringConst &&
+            !fC->Sibling(name)) {
+          b.ports.emplace_back(formal, std::string(fC->SymName(name)));
+        } else {
+          b.unsupportedPort = true;
+        }
+      }
+    }
+  }
+  return b;
+}
+
 vpiHandle UhdmWriter::write(PathId uhdmFileId) {
   FileSystem* const fileSystem = FileSystem::getInstance();
   ModPortMap modPortMap;
@@ -5384,6 +5479,34 @@ vpiHandle UhdmWriter::write(PathId uhdmFileId) {
       VhdlUhdmBuilder vhdl(s, compiler->getSymbolTable(),
                            compiler->getErrorContainer());
       vhdl.setSvInstances(&compiler->getVhdlSvInstances());
+      {
+        std::vector<DefParam*> external;
+        m_design->collectExternalDefParams(
+            external, [compiler](std::string_view name) {
+              return compiler->isVhdlEntity(name);
+            });
+        std::vector<VhdlUhdmBuilder::SvDefparam> defparams;
+        for (DefParam* dp : external) {
+          VhdlUhdmBuilder::SvDefparam d;
+          d.path = dp->getFullName();
+          d.value = dp->getValue()->uhdmValue();
+          d.size = dp->getValue()->getSize();
+          if (const FileContent* fC = dp->getLocation()) {
+            d.file = fileSystem->toPath(fC->getFileId(dp->getNodeId()));
+            d.line = fC->Line(dp->getNodeId());
+            d.column = fC->Column(dp->getNodeId());
+          }
+          defparams.push_back(std::move(d));
+        }
+        vhdl.setSvDefparams(std::move(defparams));
+      }
+      {
+        std::vector<VhdlUhdmBuilder::SvBind> binds;
+        for (const auto& [target, bind] : m_design->getBindMap())
+          if (compiler->isVhdlEntity(target) && !bind->getTargetInstId())
+            binds.push_back(svBindOf(bind, exprBuilder));
+        vhdl.setSvBinds(std::move(binds));
+      }
       const CommandLineParser* clp = compiler->getCommandLineParser();
       // No directory: nothing is restored, and the builder still knows
       // whether the database is collected.
@@ -5398,6 +5521,7 @@ vpiHandle UhdmWriter::write(PathId uhdmFileId) {
           d, vhdlFiles,
           std::vector<std::string>(requested.begin(), requested.end()));
       if (d->VpiName() == "unnamed" && !vhdlTop.empty()) d->VpiName(vhdlTop);
+      compiler->setVhdlAskedSvRequests(vhdl.askedSvRequests());
     }
   }
 

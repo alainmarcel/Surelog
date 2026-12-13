@@ -27,6 +27,7 @@ limitations under the License.
 
 #include <Surelog/Common/PathId.h>
 #include <Surelog/Common/SymbolId.h>
+#include <Surelog/DesignCompile/VhdlUhdmBuilder.h>
 #include <Surelog/ErrorReporting/ErrorContainer.h>
 #include <Surelog/SourceCompile/CompileSourceFile.h>
 #include <Surelog/SourceCompile/PreprocessFile.h>
@@ -74,6 +75,12 @@ class Compiler {
   }
   // That generated source, BadPathId when there is none.
   PathId getVhdlSvBindFileId() const { return m_vhdlSvBindFileId; }
+  // What the VHDL builder asked of that source (VhdlUhdmBuilder::
+  // askedSvRequests), recorded by the UHDM writer.
+  void setVhdlAskedSvRequests(std::vector<VhdlUhdmBuilder::SvRequest> asked) {
+    m_vhdlAskedSvRequests = std::move(asked);
+    m_vhdlAskedSvRequestsSet = true;
+  }
 
   using PPFileMap =
       std::map<PathId, std::vector<PathId>, PathIdLessThanComparer>;
@@ -153,6 +160,22 @@ class Compiler {
   void addVhdlFile_(PathId fileId);
   bool parseVhdl_();
   bool addVhdlSvBind_();
+  void scanSvSources_(VhdlUhdmBuilder::SvMirror& scan) const;
+  bool vhdlSvBindNeedsPreRun_(
+      const std::vector<VhdlUhdmBuilder::SvRequest>& requests,
+      const VhdlUhdmBuilder::SvMirror& scan) const;
+  bool preRunVhdlSvBind_(
+      const std::vector<VhdlUhdmBuilder::SvRequest>& requests,
+      std::vector<VhdlUhdmBuilder::SvRequest>& asked);
+  // A compilation run by preRunVhdlSvBind_: the requests it generates the
+  // source from, instead of probing.
+  const std::vector<VhdlUhdmBuilder::SvRequest>* m_vhdlForcedSvRequests =
+      nullptr;
+  // The SystemVerilog mirror of the VHDL packages SystemVerilog imports
+  // (VhdlUhdmBuilder::SvMirror), at the head of the generated source.
+  std::string m_vhdlForcedMirror;
+  std::vector<VhdlUhdmBuilder::SvRequest> m_vhdlAskedSvRequests;
+  bool m_vhdlAskedSvRequestsSet = false;
   void addSourceFile_(PathId sourceFileId, CompilationUnit*& comp_unit);
   std::vector<CompilationUnit*> m_compilationUnits;
   std::vector<SymbolTable*> m_symbolTables;

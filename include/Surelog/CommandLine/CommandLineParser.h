@@ -32,6 +32,7 @@
 #include <filesystem>
 #include <functional>
 #include <map>
+#include <memory>
 #include <set>
 #include <string>
 #include <string_view>
@@ -47,7 +48,12 @@ class CommandLineParser final {
  public:
   CommandLineParser(ErrorContainer* errors, SymbolTable* symbolTable,
                     bool diffCompMode = false, bool fileUnit = false);
-  CommandLineParser(const CommandLineParser& orig) = delete;
+  CommandLineParser& operator=(const CommandLineParser&) = delete;
+
+  // A copy of these options for a compilation whose only product is read
+  // back in memory: it reports to `errors`, prints nothing, and writes no
+  // database, cache, log, preprocessed output or dump.
+  std::unique_ptr<CommandLineParser> quietCopy(ErrorContainer* errors) const;
 
   bool parseCommandLine(int32_t argc, const char** argv);
 
@@ -404,6 +410,8 @@ class CommandLineParser final {
   bool m_sepComp;
   bool m_link;
   bool m_gc;
+
+  CommandLineParser(const CommandLineParser& orig) = default;
 };
 
 }  // namespace SURELOG
