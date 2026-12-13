@@ -547,4 +547,59 @@ std::vector<std::string> VhdlParseFile::entityNames() const {
   return names;
 }
 
+// A VHDL name, lowercase unless it is an extended identifier.
+static std::string vhdlKey(std::string name) {
+  if (name.empty() || name[0] != '\\')
+    std::transform(name.begin(), name.end(), name.begin(),
+                   [](unsigned char c) { return std::tolower(c); });
+  return name;
+}
+
+bool VhdlParseFile::entityGenerics(std::string_view name,
+                                   std::vector<std::string>& generics) const {
+  auto* df = dynamic_cast<VhdlParser::Design_fileContext*>(m_tree);
+  if (df == nullptr) return false;
+  for (VhdlParser::Design_unitContext* du : df->design_unit()) {
+    VhdlParser::Primary_unitContext* pu = du->library_unit()->primary_unit();
+    VhdlParser::Entity_declarationContext* ed =
+        pu ? pu->entity_declaration() : nullptr;
+    if (ed == nullptr || vhdlKey(ed->identifier(0)->getText()) != name)
+      continue;
+    generics.clear();
+    VhdlParser::Generic_clauseContext* gc = ed->generic_clause();
+    if (gc == nullptr) return true;
+    for (VhdlParser::Interface_elementContext* ie :
+         gc->generic_list()->interface_list()->interface_element()) {
+      VhdlParser::Interface_declarationContext* d = ie->interface_declaration();
+      std::vector<VhdlParser::IdentifierContext*> ids;
+      if (VhdlParser::Interface_object_declarationContext* o =
+              d->interface_object_declaration()) {
+        if (o->interface_constant_declaration())
+          ids = o->interface_constant_declaration()
+                    ->identifier_list()
+                    ->identifier();
+        else if (o->interface_signal_declaration())
+          ids = o->interface_signal_declaration()
+                    ->identifier_list()
+                    ->identifier();
+        else if (o->interface_variable_declaration())
+          ids = o->interface_variable_declaration()
+                    ->identifier_list()
+                    ->identifier();
+        else if (o->interface_file_declaration())
+          ids =
+              o->interface_file_declaration()->identifier_list()->identifier();
+      } else if (VhdlParser::Interface_type_declarationContext* t =
+                     d->interface_type_declaration()) {
+        ids = {t->interface_incomplete_type_declaration()->identifier()};
+      }
+      if (ids.empty()) generics.emplace_back();
+      for (VhdlParser::IdentifierContext* id : ids)
+        generics.push_back(vhdlKey(id->getText()));
+    }
+    return true;
+  }
+  return false;
+}
+
 }  // namespace SURELOG

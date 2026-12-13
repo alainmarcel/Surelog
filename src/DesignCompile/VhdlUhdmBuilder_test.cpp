@@ -673,6 +673,126 @@ endmodule
   EXPECT_EQ(paramValue(sv, "W"), 4);
 }
 
+TEST(VhdlUhdmBuilder, SvPositionalOverrideOfVhdlGenerics) {
+  // A SystemVerilog instance of a VHDL entity with a POSITIONAL parameter
+  // list: the values go to the entity's generics in declaration order, as
+  // the named form gives them by name, and a defparam still overrides them.
+  // They were dropped: the entity has no SystemVerilog definition to take
+  // the order from.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"core.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity core is
+  generic (W : natural := 3; K : natural := 1);
+  port (a : in std_logic_vector(W - 1 downto 0);
+        y : out std_logic_vector(W - 1 downto 0));
+end entity;
+architecture rtl of core is
+begin
+  y <= a;
+end architecture;
+)"},
+                                                            {"top.sv", R"(
+module top (input logic [4:0] a, output logic [3:0] y1, y2, y3, y5,
+            output logic [4:0] y4);
+  core #(.W(4))     u1 (.a(a[3:0]), .y(y1));
+  core #(4, 2)      u2 (a[3:0], y2);
+  core #(4)         u3 (a[3:0], y3);
+  core #(4)         u4 (a, y4);
+  defparam u4.W = 5;  // a defparam beats a positional value
+  core #(4, 2)      u5 (a[3:0], y5);
+  defparam u5.K = 7;
+endmodule
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* top = d.get()->TopModules()->at(0);
+  auto param = [&](std::string_view inst, std::string_view name) {
+    const module_inst* m = findNamed<module_inst>(top->Modules(), inst);
+    if (m == nullptr || m->Param_assigns() == nullptr) return int64_t{-1};
+    for (const param_assign* pa : *m->Param_assigns())
+      if (pa->Lhs() && lower(pa->Lhs()->VpiName()) == name)
+        return constValue(pa->Rhs());
+    return int64_t{-1};
+  };
+  EXPECT_EQ(param("u1", "w"), 4);
+  EXPECT_EQ(param("u1", "k"), 1);
+  EXPECT_EQ(param("u2", "w"), 4);
+  EXPECT_EQ(param("u2", "k"), 2);
+  EXPECT_EQ(param("u3", "w"), 4);
+  EXPECT_EQ(param("u3", "k"), 1);
+  EXPECT_EQ(param("u4", "w"), 5);
+  EXPECT_EQ(param("u4", "k"), 1);
+  EXPECT_EQ(param("u5", "w"), 4);
+  EXPECT_EQ(param("u5", "k"), 7);
+}
+
+TEST(VhdlUhdmBuilder, ComponentDefaultsGiveSvModuleParameters) {
+  // A component bound to a SystemVerilog module by default binding: a
+  // generic the instance leaves unassociated has the component's default
+  // (LRM 6.5.6.2, 7.3.3), an explicit actual beats it, and a generic with no
+  // default in the component leaves the module's own.  Also through a
+  // configuration's map that reads the component's generic left at its
+  // default.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"core.sv", R"(
+module add_sv #(parameter int W = 4, parameter int K = 1)
+               (input logic [W-1:0] a, output logic [W-1:0] y);
+  assign y = a + W'(K);
+endmodule
+module bnd_sv #(parameter int W = 4) (input logic [7:0] a,
+                                      output logic [7:0] y);
+  assign y = a + 8'(W);
+endmodule
+)"},
+                                                            {"top.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity top is
+  port (a : in std_logic_vector(6 downto 0);
+        y1, y2 : out std_logic_vector(6 downto 0);
+        y3 : out std_logic_vector(4 downto 0);
+        b : in std_logic_vector(7 downto 0);
+        y4 : out std_logic_vector(7 downto 0));
+end entity;
+architecture rtl of top is
+  component add_sv is
+    generic (W : integer := 7; K : integer);
+    port (a : in std_logic_vector(W - 1 downto 0);
+          y : out std_logic_vector(W - 1 downto 0));
+  end component;
+  component leaf_c is
+    generic (n : integer := 9);
+    port (a : in std_logic_vector(7 downto 0);
+          y : out std_logic_vector(7 downto 0));
+  end component;
+  for u4 : leaf_c use entity work.bnd_sv generic map (W => n);
+begin
+  u1 : add_sv port map (a => a, y => y1);
+  u2 : add_sv generic map (K => 3) port map (a => a, y => y2);
+  u3 : add_sv generic map (W => 5) port map (a => a(4 downto 0), y => y3);
+  u4 : leaf_c port map (a => b, y => y4);
+end architecture;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  const module_inst* top = nullptr;
+  for (const module_inst* m : *d.get()->TopModules())
+    if (m->VpiName() == "work@top") top = m;
+  ASSERT_NE(top, nullptr);
+  auto param = [&](std::string_view inst, std::string_view name) {
+    return paramValue(findNamed<module_inst>(top->Modules(), inst), name);
+  };
+  EXPECT_EQ(param("u1", "W"), 7);  // the component's default
+  EXPECT_EQ(param("u1", "K"), 1);  // no default there: the module's own
+  EXPECT_EQ(param("u2", "W"), 7);
+  EXPECT_EQ(param("u2", "K"), 3);
+  EXPECT_EQ(param("u3", "W"), 5);  // the actual beats the default
+  EXPECT_EQ(param("u4", "W"), 9);  // the binding reads the default
+}
+
 TEST(VhdlUhdmBuilder, MixedVhdlInstantiatesUdp) {
   // A Verilog UDP instantiated from VHDL: by component with positional
   // ports, and by direct entity instantiation with named ports out of order.
@@ -15080,6 +15200,75 @@ end architecture;
     }
     EXPECT_EQ(it->second, std::set<std::string>{value});
   }
+}
+
+TEST(VhdlUhdmBuilder, SvActualsConstrainUnconstrainedPorts) {
+  // A VHDL entity with unconstrained ports instantiated from SystemVerilog
+  // at two widths: each instance's ports take the index range of their
+  // actual (LRM 6.5.6.3) -- a vector, a part-select, by name or by
+  // position -- so 'length, 'high and 'range fold in it.  They were left
+  // rangeless, and a'length did not fold.
+  VhdlDesign d(
+      std::vector<std::pair<std::string, std::string_view>>{{"core.vhd", R"(
+library ieee;
+use ieee.std_logic_1164.all;
+entity leaf is
+  generic (W : natural; H : natural);
+  port (a : in std_logic_vector(W - 1 downto 0);
+        y : out std_logic_vector(W - 1 downto 0));
+end entity;
+architecture rtl of leaf is
+begin
+  y <= a;
+end architecture;
+library ieee;
+use ieee.std_logic_1164.all;
+entity uadd is
+  port (a : in std_logic_vector;
+        s : out std_logic_vector);
+end entity;
+architecture rtl of uadd is
+  signal t : std_logic_vector(a'range);
+begin
+  u : entity work.leaf generic map (W => a'length, H => a'high)
+    port map (a => a, y => t);
+  s <= t;
+end architecture;
+)"},
+                                                            {"top.sv", R"(
+module top (input logic [3:0] a4, input logic [11:0] a12,
+            input logic [15:0] w,
+            output logic [3:0] s4, output logic [11:0] s12,
+            output logic [5:2] s6);
+  uadd u4  (.a(a4), .s(s4));
+  uadd u12 (a12, s12);
+  uadd u6  (.a(w[9:6]), .s(s6));
+endmodule
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* top = d.get()->TopModules()->at(0);
+  auto inst = [&](std::string_view name) {
+    return findNamed<module_inst>(top->Modules(), name);
+  };
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u4"), "a")), "3:0");
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u4"), "s")), "3:0");
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u4"), "t")), "3:0");
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u12"), "a")), "11:0");
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u12"), "s")), "11:0");
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u12"), "t")), "11:0");
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u6"), "a")), "9:6");
+  EXPECT_EQ(firstBounds(netTypeOf(inst("u6"), "s")), "5:2");
+  auto leaf = [&](std::string_view name) {
+    const module_inst* m = inst(name);
+    return m ? findNamed<module_inst>(m->Modules(), "u") : nullptr;
+  };
+  EXPECT_EQ(paramValue(leaf("u4"), "w"), 4);
+  EXPECT_EQ(paramValue(leaf("u4"), "h"), 3);
+  EXPECT_EQ(paramValue(leaf("u12"), "w"), 12);
+  EXPECT_EQ(paramValue(leaf("u12"), "h"), 11);
+  EXPECT_EQ(paramValue(leaf("u6"), "w"), 4);
+  EXPECT_EQ(paramValue(leaf("u6"), "h"), 9);
 }
 
 }  // namespace SURELOG

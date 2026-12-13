@@ -2773,6 +2773,38 @@ std::vector<std::string_view> DesignElaboration::collectParams_(
         }
 
         index++;
+      } else if (const std::vector<std::string>* generics =
+                     m_compileDesign->getCompiler()->vhdlEntityGenerics(
+                         instance->getModuleName())) {
+        // A VHDL entity, which has no definition here: a positional value
+        // is the actual of the generic at that position, which the VHDL
+        // builder reads off the instance as it does a named one.
+        NodeId expr = child;
+        if (index < generics->size() && !(*generics)[index].empty()) {
+          const std::string_view name =
+              st->getSymbol(st->registerSymbol((*generics)[index]));
+          overridenParams.insert(name);
+          m_helper.checkForLoops(true);
+          UHDM::expr* complexV = (UHDM::expr*)m_helper.compileExpression(
+              parentDefinition, parentFile, expr, m_compileDesign, Reduce::Yes,
+              nullptr, parentInstance, false);
+          m_helper.checkForLoops(false);
+          Value* value = nullptr;
+          if (const UHDM::constant* c =
+                  any_cast<const UHDM::constant*>(complexV))
+            value = m_exprBuilder.fromVpiValue(c->VpiValue(), c->VpiSize());
+          if (value == nullptr)
+            value = m_exprBuilder.evalExpr(parentFile, expr, parentInstance);
+          if (value && value->isValid()) {
+            instance->setValue(name, value, m_exprBuilder,
+                               parentFile->Line(expr));
+            instance->setOverridenParam(name);
+          } else if (complexV) {
+            instance->setComplexValue(name, complexV);
+            instance->setOverridenParam(name);
+          }
+        }
+        index++;
       }
     }
   }

@@ -790,8 +790,12 @@ bool Compiler::parseVhdl_() {
         m_commandLineParser->reportNonSynthesizable() ||
         m_commandLineParser->filterProtectedRegions());
     ok &= parser->parse();
-    for (const std::string& name : parser->entityNames())
+    for (const std::string& name : parser->entityNames()) {
       m_vhdlEntities.insert(name);
+      // (The first entity of that name, as for a library-less name.)
+      if (m_vhdlEntityGenerics.count(name) == 0)
+        parser->entityGenerics(name, m_vhdlEntityGenerics[name]);
+    }
     m_vhdlParseFiles.push_back(std::move(parser));
   }
   return ok;
@@ -808,6 +812,21 @@ bool Compiler::isVhdlEntity(std::string_view moduleName) const {
   std::transform(name.begin(), name.end(), name.begin(),
                  [](unsigned char c) { return std::tolower(c); });
   return m_vhdlEntities.find(name) != m_vhdlEntities.end();
+}
+
+const std::vector<std::string>* Compiler::vhdlEntityGenerics(
+    std::string_view moduleName) const {
+  if (!isVhdlEntity(moduleName)) return nullptr;
+  std::string_view base = moduleName;
+  if (size_t p = base.rfind("::"); p != std::string_view::npos)
+    base = base.substr(p + 2);
+  if (size_t p = base.rfind('@'); p != std::string_view::npos)
+    base = base.substr(p + 1);
+  std::string name(base);
+  std::transform(name.begin(), name.end(), name.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  auto it = m_vhdlEntityGenerics.find(name);
+  return it == m_vhdlEntityGenerics.end() ? nullptr : &it->second;
 }
 
 // Whether `name` is a SystemVerilog keyword, which a module can be named only

@@ -68,6 +68,10 @@ class Compiler {
   // Whether a module name (work@top::name, work@name or name) designates a
   // VHDL entity: a SystemVerilog instance of it is bound by the VHDL builder.
   bool isVhdlEntity(std::string_view moduleName) const;
+  // The generics of that VHDL entity, in declaration order: the formals of
+  // a positional parameter override of a SystemVerilog instance of it.
+  const std::vector<std::string>* vhdlEntityGenerics(
+      std::string_view moduleName) const;
   // The SystemVerilog instances of the VHDL design, in the generated
   // source of VhdlUhdmBuilder::kSvBindModule: request key -> instance name.
   const std::multimap<std::string, std::string>& getVhdlSvInstances() const {
@@ -155,6 +159,8 @@ class Compiler {
   std::vector<PathId> m_vhdlFiles;
   std::vector<std::unique_ptr<VhdlParseFile>> m_vhdlParseFiles;
   std::set<std::string, std::less<>> m_vhdlEntities;
+  std::map<std::string, std::vector<std::string>, std::less<>>
+      m_vhdlEntityGenerics;
   std::multimap<std::string, std::string> m_vhdlSvInstances;
   PathId m_vhdlSvBindFileId;
   void addVhdlFile_(PathId fileId);

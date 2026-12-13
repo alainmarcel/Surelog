@@ -126,6 +126,11 @@ class VhdlParseFile final {
 
   // The (lowercase) names of the entities the file declares.
   std::vector<std::string> entityNames() const;
+  // The (lowercase) names of the generics of the entity `name` declares,
+  // in declaration order (empty for a generic that is a subprogram or a
+  // package); false when the file declares no such entity.
+  bool entityGenerics(std::string_view name,
+                      std::vector<std::string>& generics) const;
 
   // The parse tree, owned by the parser; nullptr before parse(), and after
   // an `error directive failed the analysis.

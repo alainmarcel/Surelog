@@ -15685,9 +15685,47 @@ class VhdlUhdmBuilder::Impl {
       }
       return true;
     };
-    if (bindGenerics == nullptr)
-      return ci->generic_map_aspect() == nullptr ||
-             params(ci->generic_map_aspect(), generics, sc, nullptr, r.params);
+    if (bindGenerics == nullptr) {
+      if (ci->generic_map_aspect() &&
+          !params(ci->generic_map_aspect(), generics, sc, nullptr, r.params))
+        return false;
+      // A generic of the component the instance leaves unassociated, or
+      // open, has the component's default, which the default binding gives
+      // the module's parameter of that name (LRM 6.5.6.2, 7.3.3); one with
+      // no default leaves the module's own.
+      if (comp && comp->generic_clause())
+        for (VP::Interface_elementContext* ie : comp->generic_clause()
+                                                    ->generic_list()
+                                                    ->interface_list()
+                                                    ->interface_element()) {
+          VP::Interface_object_declarationContext* o =
+              ie->interface_declaration()->interface_object_declaration();
+          // (A generic with no class is a constant, whatever rule parses
+          // it.)
+          VP::Conditional_expressionContext* init = nullptr;
+          if (o && o->interface_constant_declaration())
+            init =
+                o->interface_constant_declaration()->conditional_expression();
+          else if (o && o->interface_signal_declaration())
+            init = o->interface_signal_declaration()->conditional_expression();
+          if (init == nullptr || init->expression().size() != 1) continue;
+          for (VP::IdentifierContext* id : interfaceIds(ie)) {
+            const std::string name = id->getText();
+            bool given = false;
+            for (const auto& [formal, lit] : r.params)
+              given = given || lower(formal) == lower(name);
+            if (given) continue;
+            std::string lit;
+            int64_t v = 0;
+            if (evalStatic(init->expression(0), sc, v))
+              lit = std::to_string(v);
+            else if (!svLiteral(buildExpr(init->expression(0), sc), lit))
+              continue;
+            r.params.emplace_back(name, lit);
+          }
+        }
+      return true;
+    }
     // The values of the component's generics: the instance's actuals, else
     // the component's static defaults.  The binding's actuals are read where
     // they are constants of those values.
@@ -15705,10 +15743,11 @@ class VhdlUhdmBuilder::Impl {
                                                   ->interface_element()) {
         VP::Interface_object_declarationContext* o =
             ie->interface_declaration()->interface_object_declaration();
-        VP::Conditional_expressionContext* init =
-            (o && o->interface_constant_declaration())
-                ? o->interface_constant_declaration()->conditional_expression()
-                : nullptr;
+        VP::Conditional_expressionContext* init = nullptr;
+        if (o && o->interface_constant_declaration())
+          init = o->interface_constant_declaration()->conditional_expression();
+        else if (o && o->interface_signal_declaration())
+          init = o->interface_signal_declaration()->conditional_expression();
         int64_t v = 0;
         if (init == nullptr || init->expression().size() != 1 ||
             !evalStatic(init->expression(0), sc, v))
@@ -20171,6 +20210,24 @@ class VhdlUhdmBuilder::Impl {
         generics[lower(pa->Lhs()->VpiName())] = ga;
       }
     }
+    // An unconstrained port has the index range of its actual (LRM
+    // 6.5.6.3): of the SystemVerilog object, or part-select, connected to
+    // it, by name or by position.
+    PortBounds portBounds;
+    if (sv->Ports()) {
+      const Formals f = formalsOf(nullptr, e.ctx->port_clause());
+      for (size_t i = 0; i < sv->Ports()->size(); i++) {
+        const port* svp = sv->Ports()->at(i);
+        const std::string formal =
+            !svp->VpiName().empty()
+                ? lower(svp->VpiName())
+                : (i < f.ports.size() ? f.ports[i] : std::string());
+        int64_t l = 0, r = 0;
+        if (!formal.empty() && svActualBounds(svp->High_conn(), l, r))
+          portBounds[formal] = {l, r};
+      }
+    }
+    m_portBounds = &portBounds;
     module_inst* m =
         buildModule(e, e.archs.empty() ? nullptr : &e.archs.back(), &generics,
                     std::string(sv->VpiName()), std::string(sv->VpiFullName()));
@@ -20203,6 +20260,28 @@ class VhdlUhdmBuilder::Impl {
       }
     }
     return m;
+  }
+
+  // The index range of a SystemVerilog actual of one packed dimension with
+  // static bounds: a vector object, or a part-select of one.
+  static bool svActualBounds(const any* x, int64_t& l, int64_t& r) {
+    if (x == nullptr) return false;
+    if (const part_select* ps = any_cast<const part_select*>(x))
+      return constValue(ps->Left_range(), l) &&
+             constValue(ps->Right_range(), r);
+    const ref_obj* ro = any_cast<const ref_obj*>(x);
+    const any* obj = ro ? ro->Actual_group() : nullptr;
+    const ref_typespec* rt = nullptr;
+    if (const nets* n = any_cast<const nets*>(obj))
+      rt = n->Typespec();
+    else if (const variables* v = any_cast<const variables*>(obj))
+      rt = v->Typespec();
+    const typespec* ts = rt ? rt->Actual_typespec() : nullptr;
+    const VectorOfrange* rs = rangesOf(ts);
+    return rs && rs->size() == 1 &&
+           (any_cast<const logic_typespec*>(ts) ||
+            any_cast<const bit_typespec*>(ts)) &&
+           rangeBounds(ts, l, r);
   }
 
   static port* findPort(module_inst* m, const std::string& name) {
