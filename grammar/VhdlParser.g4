@@ -1181,17 +1181,11 @@ case_generate_statement:
         ( case_generate_alternative )+
     KW_END KW_GENERATE ( label )? SEMI
 ;
+// LRM 11.8: the same generate_statement_body as an if-generate alternative,
+// so `when c0 : 0 => ... end c0;` needs no `begin`.
 case_generate_alternative:
     KW_WHEN ( label COLON )? choices ARROW
-        generate_statement_body_with_begin_end
-;
-generate_statement_body_with_begin_end:
-    ( block_declarative_item*
-      KW_BEGIN
-        ( concurrent_statement )*
-      KW_END ( label )? SEMI
-     )
-     | ( concurrent_statement )*
+        generate_statement_body
 ;
 // LRM 11.8: [ block_declarative_part begin ] { concurrent_statement }
 // [ end [ alternative_label ] ; ] -- the `end` does not need the `begin`.

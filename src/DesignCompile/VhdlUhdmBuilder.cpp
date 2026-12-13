@@ -10281,6 +10281,12 @@ class VhdlUhdmBuilder::Impl {
       for (VP::Element_associationContext* el : els)
         if (el->choices() != nullptr) return ts;
       count = static_cast<int64_t>(els.size());
+    } else if (antlr4::tree::TerminalNode* bs =
+                   se->primary(0)->BIT_STRING_LITERAL()) {
+      // x"a5": one element per bit of the literal.
+      Val bits;
+      if (!valBitString(bs->getText(), bits) || bits.elems.empty()) return ts;
+      count = static_cast<int64_t>(bits.elems.size());
     } else if (VP::NameContext* n = bareName(e)) {
       VP::Name_literalContext* lit = n->name_literal();
       if (lit == nullptr || lit->operator_symbol() == nullptr) return ts;
@@ -10343,6 +10349,21 @@ class VhdlUhdmBuilder::Impl {
       cell->v = std::move(proto);
     }
     return constrained;
+  }
+
+  // signal s : unsigned := x"a5";  variable v : std_logic_vector := "1001";
+  // VHDL-2019 lets a signal or a variable of an unconstrained array type
+  // take its constraint from its initial value, as a constant does (LRM
+  // 6.4.2.3, 6.4.2.4): a literal or a positional aggregate (constrainedByValue)
+  // or a value folded at elaboration (constrainedByComputed).
+  typespec* constrainedByInit(typespec* ts,
+                              VP::Conditional_expressionContext* init, Ctx* c,
+                              VScope& sc) {
+    if (init == nullptr || init->expression().size() != 1) return ts;
+    VP::ExpressionContext* e = init->expression(0);
+    if (typespec* t = constrainedByValue(ts, e, c, true); t != ts) return t;
+    std::shared_ptr<ValCell> unused;
+    return constrainedByComputed(ts, e, c, sc, unused);
   }
 
   parameter* makeParameter(const std::string& name, typespec* ts,
@@ -11422,7 +11443,8 @@ class VhdlUhdmBuilder::Impl {
         if (!completeDeferred(name, init, sc, target))
           makeParameter(name, ts, init, nullptr, true, id, sc, target);
       } else if (variable) {
-        variables* v = makeVar(name, ts, id, sc);
+        typespec* vts = constrainedByInit(ts, init, c, sc);
+        variables* v = makeVar(name, vts, id, sc);
         if (init) {
           expr* x = asContextType(buildConditionalExpr(init, sc), tsFamily(ts));
           x->VpiParent(v);
@@ -11431,7 +11453,7 @@ class VhdlUhdmBuilder::Impl {
         addToScope(s, target, v);
         Sym sy;
         sy.obj = v;
-        sy.ts = ts;
+        sy.ts = vts;
         sc.add(name, sy);
       }
     }
@@ -13987,7 +14009,8 @@ class VhdlUhdmBuilder::Impl {
   // (LRM 6.4.2.3; a package's signals are visible wherever it is used).
   template <class C>
   void buildSignalDecl(VP::Signal_declarationContext* sd, VScope& sc, C* cont) {
-    typespec* ts = buildSubtype(sd->subtype_indication(), sc);
+    typespec* ts = constrainedByInit(buildSubtype(sd->subtype_indication(), sc),
+                                     sd->conditional_expression(), sd, sc);
     typespec* nts = intRangeAsVector(ts, sd->subtype_indication());
     for (VP::IdentifierContext* id : sd->identifier_list()->identifier()) {
       const std::string name = idOf(id);
@@ -14505,8 +14528,8 @@ class VhdlUhdmBuilder::Impl {
           return;
         }
         if (!hit) continue;
-        VP::Generate_statement_body_with_begin_endContext* body =
-            alt->generate_statement_body_with_begin_end();
+        VP::Generate_statement_bodyContext* body =
+            alt->generate_statement_body();
         VScope gsc;
         gen_scope* gs = openGenScope(label, cg, sc, gsc, cont);
         buildRegion(body->block_declarative_item(),
@@ -19330,12 +19353,10 @@ class VhdlUhdmBuilder::Impl {
           }
         if (auto cg = g->case_generate_statement())
           for (auto alt : cg->case_generate_alternative()) {
-            collectBound(alt->generate_statement_body_with_begin_end()
-                             ->block_declarative_item(),
-                         out);
-            collectInstantiated(alt->generate_statement_body_with_begin_end()
-                                    ->concurrent_statement(),
-                                out);
+            collectBound(
+                alt->generate_statement_body()->block_declarative_item(), out);
+            collectInstantiated(
+                alt->generate_statement_body()->concurrent_statement(), out);
           }
       }
     }

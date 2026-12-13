@@ -945,6 +945,43 @@ end architecture;
   }
 }
 
+TEST(VhdlUhdmBuilder, ConstraintInferredFromInitialValue) {
+  // VHDL-2019 (LRM 6.4.2.3): a signal of an unconstrained array type takes
+  // its constraint from its initial value, from the index subtype's left
+  // bound, ascending, as a constant does.
+  VhdlDesign d({R"(
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+entity t is
+  port (y : out std_logic);
+end entity;
+architecture rtl of t is
+  signal s : unsigned := x"a5";
+  signal w : std_logic_vector := "1001";
+  signal g : unsigned := ('1', '0', '1');
+begin
+  y <= s(0) xor w(0) xor g(0);
+end architecture;
+)"});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  const module_inst* t = d.get()->TopModules()->at(0);
+  for (auto [name, right] : std::vector<std::pair<const char*, int64_t>>{
+           {"s", 7}, {"w", 3}, {"g", 2}}) {
+    const logic_net* nt = findNamed<logic_net>(t->Nets(), name);
+    ASSERT_NE(nt, nullptr) << name;
+    ASSERT_NE(nt->Typespec(), nullptr) << name;
+    const logic_typespec* lt =
+        any_cast<const logic_typespec*>(nt->Typespec()->Actual_typespec());
+    ASSERT_NE(lt, nullptr) << name;
+    ASSERT_NE(lt->Ranges(), nullptr) << name;
+    ASSERT_EQ(lt->Ranges()->size(), 1u) << name;
+    EXPECT_EQ(constValue(lt->Ranges()->at(0)->Left_expr()), 0) << name;
+    EXPECT_EQ(constValue(lt->Ranges()->at(0)->Right_expr()), right) << name;
+  }
+}
+
 TEST(VhdlUhdmBuilder, OverloadAcrossScopes) {
   // An architecture's from_slv(x) overloads the package's from_slv(x, w)
   // instead of hiding it: its call of the two-argument form is bound to
@@ -5033,6 +5070,8 @@ end package body;
             f->Return()->Typespec()->Actual_typespec());
 }
 
+// A case-generate alternative may close with `end <label>;` without a
+// `begin` (LRM 11.8), like an if-generate alternative: `n0` below.
 TEST(VhdlUhdmBuilder, GenerateOnString) {
   VhdlDesign d(std::vector<std::string_view>{R"(
 entity leaf is
@@ -5050,7 +5089,8 @@ begin
   end generate;
   g_kind : case KIND generate
     when "even" | "odd" => parity : z <= a;
-    when "none" => plain : z <= '0';
+    when n0 : "none" => plain : z <= '0';
+    end n0;
     when others => other : z <= '1';
   end generate;
 end architecture;
