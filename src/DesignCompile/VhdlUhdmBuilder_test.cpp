@@ -14214,6 +14214,41 @@ end architecture;
   EXPECT_EQ(top->Cont_assigns()->size(), 1);
 }
 
+TEST(VhdlUhdmBuilder, LowercaseLettersAreNotLogicValues) {
+  // Character literals are case-sensitive (LRM 15.6): 'X' is a std_ulogic
+  // value, 'x' only a character.  A string literal holding a lowercase
+  // letter is therefore a string, never a bit string.
+  VhdlDesign d({R"(library ieee;
+use ieee.std_logic_1164.all;
+entity t is
+  port (s : out std_logic_vector(2 downto 0));
+end entity;
+architecture rtl of t is
+  constant str : string(1 to 3) := "0x1";
+  constant lz  : string(1 to 2) := "uz";
+  constant v   : std_logic_vector(2 downto 0) := "0X1";
+begin
+  s <= v;
+end architecture;
+)"});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  const module_inst* m =
+      findNamed<module_inst>(d.get()->AllModules(), "work@t");
+  ASSERT_NE(m, nullptr);
+  ASSERT_NE(m->Param_assigns(), nullptr);
+  std::map<std::string, const constant*, std::less<>> rhs;
+  for (const param_assign* pa : *m->Param_assigns())
+    rhs.emplace(pa->Lhs()->VpiName(), any_cast<const constant*>(pa->Rhs()));
+  ASSERT_NE(rhs["str"], nullptr);
+  EXPECT_EQ(rhs["str"]->VpiConstType(), vpiStringConst);
+  EXPECT_EQ(rhs["str"]->VpiValue(), "STRING:0x1");
+  ASSERT_NE(rhs["lz"], nullptr);
+  EXPECT_EQ(rhs["lz"]->VpiConstType(), vpiStringConst);
+  ASSERT_NE(rhs["v"], nullptr);
+  EXPECT_EQ(rhs["v"]->VpiValue(), "BIN:0x1");
+}
+
 TEST(VhdlUhdmBuilder, CharacterLiteralOfCharacterType) {
   // A character literal has the type its context requires (LRM 9.3.2):
   // where that is CHARACTER, '0' is the character, code 48 on 8 bits, not

@@ -1441,7 +1441,28 @@ class VhdlUhdmBuilder::Impl {
                      std::to_string(v), c);
   }
 
-  // std_ulogic value of a character, or 0 when it is not one.
+  // std_ulogic value of a CHARACTER or STRING literal's character, or 0 when
+  // it is not one.  Character literals are case-sensitive (LRM 15.6): only
+  // 'U' 'X' '0' '1' 'Z' 'W' 'L' 'H' '-' are std_ulogic values, never 'x'.
+  static char logicChar(char ch) {
+    switch (ch) {
+      case 'U':
+      case 'X':
+      case 'Z':
+      case 'W':
+      case 'L':
+      case 'H':
+      case '-':
+      case '0':
+      case '1':
+        return logicBit(ch);
+      default:
+        return 0;
+    }
+  }
+
+  // std_ulogic value of a bit string literal's digit (any case), or 0 when
+  // it is not one.
   static char logicBit(char ch) {
     switch (std::tolower(static_cast<unsigned char>(ch))) {
       case '0':
@@ -1471,7 +1492,7 @@ class VhdlUhdmBuilder::Impl {
       }
     }
     const char ch = text.size() == 3 ? text[1] : 0;
-    if (char b = logicBit(ch)) {
+    if (char b = logicChar(ch)) {
       return makeConst(std::string("BIN:") + b, 1, vpiBinaryConst, text, c);
     }
     return makeConst("UINT:" + std::to_string((unsigned char)ch), 8,
@@ -1541,7 +1562,7 @@ class VhdlUhdmBuilder::Impl {
     std::string bits;
     bool isBits = !body.empty();
     for (char ch : body) {
-      char b = logicBit(ch);
+      char b = logicChar(ch);
       if (!b) {
         isBits = false;
         break;
@@ -8056,7 +8077,8 @@ class VhdlUhdmBuilder::Impl {
     for (size_t k = 0; k < 2; k++) {
       const std::string text = er->simple_expression(k)->getText();
       if (text.size() != 3 || text.front() != '\'' || text.back() != '\'' ||
-          text[1] == '0' || text[1] == '1' || (logic && logicBit(text[1]) != 0))
+          text[1] == '0' || text[1] == '1' ||
+          (logic && logicChar(text[1]) != 0))
         return false;
       if (const std::vector<Sym>* syms = sc.findAll(text))
         for (const Sym& sy : *syms)
