@@ -994,8 +994,11 @@ def _run(args, tests):
   if args.jobs <= 1:
     results = [_run_one(param) for param in params]
   else:
+    # One test per task: the default chunk (about len / (4 * jobs) tests)
+    # hands neighbouring tests to one worker, and the tests are sorted by
+    # name, so the six GoogleSet*Of6 batches ran one after another.
     with multiprocessing.Pool(processes=args.jobs) as pool:
-      results = pool.map(_run_one, params)
+      results = pool.map(_run_one, params, chunksize=1)
 
   print('\n\n')
   summary = _print_report(results)
