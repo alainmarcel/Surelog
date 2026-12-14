@@ -15922,4 +15922,85 @@ endmodule
   EXPECT_NE(findNamed<module_inst>(v->Modules(), "u_s"), nullptr);
 }
 
+TEST(VhdlUhdmBuilder, CallBeforeOverloadBody) {
+  // A call of an overload whose body comes later in the package body binds
+  // to that overload.  It used to be left unbound (the declaration had no
+  // function yet) and the UHDM elaborator bound it by name to another one.
+  VhdlDesign d(std::vector<std::string_view>{R"(
+library ieee;
+use ieee.std_logic_1164.all;
+package p is
+  function sel(c : boolean; t : integer; f : integer) return integer;
+  function sel(c : boolean; t : std_logic_vector; f : std_logic_vector)
+    return std_logic_vector;
+  function sel(c : boolean; t : std_logic; f : std_logic) return std_logic;
+  function sel(c : boolean; t : string; f : string) return string;
+  function div_ceil(a : integer; b : integer) return integer;
+end package;
+package body p is
+  function sel(c : boolean; t : std_logic; f : std_logic) return std_logic is
+  begin
+    if c then return t; end if;
+    return f;
+  end function;
+  function sel(c : boolean; t : string; f : string) return string is
+  begin
+    if c then return t; else return f; end if;
+  end function;
+  function div_ceil(a : integer; b : integer) return integer is
+  begin
+    return a / b + sel(a mod b /= 0, 1, 0);
+  end function;
+  function sel(c : boolean; t : integer; f : integer) return integer is
+  begin
+    if c then return t; else return f; end if;
+  end function;
+  function sel(c : boolean; t : std_logic_vector; f : std_logic_vector)
+    return std_logic_vector is
+  begin
+    if c then return t; else return f; end if;
+  end function;
+end package body;
+)"});
+  ASSERT_NE(d.get(), nullptr);
+  const package* p = findNamed<package>(d.get()->AllPackages(), "p");
+  ASSERT_NE(p, nullptr);
+  ASSERT_NE(p->Task_funcs(), nullptr);
+  const function* divCeil = nullptr;
+  const function* selInt = nullptr;
+  for (const task_func* tf : *p->Task_funcs()) {
+    const function* f = any_cast<const function*>(tf);
+    if (f == nullptr) continue;
+    if (f->VpiName() == "div_ceil") divCeil = f;
+    if (f->VpiName() == "sel" && f->Io_decls() && f->Io_decls()->size() == 3) {
+      const io_decl* t = f->Io_decls()->at(1);
+      if (t->Typespec() && t->Typespec()->Actual_typespec() &&
+          lower(t->Typespec()->Actual_typespec()->VpiName()) == "integer")
+        selInt = f;
+    }
+  }
+  ASSERT_NE(divCeil, nullptr);
+  ASSERT_NE(selInt, nullptr);
+  const func_call* call = nullptr;
+  std::function<void(const any*)> find = [&](const any* a) {
+    if (a == nullptr || call) return;
+    if (const func_call* fc = any_cast<const func_call*>(a)) {
+      if (fc->VpiName() == "sel") call = fc;
+      return;
+    }
+    if (const operation* op = any_cast<const operation*>(a)) {
+      if (op->Operands())
+        for (const any* o : *op->Operands()) find(o);
+    } else if (const return_stmt* r = any_cast<const return_stmt*>(a)) {
+      find(r->VpiCondition());
+    } else if (const begin* b = any_cast<const begin*>(a)) {
+      if (b->Stmts())
+        for (const any* st : *b->Stmts()) find(st);
+    }
+  };
+  find(divCeil->Stmt());
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->Function(), selInt);
+}
+
 }  // namespace SURELOG

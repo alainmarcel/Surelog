@@ -1172,6 +1172,10 @@ class VhdlUhdmBuilder::Impl {
   };
   std::map<std::string, UnconstrainedPort> m_unconstrainedPorts;
   std::vector<SvRequest> m_requests;
+  // Calls of a subprogram declared but whose body comes later in the
+  // region: by the declaration (its formal list, one per declaration), bound
+  // when the body completes it.
+  std::map<const void*, std::vector<func_call*>> m_callsBeforeBody;
   const std::multimap<std::string, std::string>* m_svInstances = nullptr;
   // The instances of kSvBindModule not taken yet, by request key, in the
   // order of m_svInstances; filled the first time a key is asked for.
@@ -8673,7 +8677,7 @@ class VhdlUhdmBuilder::Impl {
     actuals[0].x = x;
     if (actuals[0].x) actuals[0].x->VpiParent(fc);
     const Sym* sy = pickSubprogram(sc.findAll(id), actuals, id, sc);
-    if (sy) fc->Function(any_cast<function*>(sy->obj));
+    bindFunction(fc, sy);
     fc->Tf_call_args(orderArgs(actuals, sy));
     return fc;
   }
@@ -8704,6 +8708,19 @@ class VhdlUhdmBuilder::Impl {
   // package's `pop(q : queue_t) return msg_t` calling `pop(q)` for an
   // integer is otherwise bound to itself (VUnit com_types_pkg), and the
   // evaluation of that recursion ran out of memory.
+  // Binds a call to the subprogram `sy` designates.  A declaration whose
+  // body comes later has no function yet: the call waits for the body.
+  // Left unbound, the UHDM elaborator bound it by NAME alone, to whichever
+  // overload it met (`sel(cond, 1, 0)` to the std_logic_vector `sel`).
+  void bindFunction(func_call* fc, const Sym* sy) {
+    if (sy == nullptr) return;
+    if (sy->obj) {
+      fc->Function(any_cast<function*>(sy->obj));
+    } else if (sy->kind == Sym::Subprogram && sy->isFunction && sy->formals) {
+      m_callsBeforeBody[sy->formals].push_back(fc);
+    }
+  }
+
   const Sym* pickSubprogram(const std::vector<Sym>* syms,
                             const std::vector<Actual>& actuals,
                             const std::string& name, const VScope& sc,
@@ -8965,7 +8982,7 @@ class VhdlUhdmBuilder::Impl {
       }
       if (sy == nullptr) sy = ieee;
     }
-    if (sy) fc->Function(any_cast<function*>(sy->obj));
+    bindFunction(fc, sy);
     // An alias of a predefined operation: a call of that operation.
     if (sy && sy->obj == nullptr && !sy->alias.empty()) fc->VpiName(sy->alias);
     fc->Tf_call_args(orderArgs(actuals, sy));
@@ -11436,6 +11453,12 @@ class VhdlUhdmBuilder::Impl {
       // Inside the generic subprogram its name is the instance.
       sc.add(designatorKey(des), sy);
     } else if (existing) {
+      if (auto w = m_callsBeforeBody.find(existing->formals);
+          w != m_callsBeforeBody.end()) {
+        if (function* f = any_cast<function*>(tf))
+          for (func_call* fc : w->second) fc->Function(f);
+        m_callsBeforeBody.erase(w);
+      }
       existing->obj = tf;
       existing->formals = formals;
       setSignature(
