@@ -16531,10 +16531,9 @@ class VhdlUhdmBuilder::Impl {
       auto plainName = [](const std::string& x) {
         if (x.empty() || !std::isalpha(static_cast<unsigned char>(x[0])))
           return false;
-        for (char ch : x)
-          if (!std::isalnum(static_cast<unsigned char>(ch)) && ch != '_')
-            return false;
-        return true;
+        return std::all_of(x.begin(), x.end(), [](char ch) {
+          return std::isalnum(static_cast<unsigned char>(ch)) || ch == '_';
+        });
       };
       auto connect = [&](port* p, const SvBindPort& bp) {
         expr* x = nullptr;
@@ -20710,7 +20709,7 @@ class VhdlUhdmBuilder::Impl {
       for (any* p : *sv->Parameters()) {
         type_parameter* tp = any_cast<type_parameter*>(p);
         if (tp == nullptr || tp->Typespec() == nullptr) continue;
-        typespec* ts = const_cast<typespec*>(tp->Typespec()->Actual_typespec());
+        typespec* ts = tp->Typespec()->Actual_typespec();
         if (ts == nullptr) continue;
         GenericActual& ga = generics[lower(tp->VpiName())];
         if (ga.type == nullptr && !ga.hasValue && ga.ex == nullptr)

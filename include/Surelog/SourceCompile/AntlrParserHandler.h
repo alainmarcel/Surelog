@@ -35,6 +35,9 @@ class ParseTree;
 }  // namespace antlr4
 
 namespace SURELOG {
+namespace rd {
+class RdParserBase;
+}
 
 class AntlrParserErrorListener;
 class SV3_1aLexer;
@@ -50,6 +53,9 @@ class AntlrParserHandler {
   antlr4::CommonTokenStream* m_tokens = nullptr;
   SV3_1aParser* m_parser = nullptr;
   antlr4::tree::ParseTree* m_tree = nullptr;
+  // Owns m_tree when the recursive-descent parser built it (m_parser is
+  // then null).
+  rd::RdParserBase* m_rdParser = nullptr;
   AntlrParserErrorListener* m_errorListener = nullptr;
 };
 

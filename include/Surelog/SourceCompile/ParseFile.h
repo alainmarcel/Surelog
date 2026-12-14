@@ -34,6 +34,10 @@
 #include <string_view>
 #include <vector>
 
+namespace antlr4 {
+class Token;
+}
+
 namespace SURELOG {
 
 class AntlrParserErrorListener;
@@ -130,6 +134,11 @@ class ParseFile final {
   bool debug_AstModel;
 
   bool parseOneFile_(PathId fileId, uint32_t lineOffset);
+  // -rdparser-check: parses again with the recursive-descent parser and
+  // logs whether its tree is the ANTLR one.
+  void checkRdParser_(PathId fileId, uint32_t lineOffset, double antlrSeconds);
+  std::string rdLocation_(PathId fileId, uint32_t lineOffset,
+                          const antlr4::Token* token);
   void retypeKeywordsAsIdentifiers(bool v1364, bool noconfig);
   void buildLineInfoCache_();
   // For file chunk:

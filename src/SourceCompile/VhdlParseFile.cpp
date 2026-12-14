@@ -28,11 +28,14 @@
 #include <cctype>
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <exception>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
 
+#include "SourceCompile/RdParser/VhdlRdParser.h"
 #include "Surelog/CommandLine/CommandLineParser.h"
 #include "Surelog/Common/FileSystem.h"
 #include "Surelog/Common/SymbolId.h"
@@ -40,7 +43,11 @@
 #include "Surelog/ErrorReporting/ErrorContainer.h"
 #include "Surelog/ErrorReporting/ErrorDefinition.h"
 #include "Surelog/ErrorReporting/Location.h"
+#include "Surelog/SourceCompile/RdParser/RdParserBase.h"
+#include "Surelog/SourceCompile/RdParser/RdTreeCompare.h"
 #include "Surelog/SourceCompile/SymbolTable.h"
+#include "Surelog/Utils/StringUtils.h"
+#include "Surelog/Utils/Timer.h"
 
 namespace SURELOG {
 
@@ -514,13 +521,93 @@ bool VhdlParseFile::parse() {
   m_lexer->removeErrorListeners();
   m_lexer->addErrorListener(&errorListener);
   m_tokens = std::make_unique<antlr4::CommonTokenStream>(m_lexer.get());
-  m_parser = std::make_unique<VhdlParser>(m_tokens.get());
-  m_parser->removeErrorListeners();
-  m_parser->addErrorListener(&errorListener);
-  m_tree = m_parser->design_file();
+  int rdMode = m_rdParserMode;
+  if (rdMode < 0) {
+    const char* env = std::getenv("SURELOG_RDPARSER");
+    const std::string_view v(env == nullptr ? "" : env);
+    rdMode = (v == "off" || v == "0") ? 0 : (v == "check") ? 2 : 1;
+  }
+  bool parsed = false;
+  if (rdMode == 1) {
+    // The recursive-descent parser; on a syntax error (or a lexer error) it
+    // declines and ANTLR parses the file, reporting the errors.
+    m_tokens->fill();
+    if (m_syntaxErrors == 0) {
+      Timer rdTmr;
+      auto rdParser = std::make_unique<rd::VhdlRdParser>(m_tokens.get());
+      if (antlr4::tree::ParseTree* tree = rdParser->parse()) {
+        m_tree = tree;
+        m_rdParser = std::move(rdParser);
+        parsed = true;
+        if (std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
+          rd::rdLog(StrCat("RDPARSE OK ", fileSystem->toPath(m_fileId),
+                           " rd=", rdTmr.elapsed()));
+        }
+      } else {
+        antlr4::Token* t = rdParser->failureToken();
+        rd::rdLog(StrCat("RDPARSE ",
+                         rdParser->tooDeep() ? "DEEP " : "FALLBACK ",
+                         fileSystem->toPath(m_fileId), ":",
+                         t ? t->getLine() : 0, " rd=", rdTmr.elapsed()));
+        if (rdParser->tooDeep()) {
+          // Nested deeper than the stack allows: ANTLR would overflow it.
+          Location loc(
+              m_fileId, t ? static_cast<uint32_t>(t->getLine()) : 0,
+              t ? static_cast<uint16_t>(t->getCharPositionInLine()) : 0,
+              m_symbolTable->registerSymbol("nesting too deep for the parser"));
+          Error err(ErrorDefinition::PA_SYNTAX_ERROR, loc);
+          m_errors->addError(err);
+          ++m_syntaxErrors;
+          if (antlr4::tree::ParseTree* tree = rdParser->parseEmpty()) {
+            m_tree = tree;
+            m_rdParser = std::move(rdParser);
+            parsed = true;
+          }
+        }
+      }
+    }
+  }
+  if (!parsed) {
+    Timer antlrTmr;
+    m_parser = std::make_unique<VhdlParser>(m_tokens.get());
+    m_parser->removeErrorListeners();
+    m_parser->addErrorListener(&errorListener);
+    m_tree = m_parser->design_file();
+    const double antlrSeconds = antlrTmr.elapsed();
+    if (rdMode == 1 && std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
+      rd::rdLog(StrCat("RDPARSE ANTLR ", fileSystem->toPath(m_fileId),
+                       " antlr=", antlrSeconds));
+    }
+    if (rdMode == 2) {
+      Timer rdTmr;
+      rd::VhdlRdParser rdParser(m_tokens.get());
+      antlr4::tree::ParseTree* tree = rdParser.parse();
+      const double rdSeconds = rdTmr.elapsed();
+      const bool antlrErrors = m_syntaxErrors > 0;
+      std::string status;
+      std::string detail;
+      antlr4::Token* where = nullptr;
+      if (tree == nullptr) {
+        where = rdParser.failureToken();
+        status = antlrErrors ? "BOTH_REJECT"
+                             : (rdParser.tooDeep() ? "DEEP" : "DECLINE");
+      } else if (antlrErrors) {
+        status = "ANTLR_REJECT";
+      } else {
+        detail = rd::compareParseTrees(m_tree, tree, m_parser->getRuleNames(),
+                                       &where);
+        status = detail.empty() ? "SAME" : "DIFF";
+      }
+      rd::rdLog(StrCat("RDCHECK ", status, " ", fileSystem->toPath(m_fileId),
+                       ":", where ? where->getLine() : 0,
+                       " vhdl antlr=", antlrSeconds, " rd=", rdSeconds,
+                       " retries=", rdParser.retries(),
+                       detail.empty() ? "" : " : ", detail));
+    }
+  }
   // The listener lives on this stack frame.
   m_lexer->removeErrorListeners();
-  m_parser->removeErrorListeners();
+  if (m_parser) m_parser->removeErrorListeners();
   // An `error directive fails the analysis of the file (LRM 24.2): its
   // syntax errors are still reported, but none of its design units is
   // analyzed.

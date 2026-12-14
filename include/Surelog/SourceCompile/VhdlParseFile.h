@@ -45,6 +45,9 @@ class ParseTree;
 }  // namespace antlr4
 
 namespace SURELOG {
+namespace rd {
+class RdParserBase;
+}
 
 class ErrorContainer;
 class SymbolTable;
@@ -108,6 +111,10 @@ class VhdlParseFile final {
   static std::string applyTranslateOff(const std::string& text);
   void setFilterTranslateOff(bool filter) { m_filterTranslateOff = filter; }
 
+  // The recursive-descent parser (-rdparser / -rdparser-check, or
+  // SURELOG_RDPARSER=on|check when not set): 0 off, 1 on, 2 check.
+  void setRdParserMode(int mode) { m_rdParserMode = mode; }
+
   PathId getFileId() const { return m_fileId; }
   SymbolTable* getSymbolTable() const { return m_symbolTable; }
   ErrorContainer* getErrorContainer() const { return m_errors; }
@@ -150,6 +157,9 @@ class VhdlParseFile final {
   std::unique_ptr<VhdlLexer> m_lexer;
   std::unique_ptr<antlr4::CommonTokenStream> m_tokens;
   std::unique_ptr<VhdlParser> m_parser;
+  // Owns m_tree when the recursive-descent parser built it.
+  std::unique_ptr<rd::RdParserBase> m_rdParser;
+  int m_rdParserMode = -1;
   antlr4::tree::ParseTree* m_tree = nullptr;
 };
 

@@ -29,6 +29,7 @@
 #include <parser/SV3_1aParser.h>
 
 #include "Surelog/SourceCompile/AntlrParserErrorListener.h"  // IWYU pragma: keep
+#include "Surelog/SourceCompile/RdParser/RdParserBase.h"
 
 namespace SURELOG {
 
@@ -38,8 +39,10 @@ AntlrParserHandler::~AntlrParserHandler() {
   // delete m_tree; // INVALID MEMORY READ can be seen in AdvancedDebug
   if (m_clearAntlrCache) {
     m_lexer->getInterpreter<antlr4::atn::LexerATNSimulator>()->clearDFA();
-    m_parser->getInterpreter<antlr4::atn::ParserATNSimulator>()->clearDFA();
+    if (m_parser != nullptr)
+      m_parser->getInterpreter<antlr4::atn::ParserATNSimulator>()->clearDFA();
   }
+  delete m_rdParser;
   delete m_parser;
   delete m_tokens;
   delete m_lexer;

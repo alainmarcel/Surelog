@@ -400,6 +400,41 @@ add_custom_target(GenerateVhdlParser DEPENDS
   ${GENDIR}/src/parser/generated-vhdl-parsers.tstamp
   ${surelog_vhdl_grammars-GENERATED_SRC})
 
+# The recursive-descent parsers (-rdparser), generated from the parser
+# grammars by scripts/generate_rd_parser.py.  It reads only the parser .g4:
+# token names are resolved by the compiler against the ANTLR parser header.
+# SystemVerilog and VHDL are generated independently.
+set(RD_PARSER_GENDIR ${GENDIR}/src/SourceCompile/RdParser)
+add_custom_command(
+  OUTPUT ${RD_PARSER_GENDIR}/SvRdParser.cpp ${RD_PARSER_GENDIR}/SvRdParser.h
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${RD_PARSER_GENDIR}
+  COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/generate_rd_parser.py
+          --grammar ${PROJECT_SOURCE_DIR}/grammar/SV3_1aParser.g4
+          --parser SV3_1aParser --class SvRdParser --start top_level_rule
+          --token-capacity 512
+          --out-cpp ${RD_PARSER_GENDIR}/SvRdParser.cpp
+          --out-h ${RD_PARSER_GENDIR}/SvRdParser.h --header-include SvRdParser.h
+  DEPENDS ${PROJECT_SOURCE_DIR}/grammar/SV3_1aParser.g4
+          ${PROJECT_SOURCE_DIR}/scripts/generate_rd_parser.py
+  COMMENT "Generating the SystemVerilog recursive-descent parser"
+  VERBATIM)
+add_custom_command(
+  OUTPUT ${RD_PARSER_GENDIR}/VhdlRdParser.cpp ${RD_PARSER_GENDIR}/VhdlRdParser.h
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${RD_PARSER_GENDIR}
+  COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/generate_rd_parser.py
+          --grammar ${PROJECT_SOURCE_DIR}/grammar/VhdlParser.g4
+          --parser VhdlParser --class VhdlRdParser --start design_file
+          --token-capacity 256
+          --out-cpp ${RD_PARSER_GENDIR}/VhdlRdParser.cpp
+          --out-h ${RD_PARSER_GENDIR}/VhdlRdParser.h --header-include VhdlRdParser.h
+  DEPENDS ${PROJECT_SOURCE_DIR}/grammar/VhdlParser.g4
+          ${PROJECT_SOURCE_DIR}/scripts/generate_rd_parser.py
+  COMMENT "Generating the VHDL recursive-descent parser"
+  VERBATIM)
+add_custom_target(GenerateRdParsers DEPENDS
+  ${RD_PARSER_GENDIR}/SvRdParser.cpp ${RD_PARSER_GENDIR}/SvRdParser.h
+  ${RD_PARSER_GENDIR}/VhdlRdParser.cpp ${RD_PARSER_GENDIR}/VhdlRdParser.h)
+
 add_custom_command(
   OUTPUT ${GENDIR}/src/parser/generated-listeners.tstamp
          ${GENDIR}/include/Surelog/API/VObjectTypes_py.h
@@ -565,6 +600,8 @@ set(surelog_SRC
   ${PROJECT_SOURCE_DIR}/src/SourceCompile/LoopCheck.cpp
   ${PROJECT_SOURCE_DIR}/src/SourceCompile/MacroInfo.cpp
   ${PROJECT_SOURCE_DIR}/src/SourceCompile/ParseFile.cpp
+  ${PROJECT_SOURCE_DIR}/src/SourceCompile/RdParser/RdParserBase.cpp
+  ${PROJECT_SOURCE_DIR}/src/SourceCompile/RdParser/RdTreeCompare.cpp
   ${PROJECT_SOURCE_DIR}/src/SourceCompile/VhdlParseFile.cpp
   ${PROJECT_SOURCE_DIR}/src/SourceCompile/ParserHarness.cpp
   ${PROJECT_SOURCE_DIR}/src/SourceCompile/PreprocessFile.cpp
@@ -600,6 +637,8 @@ set(surelog_generated_SRC
   # generated parser
   ${surelog_grammars-GENERATED_SRC}
   ${surelog_vhdl_grammars-GENERATED_SRC}
+  ${RD_PARSER_GENDIR}/SvRdParser.cpp
+  ${RD_PARSER_GENDIR}/VhdlRdParser.cpp
 
   # Derived from parser generation.
   ${GENDIR}/src/SourceCompile/VObjectTypes.cpp
@@ -703,6 +742,7 @@ endif()
 
 add_dependencies(surelog GenerateParser)
 add_dependencies(surelog GenerateVhdlParser)
+add_dependencies(surelog GenerateRdParsers)
 add_dependencies(surelog GenerateCacheSerializers)
 
 if (SURELOG_WITH_PYTHON)
@@ -793,11 +833,16 @@ if (SURELOG_BUILD_TESTS)
     src/Expression/ExprBuilder_test.cpp
     src/SourceCompile/ParseFile_test.cpp
     src/SourceCompile/PreprocessFile_test.cpp
+    src/SourceCompile/RdParser/SvRdParser_test.cpp
+    src/SourceCompile/RdParser/VhdlRdParser_test.cpp
     src/SourceCompile/SymbolTable_test.cpp
     src/SourceCompile/VhdlParseFile_test.cpp
     src/Utils/StringUtils_test.cpp
     src/Utils/NumUtils_test.cpp
   )
+  # Compiled against the generated headers.
+  add_dependencies(SvRdParser_test GenerateRdParsers)
+  add_dependencies(VhdlRdParser_test GenerateRdParsers)
 endif()
 
 if (NOT QUICK_COMP)

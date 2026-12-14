@@ -789,6 +789,17 @@ bool Compiler::parseVhdl_() {
     parser->setFilterTranslateOff(
         m_commandLineParser->reportNonSynthesizable() ||
         m_commandLineParser->filterProtectedRegions());
+    switch (m_commandLineParser->rdParserMode()) {
+      case CommandLineParser::RdParserMode::Off:
+        parser->setRdParserMode(0);
+        break;
+      case CommandLineParser::RdParserMode::On:
+        parser->setRdParserMode(1);
+        break;
+      case CommandLineParser::RdParserMode::Check:
+        parser->setRdParserMode(2);
+        break;
+    }
     ok &= parser->parse();
     for (const std::string& name : parser->entityNames()) {
       m_vhdlEntities.insert(name);
