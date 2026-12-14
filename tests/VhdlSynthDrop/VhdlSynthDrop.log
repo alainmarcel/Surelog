@@ -10,49 +10,49 @@
 [NTE:EL0511] Nb leaf instances: 0.
 [INF:UH0706] Creating UHDM Model...
 === UHDM Object Stats Begin (Non-Elaborated Model) ===
-access_typespec                                        2
-always                                                 6
+access_typespec                                        4
+always                                                 8
 array_typespec                                       115
 array_var                                            213
-assignment                                          1425
+assignment                                          1427
 attribute_name                                      1875
-begin                                               2648
-bit_select                                           640
+begin                                               2652
+bit_select                                           644
 bit_typespec                                          44
 bit_var                                              415
 break_stmt                                             4
 byte_typespec                                          1
 case_item                                            121
 case_stmt                                             25
-chandle_var                                            4
+chandle_var                                            6
 class_defn                                            10
 class_typespec                                         6
-class_var                                              5
-constant                                            5838
+class_var                                              7
+constant                                            5850
 cont_assign                                            6
 design                                                 1
 enum_const                                            37
 enum_typespec                                          7
 enum_var                                               1
-event_control                                          2
+event_control                                          4
 file_typespec                                          1
 for_stmt                                             133
-func_call                                           1357
+func_call                                           1359
 function                                            1060
 hier_path                                            384
 if_else                                              326
-if_stmt                                              662
-immediate_assert                                     280
+if_stmt                                              664
+immediate_assert                                     282
 int_typespec                                          18
 int_var                                              217
 io_decl                                             2135
 logic_net                                             16
 logic_typespec                                       482
 logic_var                                            844
-method_task_call                                       2
+method_task_call                                       4
 module_inst                                            2
 null_stmt                                              2
-operation                                           5455
+operation                                           5461
 package                                                4
 param_assign                                         587
 parameter                                            587
@@ -61,13 +61,13 @@ port                                                   6
 range                                                724
 real_typespec                                          2
 real_var                                             100
-ref_obj                                             9800
-ref_typespec                                        6043
+ref_obj                                             9810
+ref_typespec                                        6053
 return_stmt                                         1803
 string_typespec                                      149
 struct_typespec                                        2
 struct_var                                           105
-sys_func_call                                        314
+sys_func_call                                        316
 tagged_pattern                                       147
 task                                                  64
 task_call                                             83
@@ -79,49 +79,49 @@ while_stmt                                            20
 === UHDM Object Stats End ===
 [INF:UH0707] Elaborating UHDM...
 === UHDM Object Stats Begin (Elaborated Model) ===
-access_typespec                                        2
-always                                                 6
+access_typespec                                        4
+always                                                 8
 array_typespec                                       115
 array_var                                            213
-assignment                                          2089
+assignment                                          2091
 attribute_name                                      2743
-begin                                               3647
-bit_select                                           985
+begin                                               3651
+bit_select                                           989
 bit_typespec                                          44
 bit_var                                              436
 break_stmt                                             6
 byte_typespec                                          1
 case_item                                            217
 case_stmt                                             46
-chandle_var                                            4
+chandle_var                                            6
 class_defn                                            10
 class_typespec                                         6
-class_var                                              5
-constant                                            5839
+class_var                                              7
+constant                                            5851
 cont_assign                                            6
 design                                                 1
 enum_const                                            42
 enum_typespec                                          8
 enum_var                                               1
-event_control                                          2
+event_control                                          4
 file_typespec                                          1
 for_stmt                                             214
-func_call                                           1800
+func_call                                           1802
 function                                            1384
 hier_path                                            384
 if_else                                              449
-if_stmt                                              907
-immediate_assert                                     400
+if_stmt                                              909
+immediate_assert                                     402
 int_typespec                                          18
 int_var                                              318
 io_decl                                             2814
 logic_net                                             16
 logic_typespec                                       482
 logic_var                                           1120
-method_task_call                                       2
+method_task_call                                       4
 module_inst                                            2
 null_stmt                                              4
-operation                                           7056
+operation                                           7062
 package                                                4
 param_assign                                         868
 parameter                                           1149
@@ -130,13 +130,13 @@ port                                                   6
 range                                                777
 real_typespec                                          2
 real_var                                             100
-ref_obj                                            13313
-ref_typespec                                        7897
+ref_obj                                            13323
+ref_typespec                                        7909
 return_stmt                                         2410
 string_typespec                                      149
 struct_typespec                                        2
 struct_var                                           105
-sys_func_call                                        464
+sys_func_call                                        466
 tagged_pattern                                       147
 task                                                 108
 task_call                                            138
@@ -146,19 +146,22 @@ var_select                                            77
 wait_stmt                                              4
 while_stmt                                            29
 === UHDM Object Stats End ===
-[WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:39:10: Non-synthesizable construct "process with wait for".
+[WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:52:10: Non-synthesizable construct "process with wait for".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:36:3: Non-synthesizable construct "delayed self-assignment of osc".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:11:19: Non-synthesizable construct "shared variable cnt".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:17:8: Non-synthesizable construct "file or access object f".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:13:10: Non-synthesizable construct "real or time object t".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:14:10: Non-synthesizable construct "real or time object x".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:20:14: Non-synthesizable construct "file or access object l".
+[WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:44:14: Non-synthesizable construct "file or access object sp".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:26:7: Non-synthesizable construct "l".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:26:35: Non-synthesizable construct "f".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:27:7: Non-synthesizable construct "x".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:28:7: Non-synthesizable construct "now".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:29:7: Non-synthesizable construct "cnt".
 [WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:30:7: Non-synthesizable construct "now".
+[WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:48:7: Non-synthesizable construct "sp".
+[WRN:UH0720] ${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd:49:7: Non-synthesizable construct "sp".
 [INF:UH0708] Writing UHDM DB: ${SURELOG_DIR}/build/regression/VhdlSynthDrop/slpp_all/surelog.uhdm ...
 [INF:UH0709] Writing UHDM Html Coverage: ${SURELOG_DIR}/build/regression/VhdlSynthDrop/slpp_all/checker/surelog.chk.html ...
 [INF:UH0710] Loading UHDM DB: ${SURELOG_DIR}/build/regression/VhdlSynthDrop/slpp_all/surelog.uhdm ...
@@ -130231,6 +130234,94 @@ design: (dut)
           |vpiConstType:6
         |vpiName:$fatal
     |vpiAlwaysType:2
+  |vpiProcess:
+  \_always: , line:41:11, endln:51:15
+    |vpiParent:
+    \_module_inst: work@dut (work@dut), file:${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd, line:2:1, endln:2:121
+    |vpiStmt:
+    \_event_control: , line:41:19, endln:41:22
+      |vpiParent:
+      \_always: , line:41:11, endln:51:15
+      |vpiCondition:
+      \_ref_obj: (work@dut.clk), line:41:19, endln:41:22
+        |vpiParent:
+        \_event_control: , line:41:19, endln:41:22
+        |vpiName:clk
+        |vpiFullName:work@dut.clk
+        |vpiActual:
+        \_logic_net: (work@dut.clk), line:2:21, endln:2:24
+      |vpiStmt:
+      \_begin: (work@dut), line:41:11, endln:51:15
+        |vpiParent:
+        \_event_control: , line:41:19, endln:41:22
+        |vpiFullName:work@dut
+        |vpiVariables:
+        \_class_var: (work@dut.own), line:42:14, endln:42:17
+          |vpiParent:
+          \_begin: (work@dut), line:41:11, endln:51:15
+          |vpiTypespec:
+          \_ref_typespec: (work@dut.own.counter_t)
+            |vpiParent:
+            \_class_var: (work@dut.own), line:42:14, endln:42:17
+            |vpiName:counter_t
+            |vpiFullName:work@dut.own.counter_t
+            |vpiActual:
+            \_class_typespec: (counter_t), line:4:3, endln:6:17
+          |vpiName:own
+          |vpiFullName:work@dut.own
+        |vpiTypedef:
+        \_access_typespec: (string_acc), line:43:5, endln:43:38
+          |vpiParent:
+          \_begin: (work@dut), line:41:11, endln:51:15
+          |vpiName:string_acc
+          |vpiElemTypespec:
+          \_ref_typespec: (work@dut.string_acc.string)
+            |vpiParent:
+            \_access_typespec: (string_acc), line:43:5, endln:43:38
+            |vpiName:string
+            |vpiFullName:work@dut.string_acc.string
+            |vpiActual:
+            \_string_typespec: (string)
+        |vpiStmt:
+        \_if_stmt: , line:46:5, endln:50:12
+          |vpiParent:
+          \_begin: (work@dut), line:41:11, endln:51:15
+          |vpiCondition:
+          \_func_call: (rising_edge), line:46:8, endln:46:24
+            |vpiParent:
+            \_if_stmt: , line:46:5, endln:50:12
+            |vpiArgument:
+            \_ref_obj: (work@dut.clk), line:46:20, endln:46:23
+              |vpiParent:
+              \_func_call: (rising_edge), line:46:8, endln:46:24
+              |vpiName:clk
+              |vpiFullName:work@dut.clk
+              |vpiActual:
+              \_logic_net: (work@dut.clk), line:2:21, endln:2:24
+            |vpiName:rising_edge
+            |vpiFunction:
+            \_function: (ieee@std_logic_1164.rising_edge), line:982:3, endln:986:28
+          |vpiStmt:
+          \_begin: (work@dut), line:47:7, endln:49:20
+            |vpiParent:
+            \_if_stmt: , line:46:5, endln:50:12
+            |vpiFullName:work@dut
+            |vpiStmt:
+            \_method_task_call: (incr), line:47:7, endln:47:16
+              |vpiParent:
+              \_begin: (work@dut), line:47:7, endln:49:20
+              |vpiName:incr
+              |vpiPrefix:
+              \_ref_obj: (work@dut.own), line:47:7, endln:47:10
+                |vpiParent:
+                \_method_task_call: (incr), line:47:7, endln:47:16
+                |vpiName:own
+                |vpiFullName:work@dut.own
+                |vpiActual:
+                \_class_var: (work@dut.own), line:42:14, endln:42:17
+              |vpiTask:
+              \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
+    |vpiAlwaysType:1
   |vpiContAssign:
   \_cont_assign: , line:35:3, endln:35:10
     |vpiParent:
@@ -131153,6 +131244,94 @@ design: (dut)
           |vpiConstType:6
         |vpiName:$fatal
     |vpiAlwaysType:2
+  |vpiProcess:
+  \_always: , line:41:11, endln:51:15
+    |vpiParent:
+    \_module_inst: work@dut (work@dut), file:${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd, line:2:1, endln:2:121
+    |vpiStmt:
+    \_event_control: , line:41:19, endln:41:22
+      |vpiParent:
+      \_always: , line:41:11, endln:51:15
+      |vpiCondition:
+      \_ref_obj: (work@dut.clk), line:41:19, endln:41:22
+        |vpiParent:
+        \_event_control: , line:41:19, endln:41:22
+        |vpiName:clk
+        |vpiFullName:work@dut.clk
+        |vpiActual:
+        \_logic_net: (work@dut.clk), line:2:21, endln:2:24
+      |vpiStmt:
+      \_begin: (work@dut), line:41:11, endln:51:15
+        |vpiParent:
+        \_event_control: , line:41:19, endln:41:22
+        |vpiFullName:work@dut
+        |vpiVariables:
+        \_class_var: (work@dut.own), line:42:14, endln:42:17
+          |vpiParent:
+          \_begin: (work@dut), line:41:11, endln:51:15
+          |vpiTypespec:
+          \_ref_typespec: (work@dut.own.counter_t)
+            |vpiParent:
+            \_class_var: (work@dut.own), line:42:14, endln:42:17
+            |vpiName:counter_t
+            |vpiFullName:work@dut.own.counter_t
+            |vpiActual:
+            \_class_typespec: (counter_t), line:4:3, endln:6:17
+          |vpiName:own
+          |vpiFullName:work@dut.own
+        |vpiTypedef:
+        \_access_typespec: (string_acc), line:43:5, endln:43:38
+          |vpiParent:
+          \_begin: (work@dut), line:41:11, endln:51:15
+          |vpiName:string_acc
+          |vpiElemTypespec:
+          \_ref_typespec: (work@dut.string_acc.string)
+            |vpiParent:
+            \_access_typespec: (string_acc), line:43:5, endln:43:38
+            |vpiName:string
+            |vpiFullName:work@dut.string_acc.string
+            |vpiActual:
+            \_string_typespec: (string)
+        |vpiStmt:
+        \_if_stmt: , line:46:5, endln:50:12
+          |vpiParent:
+          \_begin: (work@dut), line:41:11, endln:51:15
+          |vpiCondition:
+          \_func_call: (rising_edge), line:46:8, endln:46:24
+            |vpiParent:
+            \_if_stmt: , line:46:5, endln:50:12
+            |vpiArgument:
+            \_ref_obj: (work@dut.clk), line:46:20, endln:46:23
+              |vpiParent:
+              \_func_call: (rising_edge), line:46:8, endln:46:24
+              |vpiName:clk
+              |vpiFullName:work@dut.clk
+              |vpiActual:
+              \_logic_net: (work@dut.clk), line:2:21, endln:2:24
+            |vpiName:rising_edge
+            |vpiFunction:
+            \_function: (ieee@std_logic_1164.rising_edge), line:982:3, endln:986:28
+          |vpiStmt:
+          \_begin: (work@dut), line:47:7, endln:49:20
+            |vpiParent:
+            \_if_stmt: , line:46:5, endln:50:12
+            |vpiFullName:work@dut
+            |vpiStmt:
+            \_method_task_call: (incr), line:47:7, endln:47:16
+              |vpiParent:
+              \_begin: (work@dut), line:47:7, endln:49:20
+              |vpiName:incr
+              |vpiPrefix:
+              \_ref_obj: (work@dut.own), line:47:7, endln:47:10
+                |vpiParent:
+                \_method_task_call: (incr), line:47:7, endln:47:16
+                |vpiName:own
+                |vpiFullName:work@dut.own
+                |vpiActual:
+                \_class_var: (work@dut.own), line:42:14, endln:42:17
+              |vpiTask:
+              \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
+    |vpiAlwaysType:1
   |vpiContAssign:
   \_cont_assign: , line:35:3, endln:35:10
     |vpiParent:
@@ -221951,41 +222130,6 @@ design: (dut)
   |vpiFullName:work@dut.counter_t.n
   |vpiExpr:
   \_constant: , line:8:29, endln:8:30
-\_operation: , line:9:34, endln:9:39
-  |vpiParent:
-  \_assignment: , line:9:29, endln:9:40
-  |vpiOpType:24
-  |vpiOperand:
-  \_ref_obj: (work@dut.counter_t.incr.n), line:9:34, endln:9:35
-    |vpiParent:
-    \_operation: , line:9:34, endln:9:39
-    |vpiName:n
-    |vpiFullName:work@dut.counter_t.incr.n
-    |vpiActual:
-    \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
-  |vpiOperand:
-  \_constant: , line:9:38, endln:9:39
-\_assignment: , line:9:29, endln:9:40
-  |vpiParent:
-  \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
-  |vpiOpType:82
-  |vpiBlocking:1
-  |vpiRhs:
-  \_operation: , line:9:34, endln:9:39
-  |vpiLhs:
-  \_ref_obj: (work@dut.counter_t.incr.n), line:9:29, endln:9:30
-    |vpiParent:
-    \_assignment: , line:9:29, endln:9:40
-    |vpiName:n
-    |vpiFullName:work@dut.counter_t.incr.n
-    |vpiActual:
-    \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
-\_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
-  |vpiParent:
-  \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
-  |vpiFullName:work@dut.counter_t.incr
-  |vpiStmt:
-  \_assignment: , line:9:29, endln:9:40
 \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
   |vpiParent:
   \_class_defn: (work@dut.counter_t), file:${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd, line:4:3, endln:6:17
@@ -221993,6 +222137,38 @@ design: (dut)
   |vpiFullName:work@dut.counter_t.incr
   |vpiStmt:
   \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
+    |vpiParent:
+    \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
+    |vpiFullName:work@dut.counter_t.incr
+    |vpiStmt:
+    \_assignment: , line:9:29, endln:9:40
+      |vpiParent:
+      \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
+      |vpiOpType:82
+      |vpiBlocking:1
+      |vpiRhs:
+      \_operation: , line:9:34, endln:9:39
+        |vpiParent:
+        \_assignment: , line:9:29, endln:9:40
+        |vpiOpType:24
+        |vpiOperand:
+        \_ref_obj: (work@dut.counter_t.incr.n), line:9:34, endln:9:35
+          |vpiParent:
+          \_operation: , line:9:34, endln:9:39
+          |vpiName:n
+          |vpiFullName:work@dut.counter_t.incr.n
+          |vpiActual:
+          \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
+        |vpiOperand:
+        \_constant: , line:9:38, endln:9:39
+      |vpiLhs:
+      \_ref_obj: (work@dut.counter_t.incr.n), line:9:29, endln:9:30
+        |vpiParent:
+        \_assignment: , line:9:29, endln:9:40
+        |vpiName:n
+        |vpiFullName:work@dut.counter_t.incr.n
+        |vpiActual:
+        \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
 \_string_typespec: (default), line:12:47, endln:12:53
   |vpiParent:
   \_tagged_pattern: , line:12:47, endln:12:53
@@ -222012,41 +222188,6 @@ design: (dut)
   |vpiFullName:work@dut.counter_t.n
   |vpiExpr:
   \_constant: , line:8:29, endln:8:30
-\_operation: , line:9:34, endln:9:39
-  |vpiParent:
-  \_assignment: , line:9:29, endln:9:40
-  |vpiOpType:24
-  |vpiOperand:
-  \_ref_obj: (work@dut.counter_t.incr.n), line:9:34, endln:9:35
-    |vpiParent:
-    \_operation: , line:9:34, endln:9:39
-    |vpiName:n
-    |vpiFullName:work@dut.counter_t.incr.n
-    |vpiActual:
-    \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
-  |vpiOperand:
-  \_constant: , line:9:38, endln:9:39
-\_assignment: , line:9:29, endln:9:40
-  |vpiParent:
-  \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
-  |vpiOpType:82
-  |vpiBlocking:1
-  |vpiRhs:
-  \_operation: , line:9:34, endln:9:39
-  |vpiLhs:
-  \_ref_obj: (work@dut.counter_t.incr.n), line:9:29, endln:9:30
-    |vpiParent:
-    \_assignment: , line:9:29, endln:9:40
-    |vpiName:n
-    |vpiFullName:work@dut.counter_t.incr.n
-    |vpiActual:
-    \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
-\_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
-  |vpiParent:
-  \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
-  |vpiFullName:work@dut.counter_t.incr
-  |vpiStmt:
-  \_assignment: , line:9:29, endln:9:40
 \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
   |vpiParent:
   \_class_defn: (work@dut.counter_t), file:${SURELOG_DIR}/tests/VhdlSynthDrop/dut.vhd, line:4:3, endln:6:17
@@ -222054,6 +222195,38 @@ design: (dut)
   |vpiFullName:work@dut.counter_t.incr
   |vpiStmt:
   \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
+    |vpiParent:
+    \_task: (work@dut.counter_t.incr), line:9:5, endln:9:55
+    |vpiFullName:work@dut.counter_t.incr
+    |vpiStmt:
+    \_assignment: , line:9:29, endln:9:40
+      |vpiParent:
+      \_begin: (work@dut.counter_t.incr), line:9:5, endln:9:55
+      |vpiOpType:82
+      |vpiBlocking:1
+      |vpiRhs:
+      \_operation: , line:9:34, endln:9:39
+        |vpiParent:
+        \_assignment: , line:9:29, endln:9:40
+        |vpiOpType:24
+        |vpiOperand:
+        \_ref_obj: (work@dut.counter_t.incr.n), line:9:34, endln:9:35
+          |vpiParent:
+          \_operation: , line:9:34, endln:9:39
+          |vpiName:n
+          |vpiFullName:work@dut.counter_t.incr.n
+          |vpiActual:
+          \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
+        |vpiOperand:
+        \_constant: , line:9:38, endln:9:39
+      |vpiLhs:
+      \_ref_obj: (work@dut.counter_t.incr.n), line:9:29, endln:9:30
+        |vpiParent:
+        \_assignment: , line:9:29, endln:9:40
+        |vpiName:n
+        |vpiFullName:work@dut.counter_t.incr.n
+        |vpiActual:
+        \_int_var: (work@dut.counter_t.n), line:8:14, endln:8:15
 \_string_typespec: (default), line:12:47, endln:12:53
   |vpiParent:
   \_tagged_pattern: , line:12:47, endln:12:53
@@ -222062,5 +222235,5 @@ design: (dut)
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
-[WARNING] : 13
+[WARNING] : 16
 [   NOTE] : 4

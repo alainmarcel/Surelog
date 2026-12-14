@@ -36,6 +36,19 @@ begin
   osc <= not osc after 5 ns;  -- an oscillator: dropped
   dly <= a after 2 ns;        -- a delay: kept, ignored
   assert a /= "1111" report "all ones" severity failure;
+  -- A protected-type variable of a PROCESS is not shared: kept.
+  -- An access object is dropped, with every statement that selects into it.
+  owned : process(clk)
+    variable own : counter_t;
+    type string_acc is access string;
+    variable sp : string_acc := new string'("hello");
+  begin
+    if rising_edge(clk) then
+      own.incr;
+      assert sp(1) = 'h';
+      sp(2) := 'a';
+    end if;
+  end process;
   stim : process begin
     wait for 10 ns;
     wait;
