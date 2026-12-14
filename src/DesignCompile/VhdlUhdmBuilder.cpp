@@ -33,6 +33,7 @@
 #include <charconv>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <deque>
 #include <filesystem>
@@ -4818,6 +4819,30 @@ class VhdlUhdmBuilder::Impl {
   }
 
   bool evalRealName(VP::NameContext* n, VScope& sc, double& v) {
+    // A constant or generic of type real whose value is known.
+    if (n->association_list() == nullptr && n->name() == nullptr &&
+        n->name_literal() && n->name_literal()->identifier()) {
+      std::vector<VP::NameContext*> chain{n};
+      std::string id;
+      const std::vector<Sym>* syms = nullptr;
+      if (resolveBase(chain, sc, id, syms) != chain.size() || !syms ||
+          syms->empty())
+        return false;
+      const Sym& sy = syms->front();
+      if (sy.kind != Sym::Object) return false;
+      if (const parameter* pm = any_cast<const parameter*>(sy.obj)) {
+        const std::string_view val = pm->VpiValue();
+        if (val.substr(0, 5) == "REAL:") {
+          const std::string body(val.substr(5));
+          char* end = nullptr;
+          v = std::strtod(body.c_str(), &end);
+          return end != nullptr && *end == 0 && std::isfinite(v);
+        }
+      }
+      if (sy.init && sy.initScope && any_cast<real_typespec*>(sy.ts))
+        return evalReal(sy.init, *sy.initScope, v);
+      return false;
+    }
     // f(x): a conversion to real, or a function of ieee.math_real.
     if (n->association_list() == nullptr || n->name() == nullptr ||
         n->name()->name() != nullptr || n->name()->name_literal() == nullptr ||
@@ -15722,6 +15747,20 @@ class VhdlUhdmBuilder::Impl {
     return out;
   }
 
+  // A real value as a SystemVerilog real literal (always with a point or
+  // an exponent, so it is never read as an integer).
+  static std::string svReal(double d) {
+    // The shortest of 15..17 significant digits that reads back as `d`.
+    char buf[64];
+    for (int prec = 15; prec <= 17; prec++) {
+      std::snprintf(buf, sizeof(buf), "%.*g", prec, d);
+      if (std::strtod(buf, nullptr) == d) break;
+    }
+    std::string out(buf);
+    if (out.find_first_of(".eEn") == std::string::npos) out += ".0";
+    return out;
+  }
+
   // A folded VHDL constant as a SystemVerilog literal.
   static bool svLiteral(const any* e, std::string& out) {
     const constant* k = any_cast<const constant*>(e);
@@ -15789,6 +15828,10 @@ class VhdlUhdmBuilder::Impl {
           lit = locals->at(idOf(nm));
         } else if (value && evalExpr(ad->expression(), esc, v)) {
           lit = std::to_string(v);
+        } else if (double d = 0; value && evalReal(ad->expression(), esc, d)) {
+          // A real generic or constant: its value, which the module's
+          // `parameter real` would otherwise never see.
+          lit = svReal(d);
         } else if (simple && nm->name_literal()->identifier() &&
                    evalString(nm, esc, str)) {
           // A string generic or constant: its value, which a reference to

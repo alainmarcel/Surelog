@@ -15821,4 +15821,58 @@ endmodule
   EXPECT_EQ(paramValue(leaf("u6"), "h"), 9);
 }
 
+TEST(VhdlUhdmBuilder, MixedVhdlRealGenericToSv) {
+  // A VHDL real constant, a real expression over it and a real literal
+  // passed to a SystemVerilog `parameter real`: each reaches the module with
+  // its value.  A constant used to be dropped (the module kept its default)
+  // because the request only folded integers.
+  VhdlDesign d(std::vector<std::pair<std::string, std::string_view>>{
+      {"gain.sv",
+       R"(module gain_sv #(parameter real GAIN = 1.0)
+               (input logic [7:0] a, output logic [11:0] y);
+  localparam int K = int'(GAIN * 4.0);
+  assign y = a * 4'(K);
+endmodule
+)"},
+      {"top.vhd", R"(library ieee;
+use ieee.std_logic_1164.all;
+entity vtop is
+  port (a : in std_logic_vector(7 downto 0);
+        y1, y2, y3 : out std_logic_vector(11 downto 0));
+end entity;
+architecture rtl of vtop is
+  constant G : real := 3.25;
+  component gain_sv is
+    generic (GAIN : real);
+    port (a : in std_logic_vector(7 downto 0);
+          y : out std_logic_vector(11 downto 0));
+  end component;
+begin
+  u1 : gain_sv generic map (GAIN => G) port map (a => a, y => y1);
+  u2 : gain_sv generic map (GAIN => G * 2.0) port map (a => a, y => y2);
+  u3 : gain_sv generic map (GAIN => 0.5) port map (a => a, y => y3);
+end architecture;
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  EXPECT_EQ(d.errors(), 0);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* top = d.get()->TopModules()->at(0);
+  auto gain = [&](std::string_view inst) {
+    const module_inst* m = findNamed<module_inst>(top->Modules(), inst);
+    if (m == nullptr || m->Param_assigns() == nullptr) return -1.0;
+    for (const param_assign* pa : *m->Param_assigns()) {
+      if (pa->Lhs() == nullptr || pa->Lhs()->VpiName() != "GAIN") continue;
+      const constant* k = any_cast<const constant*>(pa->Rhs());
+      if (k == nullptr) return -1.0;
+      const std::string_view v = k->VpiValue();
+      if (v.substr(0, 5) != "REAL:") return -1.0;
+      return std::strtod(std::string(v.substr(5)).c_str(), nullptr);
+    }
+    return -1.0;
+  };
+  EXPECT_DOUBLE_EQ(gain("u1"), 3.25);
+  EXPECT_DOUBLE_EQ(gain("u2"), 6.5);
+  EXPECT_DOUBLE_EQ(gain("u3"), 0.5);
+}
+
 }  // namespace SURELOG
