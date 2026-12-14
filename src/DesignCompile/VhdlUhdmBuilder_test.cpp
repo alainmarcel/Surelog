@@ -15875,4 +15875,51 @@ end architecture;
   EXPECT_DOUBLE_EQ(gain("u3"), 0.5);
 }
 
+TEST(VhdlUhdmBuilder, MixedSvTypeToVhdlTypeGeneric) {
+  // A SystemVerilog type passed to a VHDL-2008 generic type, the entity
+  // relaying its ports to a SystemVerilog leaf: the generic is bound to the
+  // type, and the leaf the entity instantiates is elaborated (the probe
+  // alone never sees it, the entity being no root with an unbound generic).
+  VhdlDesign d(std::vector<std::pair<std::string, std::string_view>>{
+      {"leaf.sv",
+       R"(module add6_sv (input logic [5:0] a, b, output logic [5:0] y);
+  assign y = a + b;
+endmodule
+)"},
+      {"vmid.vhd", R"(library ieee;
+use ieee.std_logic_1164.all;
+entity vtyp is
+  generic (type T);
+  port (a, b : in T; y : out T);
+end entity;
+architecture rtl of vtyp is
+  component add6_sv is
+    port (a, b : in std_logic_vector(5 downto 0);
+          y    : out std_logic_vector(5 downto 0));
+  end component;
+begin
+  u_s : add6_sv port map (a => a, b => b, y => y);
+end architecture;
+)"},
+      {"top.sv",
+       R"(module top (input logic [5:0] a, b, output logic [5:0] y);
+  vtyp #(.T(logic [5:0])) u_v (.a(a), .b(b), .y(y));
+endmodule
+)"}});
+  ASSERT_NE(d.get(), nullptr);
+  ASSERT_EQ(d.get()->TopModules()->size(), 1);
+  const module_inst* top = d.get()->TopModules()->at(0);
+  const module_inst* v = findNamed<module_inst>(top->Modules(), "u_v");
+  ASSERT_NE(v, nullptr);
+  const type_parameter* t = nullptr;
+  if (v->Parameters())
+    for (const any* p : *v->Parameters())
+      if (const type_parameter* tp = any_cast<const type_parameter*>(p))
+        if (lower(tp->VpiName()) == "t") t = tp;
+  ASSERT_NE(t, nullptr);
+  ASSERT_NE(t->Typespec(), nullptr);
+  EXPECT_NE(t->Typespec()->Actual_typespec(), nullptr);
+  EXPECT_NE(findNamed<module_inst>(v->Modules(), "u_s"), nullptr);
+}
+
 }  // namespace SURELOG

@@ -923,18 +923,22 @@ void Compiler::scanSvSources_(VhdlUhdmBuilder::SvMirror& scan) const {
 bool Compiler::vhdlSvBindNeedsPreRun_(
     const std::vector<VhdlUhdmBuilder::SvRequest>& requests,
     const VhdlUhdmBuilder::SvMirror& scan) const {
+  (void)requests;
   if (m_commandLineParser->link() || m_commandLineParser->sepComp())
     return false;
-  bool namesEntity = false;
-  bool hasBind = false;
+  // Whenever SystemVerilog names a VHDL entity, even when the probe asked
+  // for nothing: an entity instantiated only from SystemVerilog with a
+  // generic that has no default (a generic type, #2052) or an unconstrained
+  // port is no root of a VHDL hierarchy, so the probe never elaborates it
+  // nor sees the SystemVerilog instances inside it.  Only the run in the
+  // SystemVerilog context does.  (A bind names its target entity too.)
   for (const std::string& word : scan.words) {
     std::string w = word;
     std::transform(w.begin(), w.end(), w.begin(),
                    [](unsigned char c) { return std::tolower(c); });
-    if (w == "bind") hasBind = true;
-    if (m_vhdlEntities.find(w) != m_vhdlEntities.end()) namesEntity = true;
+    if (m_vhdlEntities.find(w) != m_vhdlEntities.end()) return true;
   }
-  return namesEntity && (hasBind || !requests.empty());
+  return false;
 }
 
 // Compiles the design, quietly and in memory, with the source generated from

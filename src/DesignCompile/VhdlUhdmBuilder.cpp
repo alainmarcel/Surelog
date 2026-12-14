@@ -20643,7 +20643,10 @@ class VhdlUhdmBuilder::Impl {
       for (param_assign* pa : *sv->Param_assigns()) {
         if (pa->Lhs() == nullptr) continue;
         GenericActual ga;
-        if (constValue(pa->Rhs(), ga.value)) {
+        if (typespec* ts = dynamic_cast<typespec*>(pa->Rhs())) {
+          // A type: the actual of a generic type (`#(.T(logic [5:0]))`).
+          ga.type = ts;
+        } else if (constValue(pa->Rhs(), ga.value)) {
           ga.hasValue = true;
         } else {
           ga.ex = dynamic_cast<expr*>(pa->Rhs());
@@ -20655,6 +20658,19 @@ class VhdlUhdmBuilder::Impl {
           }
         }
         generics[lower(pa->Lhs()->VpiName())] = ga;
+      }
+    }
+    // A type override (`#(.T(logic [5:0]))`) is a type_parameter of the
+    // instance, not a param_assign: the actual of a generic type.
+    if (sv->Parameters()) {
+      for (any* p : *sv->Parameters()) {
+        type_parameter* tp = any_cast<type_parameter*>(p);
+        if (tp == nullptr || tp->Typespec() == nullptr) continue;
+        typespec* ts = const_cast<typespec*>(tp->Typespec()->Actual_typespec());
+        if (ts == nullptr) continue;
+        GenericActual& ga = generics[lower(tp->VpiName())];
+        if (ga.type == nullptr && !ga.hasValue && ga.ex == nullptr)
+          ga.type = ts;
       }
     }
     // An unconstrained port has the index range of its actual (LRM

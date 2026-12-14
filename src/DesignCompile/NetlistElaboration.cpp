@@ -203,6 +203,31 @@ bool NetlistElaboration::elab_parameters_(ModuleInstance* instance,
         assigns->push_back(inst_assign);
       }
     }
+    // A type override of an instance with no definition here (a VHDL
+    // entity's generic type, `#(.T(logic [5:0]))`): the type, compiled where
+    // it is written, as the right-hand side.
+    for (Parameter* tpm : instance->getTypeParams()) {
+      if (tpm->getNodeType() == InvalidNodeId) continue;
+      ModuleInstance* pinst = instance->getParent();
+      DesignComponent* pcomp = pinst ? pinst->getDefinition() : nullptr;
+      if (pcomp == nullptr) continue;
+      typespec* ts = m_helper.compileTypespec(
+          pcomp, tpm->getFileContent(), tpm->getNodeType(), m_compileDesign,
+          Reduce::Yes, nullptr, pinst, false);
+      if (ts == nullptr) continue;
+      if (assigns == nullptr) {
+        netlist->param_assigns(s.MakeParam_assignVec());
+        assigns = netlist->param_assigns();
+      }
+      param_assign* inst_assign = s.MakeParam_assign();
+      inst_assign->VpiOverriden(true);
+      type_parameter* p = s.MakeType_parameter();
+      p->VpiName(tpm->getName());
+      p->VpiParent(inst_assign);
+      inst_assign->Lhs(p);
+      inst_assign->Rhs(ts);
+      assigns->push_back(inst_assign);
+    }
     return true;
   }
   if (mod->getParameters() != nullptr) {
