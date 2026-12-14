@@ -16003,4 +16003,46 @@ end package body;
   EXPECT_EQ(call->Function(), selInt);
 }
 
+TEST(VhdlUhdmBuilder, PredefinedMaximumOfLengths) {
+  // MAXIMUM(L'length, R'length) inside numeric_std's MAXIMUM(L, R :
+  // UNSIGNED) is the predefined maximum of integers (LRM 5.2.6), not the
+  // vector overload itself: bound to itself, its evaluation recursed until
+  // the stack ran out.
+  VhdlDesign d(std::vector<std::string_view>{R"(
+library ieee;
+use ieee.std_logic_1164.all;
+package p is
+  function maximum(l, r : std_logic_vector) return std_logic_vector;
+end package;
+package body p is
+  function maximum(l, r : std_logic_vector) return std_logic_vector is
+    constant n : natural := maximum(l'length, r'length);
+    constant h : integer := minimum(l'high, r'high);
+    variable lv : std_logic_vector(n - 1 downto 0);
+  begin
+    lv := l;
+    if l < r then return r; end if;
+    return lv;
+  end function;
+end package body;
+)"});
+  ASSERT_NE(d.get(), nullptr);
+  const package* p = findNamed<package>(d.get()->AllPackages(), "p");
+  ASSERT_NE(p, nullptr);
+  ASSERT_NE(p->Task_funcs(), nullptr);
+  const function* mx = nullptr;
+  for (const task_func* tf : *p->Task_funcs())
+    if (const function* f = any_cast<const function*>(tf))
+      if (f->VpiName() == "maximum") mx = f;
+  ASSERT_NE(mx, nullptr);
+  ASSERT_NE(mx->Param_assigns(), nullptr);
+  int calls = 0;
+  for (const param_assign* pa : *mx->Param_assigns())
+    if (const func_call* fc = any_cast<const func_call*>(pa->Rhs())) {
+      calls++;
+      EXPECT_EQ(fc->Function(), nullptr) << fc->VpiName();
+    }
+  EXPECT_EQ(calls, 2);
+}
+
 }  // namespace SURELOG

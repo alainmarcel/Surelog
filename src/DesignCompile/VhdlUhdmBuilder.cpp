@@ -8752,6 +8752,12 @@ class VhdlUhdmBuilder::Impl {
       }
     }
     if (fitting) return fitting;
+    // maximum / minimum are predefined for every scalar type (LRM 5.2.6):
+    // with no declared overload the actuals fit, the call is that one.
+    // numeric_std's MAXIMUM(L, R : UNSIGNED) computes
+    // MAXIMUM(L'length, R'length); bound to itself, its evaluation recursed
+    // until the stack ran out.
+    if (name == "maximum" || name == "minimum") return nullptr;
     return byArity ? byArity : first;
   }
 
@@ -8913,6 +8919,21 @@ class VhdlUhdmBuilder::Impl {
             const std::string f = exprFamily(o);
             if (!f.empty() && f.front() != '#') return f;
           }
+        return "";
+      }
+      case uhdmattribute_name: {
+        // x'length and x'pos(v) are integers; so are the bounds of an
+        // array object's index range, x'high / x'low / x'left / x'right.
+        const attribute_name* at = static_cast<const attribute_name*>(x);
+        const std::string a = lower(at->VpiName());
+        if (a == "length" || a == "pos") return "integer";
+        if (a == "high" || a == "low" || a == "left" || a == "right") {
+          const std::string p = exprFamily(at->Prefix());
+          if (p == "std_ulogic_vector" || p == "unsigned" || p == "signed" ||
+              p == "bit_vector" || p == "string" || p == "ufixed" ||
+              p == "sfixed" || p == "float")
+            return "integer";
+        }
         return "";
       }
       default:
