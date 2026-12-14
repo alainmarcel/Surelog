@@ -13,38 +13,38 @@ n<top> u<3> t<StringConst> p<4> l<1:8> el<1:11>
 n<> u<4> t<Module_ansi_header> p<66> c<2> s<64> l<1:1> el<1:12>
 n<> u<5> t<Dollar_keyword> p<17> s<6> l<3:9> el<3:10>
 n<display> u<6> t<StringConst> p<17> s<16> l<3:10> el<3:17>
-n<"${SURELOG_DIR}/tests/PreprocLine/dut.sv"> u<7> t<StringLiteral> p<8> l<3:18> el<3:87>
-n<> u<8> t<Primary_literal> p<9> c<7> l<3:18> el<3:87>
-n<> u<9> t<Primary> p<10> c<8> l<3:18> el<3:87>
-n<> u<10> t<Expression> p<16> c<9> s<15> l<3:18> el<3:87>
-n<3> u<11> t<IntConst> p<12> l<3:89> el<3:90>
-n<> u<12> t<Primary_literal> p<13> c<11> l<3:89> el<3:90>
-n<> u<13> t<Primary> p<14> c<12> l<3:89> el<3:90>
-n<> u<14> t<Expression> p<15> c<13> l<3:89> el<3:90>
-n<> u<15> t<Argument> p<16> c<14> l<3:89> el<3:90>
-n<> u<16> t<List_of_arguments> p<17> c<10> l<3:18> el<3:90>
-n<> u<17> t<Subroutine_call> p<18> c<5> l<3:9> el<3:91>
-n<> u<18> t<Subroutine_call_statement> p<19> c<17> l<3:9> el<3:92>
-n<> u<19> t<Statement_item> p<20> c<18> l<3:9> el<3:92>
-n<> u<20> t<Statement> p<21> c<19> l<3:9> el<3:92>
-n<> u<21> t<Statement_or_null> p<57> c<20> s<38> l<3:9> el<3:92>
+n<"${SURELOG_DIR}/tests/PreprocLine/dut.sv"> u<7> t<StringLiteral> p<8> l<3:18> el<3:80>
+n<> u<8> t<Primary_literal> p<9> c<7> l<3:18> el<3:80>
+n<> u<9> t<Primary> p<10> c<8> l<3:18> el<3:80>
+n<> u<10> t<Expression> p<16> c<9> s<15> l<3:18> el<3:80>
+n<3> u<11> t<IntConst> p<12> l<3:82> el<3:83>
+n<> u<12> t<Primary_literal> p<13> c<11> l<3:82> el<3:83>
+n<> u<13> t<Primary> p<14> c<12> l<3:82> el<3:83>
+n<> u<14> t<Expression> p<15> c<13> l<3:82> el<3:83>
+n<> u<15> t<Argument> p<16> c<14> l<3:82> el<3:83>
+n<> u<16> t<List_of_arguments> p<17> c<10> l<3:18> el<3:83>
+n<> u<17> t<Subroutine_call> p<18> c<5> l<3:9> el<3:84>
+n<> u<18> t<Subroutine_call_statement> p<19> c<17> l<3:9> el<3:85>
+n<> u<19> t<Statement_item> p<20> c<18> l<3:9> el<3:85>
+n<> u<20> t<Statement> p<21> c<19> l<3:9> el<3:85>
+n<> u<21> t<Statement_or_null> p<57> c<20> s<38> l<3:9> el<3:85>
 n<> u<22> t<Dollar_keyword> p<34> s<23> l<5:9> el<5:10>
 n<display> u<23> t<StringConst> p<34> s<33> l<5:10> el<5:17>
-n<"${SURELOG_DIR}/tests/PreprocLine/fake.v"> u<24> t<StringLiteral> p<25> l<5:18> el<5:87>
-n<> u<25> t<Primary_literal> p<26> c<24> l<5:18> el<5:87>
-n<> u<26> t<Primary> p<27> c<25> l<5:18> el<5:87>
-n<> u<27> t<Expression> p<33> c<26> s<32> l<5:18> el<5:87>
-n<102> u<28> t<IntConst> p<29> l<5:89> el<5:92>
-n<> u<29> t<Primary_literal> p<30> c<28> l<5:89> el<5:92>
-n<> u<30> t<Primary> p<31> c<29> l<5:89> el<5:92>
-n<> u<31> t<Expression> p<32> c<30> l<5:89> el<5:92>
-n<> u<32> t<Argument> p<33> c<31> l<5:89> el<5:92>
-n<> u<33> t<List_of_arguments> p<34> c<27> l<5:18> el<5:92>
-n<> u<34> t<Subroutine_call> p<35> c<22> l<5:9> el<5:93>
-n<> u<35> t<Subroutine_call_statement> p<36> c<34> l<5:9> el<5:94>
-n<> u<36> t<Statement_item> p<37> c<35> l<5:9> el<5:94>
-n<> u<37> t<Statement> p<38> c<36> l<5:9> el<5:94>
-n<> u<38> t<Statement_or_null> p<57> c<37> s<55> l<5:9> el<5:94>
+n<"${SURELOG_DIR}/tests/PreprocLine/fake.v"> u<24> t<StringLiteral> p<25> l<5:18> el<5:80>
+n<> u<25> t<Primary_literal> p<26> c<24> l<5:18> el<5:80>
+n<> u<26> t<Primary> p<27> c<25> l<5:18> el<5:80>
+n<> u<27> t<Expression> p<33> c<26> s<32> l<5:18> el<5:80>
+n<102> u<28> t<IntConst> p<29> l<5:82> el<5:85>
+n<> u<29> t<Primary_literal> p<30> c<28> l<5:82> el<5:85>
+n<> u<30> t<Primary> p<31> c<29> l<5:82> el<5:85>
+n<> u<31> t<Expression> p<32> c<30> l<5:82> el<5:85>
+n<> u<32> t<Argument> p<33> c<31> l<5:82> el<5:85>
+n<> u<33> t<List_of_arguments> p<34> c<27> l<5:18> el<5:85>
+n<> u<34> t<Subroutine_call> p<35> c<22> l<5:9> el<5:86>
+n<> u<35> t<Subroutine_call_statement> p<36> c<34> l<5:9> el<5:87>
+n<> u<36> t<Statement_item> p<37> c<35> l<5:9> el<5:87>
+n<> u<37> t<Statement> p<38> c<36> l<5:9> el<5:87>
+n<> u<38> t<Statement_or_null> p<57> c<37> s<55> l<5:9> el<5:87>
 n<> u<39> t<Dollar_keyword> p<51> s<40> f<0> l<10:9> el<10:10>
 n<display> u<40> t<StringConst> p<51> s<50> f<0> l<10:10> el<10:17>
 n<""> u<41> t<StringLiteral> p<42> f<0> l<10:18> el<10:20>

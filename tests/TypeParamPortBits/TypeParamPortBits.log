@@ -1,4 +1,4 @@
-[INF:CM0023] Creating log file "/home/alain/uhdm2rtlil/build/third_party/Surelog/regression/TypeParamPortBits/slpp_all/surelog.log".
+[INF:CM0023] Creating log file "${SURELOG_DIR}/build/regression/TypeParamPortBits/slpp_all/surelog.log".
 [WRN:PA0205] ${SURELOG_DIR}/tests/TypeParamPortBits/dut.sv:7:1: No timescale set for "cfg_pkg".
 [WRN:PA0205] ${SURELOG_DIR}/tests/TypeParamPortBits/dut.sv:18:1: No timescale set for "wrap".
 [WRN:PA0205] ${SURELOG_DIR}/tests/TypeParamPortBits/dut.sv:50:1: No timescale set for "dut".
@@ -46,7 +46,7 @@ tagged_pattern                                        16
 type_parameter                                         2
 typespec_member                                       52
 === UHDM Object Stats End ===
-[INF:UH0708] Writing UHDM DB: /home/alain/uhdm2rtlil/build/third_party/Surelog/regression/TypeParamPortBits/slpp_all/surelog.uhdm ...
+[INF:UH0708] Writing UHDM DB: ${SURELOG_DIR}/build/regression/TypeParamPortBits/slpp_all/surelog.uhdm ...
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 0
