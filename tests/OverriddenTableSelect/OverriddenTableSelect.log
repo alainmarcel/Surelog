@@ -26,16 +26,16 @@
 [INF:UH0706] Creating UHDM Model...
 === UHDM Object Stats Begin (Non-Elaborated Model) ===
 assignment                                             1
-bit_select                                            57
+bit_select                                            54
 bit_typespec                                          61
-constant                                            1470
-cont_assign                                           57
+constant                                            1457
+cont_assign                                           54
 design                                                 1
 gen_for                                                1
 gen_scope                                             18
 gen_scope_array                                       18
 import_typespec                                        3
-int_typespec                                          36
+int_typespec                                          30
 int_var                                                1
 logic_net                                             42
 logic_typespec                                        55
@@ -48,37 +48,37 @@ parameter                                             78
 port                                                  54
 range                                                347
 ref_module                                             4
-ref_obj                                              200
-ref_typespec                                         206
+ref_obj                                              194
+ref_typespec                                         191
 var_select                                            95
 === UHDM Object Stats End ===
 [INF:UH0707] Elaborating UHDM...
 === UHDM Object Stats Begin (Elaborated Model) ===
 assignment                                             1
-bit_select                                            84
+bit_select                                            81
 bit_typespec                                          61
-constant                                            1470
-cont_assign                                           84
+constant                                            1457
+cont_assign                                           81
 design                                                 1
 gen_for                                                1
 gen_scope                                             27
 gen_scope_array                                       27
 import_typespec                                        3
-int_typespec                                          36
+int_typespec                                          30
 int_var                                                1
 logic_net                                             42
 logic_typespec                                        55
 module_inst                                           38
 named_begin                                            1
-operation                                            169
+operation                                            174
 package                                                2
 param_assign                                          72
 parameter                                             78
 port                                                  81
 range                                                347
 ref_module                                             4
-ref_obj                                              272
-ref_typespec                                         260
+ref_obj                                              269
+ref_typespec                                         239
 var_select                                            95
 === UHDM Object Stats End ===
 [INF:UH0708] Writing UHDM DB: ${SURELOG_DIR}/build/regression/OverriddenTableSelect/slpp_all/surelog.uhdm ...
@@ -6030,14 +6030,6 @@ design: (work@top)
           \_parameter: (work@top.m_override2.r.g[0].ones_lp), line:13:16, endln:13:23
             |vpiParent:
             \_param_assign: , line:13:16, endln:13:74
-            |UINT:3
-            |vpiTypespec:
-            \_ref_typespec: (work@top.m_override2.r.g[0].ones_lp)
-              |vpiParent:
-              \_parameter: (work@top.m_override2.r.g[0].ones_lp), line:13:16, endln:13:23
-              |vpiFullName:work@top.m_override2.r.g[0].ones_lp
-              |vpiActual:
-              \_int_typespec: , line:13:5, endln:13:74
             |vpiLocalParam:1
             |vpiName:ones_lp
             |vpiFullName:work@top.m_override2.r.g[0].ones_lp
@@ -6061,20 +6053,36 @@ design: (work@top)
             |vpiParent:
             \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
             |vpiRhs:
-            \_constant: , line:13:26, endln:13:74
+            \_operation: , line:13:26, endln:13:74
               |vpiParent:
-              \_cont_assign: , line:16:12, endln:16:28
-              |vpiDecompile:3
-              |vpiSize:32
-              |UINT:3
-              |vpiTypespec:
-              \_ref_typespec: (work@top.m_override2.r.g[0])
+              \_param_assign: , line:13:16, endln:13:74
+              |vpiOpType:24
+              |vpiOperand:
+              \_operation: , line:13:26, endln:13:57
                 |vpiParent:
-                \_constant: , line:13:26, endln:13:74
-                |vpiFullName:work@top.m_override2.r.g[0]
-                |vpiActual:
-                \_int_typespec: , line:13:5, endln:13:74
-              |vpiConstType:9
+                \_operation: , line:13:26, endln:13:74
+                |vpiOpType:24
+                |vpiOperand:
+                \_constant: , line:13:26, endln:13:31
+                  |vpiParent:
+                  \_operation: , line:13:26, endln:13:57
+                  |vpiSize:1
+                  |BIN:1
+                  |vpiConstType:3
+                |vpiOperand:
+                \_constant: , line:13:43, endln:13:48
+                  |vpiParent:
+                  \_operation: , line:13:26, endln:13:57
+                  |vpiSize:1
+                  |BIN:1
+                  |vpiConstType:3
+              |vpiOperand:
+              \_constant: , line:13:60, endln:13:65
+                |vpiParent:
+                \_operation: , line:13:26, endln:13:74
+                |vpiSize:1
+                |BIN:1
+                |vpiConstType:3
             |vpiLhs:
             \_parameter: (work@top.m_override2.r.g[0].ones_lp), line:13:16, endln:13:23
           |vpiContAssign:
@@ -6126,7 +6134,13 @@ design: (work@top)
             |vpiParent:
             \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
             |vpiRhs:
-            \_constant: , line:13:26, endln:13:74
+            \_ref_obj: (work@top.m_override2.r.g[0].ones_lp), line:16:21, endln:16:28
+              |vpiParent:
+              \_cont_assign: , line:16:12, endln:16:28
+              |vpiName:ones_lp
+              |vpiFullName:work@top.m_override2.r.g[0].ones_lp
+              |vpiActual:
+              \_parameter: (work@top.m_override2.r.g[0].ones_lp), line:13:16, endln:13:23
             |vpiLhs:
             \_bit_select: (work@top.m_override2.r.cnt), line:16:12, endln:16:18
               |vpiParent:
@@ -6158,14 +6172,6 @@ design: (work@top)
           \_parameter: (work@top.m_override2.r.g[1].ones_lp), line:13:16, endln:13:23
             |vpiParent:
             \_param_assign: , line:13:16, endln:13:74
-            |UINT:2
-            |vpiTypespec:
-            \_ref_typespec: (work@top.m_override2.r.g[1].ones_lp)
-              |vpiParent:
-              \_parameter: (work@top.m_override2.r.g[1].ones_lp), line:13:16, endln:13:23
-              |vpiFullName:work@top.m_override2.r.g[1].ones_lp
-              |vpiActual:
-              \_int_typespec: , line:13:5, endln:13:74
             |vpiLocalParam:1
             |vpiName:ones_lp
             |vpiFullName:work@top.m_override2.r.g[1].ones_lp
@@ -6189,20 +6195,25 @@ design: (work@top)
             |vpiParent:
             \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
             |vpiRhs:
-            \_constant: , line:13:26, endln:13:74
+            \_operation: , line:13:26, endln:13:74
               |vpiParent:
-              \_cont_assign: , line:16:12, endln:16:28
-              |vpiDecompile:2
-              |vpiSize:32
-              |UINT:2
-              |vpiTypespec:
-              \_ref_typespec: (work@top.m_override2.r.g[1])
+              \_param_assign: , line:13:16, endln:13:74
+              |vpiOpType:24
+              |vpiOperand:
+              \_constant: , line:13:26, endln:13:40
                 |vpiParent:
-                \_constant: , line:13:26, endln:13:74
-                |vpiFullName:work@top.m_override2.r.g[1]
-                |vpiActual:
-                \_int_typespec: , line:13:5, endln:13:74
-              |vpiConstType:9
+                \_operation: , line:13:26, endln:13:74
+                |vpiDecompile:1
+                |vpiSize:1
+                |UINT:1
+                |vpiConstType:9
+              |vpiOperand:
+              \_constant: , line:13:60, endln:13:65
+                |vpiParent:
+                \_operation: , line:13:26, endln:13:74
+                |vpiSize:1
+                |BIN:1
+                |vpiConstType:3
             |vpiLhs:
             \_parameter: (work@top.m_override2.r.g[1].ones_lp), line:13:16, endln:13:23
           |vpiContAssign:
@@ -6254,7 +6265,13 @@ design: (work@top)
             |vpiParent:
             \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
             |vpiRhs:
-            \_constant: , line:13:26, endln:13:74
+            \_ref_obj: (work@top.m_override2.r.g[1].ones_lp), line:16:21, endln:16:28
+              |vpiParent:
+              \_cont_assign: , line:16:12, endln:16:28
+              |vpiName:ones_lp
+              |vpiFullName:work@top.m_override2.r.g[1].ones_lp
+              |vpiActual:
+              \_parameter: (work@top.m_override2.r.g[1].ones_lp), line:13:16, endln:13:23
             |vpiLhs:
             \_bit_select: (work@top.m_override2.r.cnt), line:16:12, endln:16:18
               |vpiParent:
@@ -6286,14 +6303,6 @@ design: (work@top)
           \_parameter: (work@top.m_override2.r.g[2].ones_lp), line:13:16, endln:13:23
             |vpiParent:
             \_param_assign: , line:13:16, endln:13:74
-            |UINT:2
-            |vpiTypespec:
-            \_ref_typespec: (work@top.m_override2.r.g[2].ones_lp)
-              |vpiParent:
-              \_parameter: (work@top.m_override2.r.g[2].ones_lp), line:13:16, endln:13:23
-              |vpiFullName:work@top.m_override2.r.g[2].ones_lp
-              |vpiActual:
-              \_int_typespec: , line:13:5, endln:13:74
             |vpiLocalParam:1
             |vpiName:ones_lp
             |vpiFullName:work@top.m_override2.r.g[2].ones_lp
@@ -6317,20 +6326,36 @@ design: (work@top)
             |vpiParent:
             \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
             |vpiRhs:
-            \_constant: , line:13:26, endln:13:74
+            \_operation: , line:13:26, endln:13:74
               |vpiParent:
-              \_cont_assign: , line:16:12, endln:16:28
-              |vpiDecompile:2
-              |vpiSize:32
-              |UINT:2
-              |vpiTypespec:
-              \_ref_typespec: (work@top.m_override2.r.g[2])
+              \_param_assign: , line:13:16, endln:13:74
+              |vpiOpType:24
+              |vpiOperand:
+              \_operation: , line:13:26, endln:13:57
                 |vpiParent:
-                \_constant: , line:13:26, endln:13:74
-                |vpiFullName:work@top.m_override2.r.g[2]
-                |vpiActual:
-                \_int_typespec: , line:13:5, endln:13:74
-              |vpiConstType:9
+                \_operation: , line:13:26, endln:13:74
+                |vpiOpType:24
+                |vpiOperand:
+                \_constant: , line:13:26, endln:13:31
+                  |vpiParent:
+                  \_operation: , line:13:26, endln:13:57
+                  |vpiSize:1
+                  |BIN:1
+                  |vpiConstType:3
+                |vpiOperand:
+                \_constant: , line:13:43, endln:13:48
+                  |vpiParent:
+                  \_operation: , line:13:26, endln:13:57
+                  |vpiSize:1
+                  |BIN:1
+                  |vpiConstType:3
+              |vpiOperand:
+              \_constant: , line:13:60, endln:13:65
+                |vpiParent:
+                \_operation: , line:13:26, endln:13:74
+                |vpiSize:1
+                |BIN:0
+                |vpiConstType:3
             |vpiLhs:
             \_parameter: (work@top.m_override2.r.g[2].ones_lp), line:13:16, endln:13:23
           |vpiContAssign:
@@ -6382,7 +6407,13 @@ design: (work@top)
             |vpiParent:
             \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
             |vpiRhs:
-            \_constant: , line:13:26, endln:13:74
+            \_ref_obj: (work@top.m_override2.r.g[2].ones_lp), line:16:21, endln:16:28
+              |vpiParent:
+              \_cont_assign: , line:16:12, endln:16:28
+              |vpiName:ones_lp
+              |vpiFullName:work@top.m_override2.r.g[2].ones_lp
+              |vpiActual:
+              \_parameter: (work@top.m_override2.r.g[2].ones_lp), line:13:16, endln:13:23
             |vpiLhs:
             \_bit_select: (work@top.m_override2.r.cnt), line:16:12, endln:16:18
               |vpiParent:
@@ -10490,9 +10521,67 @@ design: (work@top)
       |vpiSize:64
       |UINT:0
       |vpiConstType:9
-\_int_typespec: , line:13:5, endln:13:74
-\_int_typespec: , line:13:5, endln:13:74
-\_int_typespec: , line:13:5, endln:13:74
+\_operation: , line:13:26, endln:13:57
+  |vpiParent:
+  \_operation: , line:13:26, endln:13:74
+  |vpiOpType:24
+  |vpiOperand:
+  \_constant: , line:13:26, endln:13:31
+  |vpiOperand:
+  \_constant: , line:13:43, endln:13:48
+\_operation: , line:13:26, endln:13:74
+  |vpiParent:
+  \_param_assign: , line:13:16, endln:13:74
+  |vpiOpType:24
+  |vpiOperand:
+  \_operation: , line:13:26, endln:13:57
+  |vpiOperand:
+  \_constant: , line:13:60, endln:13:65
+\_param_assign: , line:13:16, endln:13:74
+  |vpiParent:
+  \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
+  |vpiRhs:
+  \_operation: , line:13:26, endln:13:74
+  |vpiLhs:
+  \_parameter: (work@top.m_override2.r.g[0].ones_lp), line:13:16, endln:13:23
+\_operation: , line:13:26, endln:13:74
+  |vpiParent:
+  \_param_assign: , line:13:16, endln:13:74
+  |vpiOpType:24
+  |vpiOperand:
+  \_constant: , line:13:26, endln:13:40
+  |vpiOperand:
+  \_constant: , line:13:60, endln:13:65
+\_param_assign: , line:13:16, endln:13:74
+  |vpiParent:
+  \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
+  |vpiRhs:
+  \_operation: , line:13:26, endln:13:74
+  |vpiLhs:
+  \_parameter: (work@top.m_override2.r.g[1].ones_lp), line:13:16, endln:13:23
+\_operation: , line:13:26, endln:13:57
+  |vpiParent:
+  \_operation: , line:13:26, endln:13:74
+  |vpiOpType:24
+  |vpiOperand:
+  \_constant: , line:13:26, endln:13:31
+  |vpiOperand:
+  \_constant: , line:13:43, endln:13:48
+\_operation: , line:13:26, endln:13:74
+  |vpiParent:
+  \_param_assign: , line:13:16, endln:13:74
+  |vpiOpType:24
+  |vpiOperand:
+  \_operation: , line:13:26, endln:13:57
+  |vpiOperand:
+  \_constant: , line:13:60, endln:13:65
+\_param_assign: , line:13:16, endln:13:74
+  |vpiParent:
+  \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
+  |vpiRhs:
+  \_operation: , line:13:26, endln:13:74
+  |vpiLhs:
+  \_parameter: (work@top.m_override2.r.g[2].ones_lp), line:13:16, endln:13:23
 \_logic_typespec: , line:20:11, endln:20:27
   |vpiRange:
   \_range: , line:20:17, endln:20:22
@@ -12942,23 +13031,6 @@ design: (work@top)
       |vpiSize:64
       |UINT:0
       |vpiConstType:9
-\_cont_assign: , line:14:12, endln:14:33
-  |vpiParent:
-  \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
-  |vpiRhs:
-  \_constant: , line:7:58, endln:7:64
-  |vpiLhs:
-  \_bit_select: (work@top.m_override2.r.g[0].row1), line:14:12, endln:14:19
-    |vpiParent:
-    \_cont_assign: , line:14:12, endln:14:33
-    |vpiName:row1
-    |vpiFullName:work@top.m_override2.r.g[0].row1
-    |vpiIndex:
-    \_ref_obj: (work@top.m_override2.r.g[0].i), line:14:17, endln:14:18
-      |vpiParent:
-      \_bit_select: (work@top.m_override2.r.g[0].row1), line:14:12, endln:14:19
-      |vpiName:i
-      |vpiFullName:work@top.m_override2.r.g[0].i
 \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
   |vpiParent:
   \_gen_scope_array: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
@@ -12969,14 +13041,24 @@ design: (work@top)
   \_parameter: (work@top.m_override2.r.g[0].i), line:12:0
   |vpiParamAssign:
   \_param_assign: , line:13:16, endln:13:74
+  |vpiContAssign:
+  \_cont_assign: , line:14:12, endln:14:33
     |vpiParent:
     \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
     |vpiRhs:
-    \_constant: , line:13:26, endln:13:74
+    \_constant: , line:7:58, endln:7:64
     |vpiLhs:
-    \_parameter: (work@top.m_override2.r.g[0].ones_lp), line:13:16, endln:13:23
-  |vpiContAssign:
-  \_cont_assign: , line:14:12, endln:14:33
+    \_bit_select: (work@top.m_override2.r.g[0].row1), line:14:12, endln:14:19
+      |vpiParent:
+      \_cont_assign: , line:14:12, endln:14:33
+      |vpiName:row1
+      |vpiFullName:work@top.m_override2.r.g[0].row1
+      |vpiIndex:
+      \_ref_obj: (work@top.m_override2.r.g[0].i), line:14:17, endln:14:18
+        |vpiParent:
+        \_bit_select: (work@top.m_override2.r.g[0].row1), line:14:12, endln:14:19
+        |vpiName:i
+        |vpiFullName:work@top.m_override2.r.g[0].i
   |vpiContAssign:
   \_cont_assign: , line:15:12, endln:15:33
     |vpiParent:
@@ -13000,7 +13082,11 @@ design: (work@top)
     |vpiParent:
     \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
     |vpiRhs:
-    \_constant: , line:13:26, endln:13:74
+    \_ref_obj: (work@top.m_override2.r.g[0].ones_lp), line:16:21, endln:16:28
+      |vpiParent:
+      \_cont_assign: , line:16:12, endln:16:28
+      |vpiName:ones_lp
+      |vpiFullName:work@top.m_override2.r.g[0].ones_lp
     |vpiLhs:
     \_bit_select: (work@top.m_override2.r.g[0].cnt), line:16:12, endln:16:18
       |vpiParent:
@@ -13020,33 +13106,7 @@ design: (work@top)
   |vpiFullName:work@top.m_override2.r.g[0]
   |vpiGenScope:
   \_gen_scope: (work@top.m_override2.r.g[0]), line:12:34, endln:17:6
-\_int_typespec: , line:13:5, endln:13:74
-  |vpiParent:
-  \_ref_typespec: (work@top.m_override2.r.g[0].ones_lp)
-\_ref_typespec: (work@top.m_override2.r.g[0].ones_lp)
-  |vpiParent:
-  \_parameter: (work@top.m_override2.r.g[0].ones_lp), line:13:16, endln:13:23
-  |vpiFullName:work@top.m_override2.r.g[0].ones_lp
-  |vpiActual:
-  \_int_typespec: , line:13:5, endln:13:74
 \_int_typespec: 
-\_cont_assign: , line:14:12, endln:14:33
-  |vpiParent:
-  \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
-  |vpiRhs:
-  \_constant: , line:7:50, endln:7:56
-  |vpiLhs:
-  \_bit_select: (work@top.m_override2.r.g[1].row1), line:14:12, endln:14:19
-    |vpiParent:
-    \_cont_assign: , line:14:12, endln:14:33
-    |vpiName:row1
-    |vpiFullName:work@top.m_override2.r.g[1].row1
-    |vpiIndex:
-    \_ref_obj: (work@top.m_override2.r.g[1].i), line:14:17, endln:14:18
-      |vpiParent:
-      \_bit_select: (work@top.m_override2.r.g[1].row1), line:14:12, endln:14:19
-      |vpiName:i
-      |vpiFullName:work@top.m_override2.r.g[1].i
 \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
   |vpiParent:
   \_gen_scope_array: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
@@ -13057,14 +13117,24 @@ design: (work@top)
   \_parameter: (work@top.m_override2.r.g[1].i), line:12:0
   |vpiParamAssign:
   \_param_assign: , line:13:16, endln:13:74
+  |vpiContAssign:
+  \_cont_assign: , line:14:12, endln:14:33
     |vpiParent:
     \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
     |vpiRhs:
-    \_constant: , line:13:26, endln:13:74
+    \_constant: , line:7:50, endln:7:56
     |vpiLhs:
-    \_parameter: (work@top.m_override2.r.g[1].ones_lp), line:13:16, endln:13:23
-  |vpiContAssign:
-  \_cont_assign: , line:14:12, endln:14:33
+    \_bit_select: (work@top.m_override2.r.g[1].row1), line:14:12, endln:14:19
+      |vpiParent:
+      \_cont_assign: , line:14:12, endln:14:33
+      |vpiName:row1
+      |vpiFullName:work@top.m_override2.r.g[1].row1
+      |vpiIndex:
+      \_ref_obj: (work@top.m_override2.r.g[1].i), line:14:17, endln:14:18
+        |vpiParent:
+        \_bit_select: (work@top.m_override2.r.g[1].row1), line:14:12, endln:14:19
+        |vpiName:i
+        |vpiFullName:work@top.m_override2.r.g[1].i
   |vpiContAssign:
   \_cont_assign: , line:15:12, endln:15:33
     |vpiParent:
@@ -13088,7 +13158,11 @@ design: (work@top)
     |vpiParent:
     \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
     |vpiRhs:
-    \_constant: , line:13:26, endln:13:74
+    \_ref_obj: (work@top.m_override2.r.g[1].ones_lp), line:16:21, endln:16:28
+      |vpiParent:
+      \_cont_assign: , line:16:12, endln:16:28
+      |vpiName:ones_lp
+      |vpiFullName:work@top.m_override2.r.g[1].ones_lp
     |vpiLhs:
     \_bit_select: (work@top.m_override2.r.g[1].cnt), line:16:12, endln:16:18
       |vpiParent:
@@ -13108,33 +13182,7 @@ design: (work@top)
   |vpiFullName:work@top.m_override2.r.g[1]
   |vpiGenScope:
   \_gen_scope: (work@top.m_override2.r.g[1]), line:12:34, endln:17:6
-\_int_typespec: , line:13:5, endln:13:74
-  |vpiParent:
-  \_ref_typespec: (work@top.m_override2.r.g[1].ones_lp)
-\_ref_typespec: (work@top.m_override2.r.g[1].ones_lp)
-  |vpiParent:
-  \_parameter: (work@top.m_override2.r.g[1].ones_lp), line:13:16, endln:13:23
-  |vpiFullName:work@top.m_override2.r.g[1].ones_lp
-  |vpiActual:
-  \_int_typespec: , line:13:5, endln:13:74
 \_int_typespec: 
-\_cont_assign: , line:14:12, endln:14:33
-  |vpiParent:
-  \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
-  |vpiRhs:
-  \_constant: , line:7:42, endln:7:48
-  |vpiLhs:
-  \_bit_select: (work@top.m_override2.r.g[2].row1), line:14:12, endln:14:19
-    |vpiParent:
-    \_cont_assign: , line:14:12, endln:14:33
-    |vpiName:row1
-    |vpiFullName:work@top.m_override2.r.g[2].row1
-    |vpiIndex:
-    \_ref_obj: (work@top.m_override2.r.g[2].i), line:14:17, endln:14:18
-      |vpiParent:
-      \_bit_select: (work@top.m_override2.r.g[2].row1), line:14:12, endln:14:19
-      |vpiName:i
-      |vpiFullName:work@top.m_override2.r.g[2].i
 \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
   |vpiParent:
   \_gen_scope_array: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
@@ -13145,14 +13193,24 @@ design: (work@top)
   \_parameter: (work@top.m_override2.r.g[2].i), line:12:0
   |vpiParamAssign:
   \_param_assign: , line:13:16, endln:13:74
+  |vpiContAssign:
+  \_cont_assign: , line:14:12, endln:14:33
     |vpiParent:
     \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
     |vpiRhs:
-    \_constant: , line:13:26, endln:13:74
+    \_constant: , line:7:42, endln:7:48
     |vpiLhs:
-    \_parameter: (work@top.m_override2.r.g[2].ones_lp), line:13:16, endln:13:23
-  |vpiContAssign:
-  \_cont_assign: , line:14:12, endln:14:33
+    \_bit_select: (work@top.m_override2.r.g[2].row1), line:14:12, endln:14:19
+      |vpiParent:
+      \_cont_assign: , line:14:12, endln:14:33
+      |vpiName:row1
+      |vpiFullName:work@top.m_override2.r.g[2].row1
+      |vpiIndex:
+      \_ref_obj: (work@top.m_override2.r.g[2].i), line:14:17, endln:14:18
+        |vpiParent:
+        \_bit_select: (work@top.m_override2.r.g[2].row1), line:14:12, endln:14:19
+        |vpiName:i
+        |vpiFullName:work@top.m_override2.r.g[2].i
   |vpiContAssign:
   \_cont_assign: , line:15:12, endln:15:33
     |vpiParent:
@@ -13176,7 +13234,11 @@ design: (work@top)
     |vpiParent:
     \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
     |vpiRhs:
-    \_constant: , line:13:26, endln:13:74
+    \_ref_obj: (work@top.m_override2.r.g[2].ones_lp), line:16:21, endln:16:28
+      |vpiParent:
+      \_cont_assign: , line:16:12, endln:16:28
+      |vpiName:ones_lp
+      |vpiFullName:work@top.m_override2.r.g[2].ones_lp
     |vpiLhs:
     \_bit_select: (work@top.m_override2.r.g[2].cnt), line:16:12, endln:16:18
       |vpiParent:
@@ -13196,15 +13258,6 @@ design: (work@top)
   |vpiFullName:work@top.m_override2.r.g[2]
   |vpiGenScope:
   \_gen_scope: (work@top.m_override2.r.g[2]), line:12:34, endln:17:6
-\_int_typespec: , line:13:5, endln:13:74
-  |vpiParent:
-  \_ref_typespec: (work@top.m_override2.r.g[2].ones_lp)
-\_ref_typespec: (work@top.m_override2.r.g[2].ones_lp)
-  |vpiParent:
-  \_parameter: (work@top.m_override2.r.g[2].ones_lp), line:13:16, endln:13:23
-  |vpiFullName:work@top.m_override2.r.g[2].ones_lp
-  |vpiActual:
-  \_int_typespec: , line:13:5, endln:13:74
 \_int_typespec: 
 ===================
 [  FATAL] : 0

@@ -300,7 +300,7 @@ AST_DEBUG_END
 assignment                                             4
 begin                                                  1
 bit_select                                             1
-constant                                             113
+constant                                             177
 cont_assign                                            1
 design                                                 1
 func_call                                              3
@@ -308,23 +308,23 @@ function                                               2
 if_stmt                                                1
 io_decl                                                3
 logic_net                                              6
-logic_typespec                                        33
-logic_var                                             10
-module_inst                                            9
+logic_typespec                                        50
+logic_var                                             14
+module_inst                                           13
 operation                                              5
-param_assign                                          34
-parameter                                             34
+param_assign                                          63
+parameter                                             63
 port                                                   6
-range                                                 36
+range                                                 53
 ref_obj                                               17
-ref_typespec                                          52
+ref_typespec                                          80
 === UHDM Object Stats End ===
 [INF:UH0707] Elaborating UHDM...
 === UHDM Object Stats Begin (Elaborated Model) ===
 assignment                                             8
 begin                                                  2
 bit_select                                             2
-constant                                             113
+constant                                             177
 cont_assign                                            2
 design                                                 1
 func_call                                              6
@@ -332,16 +332,16 @@ function                                               4
 if_stmt                                                2
 io_decl                                                6
 logic_net                                              6
-logic_typespec                                        33
-logic_var                                             10
-module_inst                                            9
+logic_typespec                                        50
+logic_var                                             14
+module_inst                                           13
 operation                                             10
-param_assign                                          34
-parameter                                             34
+param_assign                                          63
+parameter                                             63
 port                                                   9
-range                                                 36
+range                                                 53
 ref_obj                                               31
-ref_typespec                                          58
+ref_typespec                                          86
 === UHDM Object Stats End ===
 [INF:UH0708] Writing UHDM DB: ${SURELOG_DIR}/build/regression/FuncSideEffect/slpp_all/surelog.uhdm ...
 [INF:UH0709] Writing UHDM Html Coverage: ${SURELOG_DIR}/build/regression/FuncSideEffect/slpp_all/checker/surelog.chk.html ...

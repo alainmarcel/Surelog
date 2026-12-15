@@ -794,7 +794,7 @@ bit_select                                            14
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                             354
+constant                                             344
 design                                                 1
 enum_const                                             9
 enum_typespec                                          3
@@ -806,23 +806,23 @@ gen_scope                                              4
 gen_scope_array                                        4
 hier_path                                             15
 import_typespec                                        4
-int_typespec                                          70
+int_typespec                                          69
 int_var                                                5
 integer_typespec                                      14
 io_decl                                               11
 logic_net                                              2
-logic_typespec                                        50
+logic_typespec                                        49
 logic_var                                              3
 module_inst                                           16
 named_begin                                            1
-operation                                            108
+operation                                            109
 package                                                6
 param_assign                                          32
 parameter                                             41
-range                                                 68
+range                                                 67
 ref_module                                             2
 ref_obj                                               29
-ref_typespec                                         281
+ref_typespec                                         275
 string_typespec                                       60
 struct_typespec                                       16
 tagged_pattern                                        60
@@ -839,7 +839,7 @@ bit_select                                            14
 class_defn                                             8
 class_typespec                                         4
 class_var                                              3
-constant                                             354
+constant                                             344
 design                                                 1
 enum_const                                            14
 enum_typespec                                          4
@@ -851,23 +851,23 @@ gen_scope                                              6
 gen_scope_array                                        6
 hier_path                                             15
 import_typespec                                        4
-int_typespec                                          70
+int_typespec                                          69
 int_var                                                5
 integer_typespec                                      14
 io_decl                                               22
 logic_net                                              2
-logic_typespec                                        50
+logic_typespec                                        49
 logic_var                                              3
 module_inst                                           16
 named_begin                                            1
-operation                                            108
+operation                                            113
 package                                                6
 param_assign                                          36
 parameter                                             41
-range                                                 68
+range                                                 67
 ref_module                                             2
 ref_obj                                               29
-ref_typespec                                         296
+ref_typespec                                         293
 string_typespec                                       60
 struct_typespec                                       16
 tagged_pattern                                        60
@@ -3258,7 +3258,6 @@ design: (work@top)
       \_parameter: (work@top.gen_part_sel[1].PartEnd), line:62:43, endln:62:50
         |vpiParent:
         \_param_assign: , line:62:43, endln:63:92
-        |UINT:0
         |vpiTypespec:
         \_ref_typespec: (work@top.gen_part_sel[1].PartEnd)
           |vpiParent:
@@ -3273,7 +3272,6 @@ design: (work@top)
       \_parameter: (work@top.gen_part_sel[1].DigestOffset), line:65:45, endln:65:57
         |vpiParent:
         \_param_assign: , line:65:45, endln:66:80
-        |UINT:124
         |vpiTypespec:
         \_ref_typespec: (work@top.gen_part_sel[1].DigestOffset)
           |vpiParent:
@@ -3304,20 +3302,31 @@ design: (work@top)
         |vpiParent:
         \_gen_scope: (work@top.gen_part_sel[1]), line:61:39, endln:68:6
         |vpiRhs:
-        \_constant: , line:62:53, endln:63:92
+        \_operation: , line:62:53, endln:63:92
           |vpiParent:
           \_param_assign: , line:62:43, endln:63:92
-          |vpiDecompile:0
-          |vpiSize:8
-          |UINT:0
           |vpiTypespec:
           \_ref_typespec: (work@top.gen_part_sel[1])
             |vpiParent:
-            \_constant: , line:62:53, endln:63:92
+            \_operation: , line:62:53, endln:63:92
             |vpiFullName:work@top.gen_part_sel[1]
             |vpiActual:
             \_logic_typespec: , line:62:16, endln:62:42
-          |vpiConstType:9
+          |vpiOpType:24
+          |vpiOperand:
+          \_constant: , line:62:53, endln:62:94
+            |vpiParent:
+            \_operation: , line:62:53, endln:63:92
+            |vpiSize:8
+            |UINT:200
+            |vpiConstType:9
+          |vpiOperand:
+          \_constant: , line:63:53, endln:63:92
+            |vpiParent:
+            \_operation: , line:62:53, endln:63:92
+            |vpiSize:8
+            |UINT:56
+            |vpiConstType:9
         |vpiLhs:
         \_parameter: (work@top.gen_part_sel[1].PartEnd), line:62:43, endln:62:50
       |vpiParamAssign:
@@ -3325,20 +3334,46 @@ design: (work@top)
         |vpiParent:
         \_gen_scope: (work@top.gen_part_sel[1]), line:61:39, endln:68:6
         |vpiRhs:
-        \_constant: , line:65:60, endln:66:80
+        \_operation: , line:65:60, endln:66:80
           |vpiParent:
           \_param_assign: , line:65:45, endln:66:80
-          |vpiDecompile:124
-          |vpiSize:7
-          |UINT:124
           |vpiTypespec:
           \_ref_typespec: (work@top.gen_part_sel[1])
             |vpiParent:
-            \_constant: , line:65:60, endln:66:80
+            \_operation: , line:65:60, endln:66:80
             |vpiFullName:work@top.gen_part_sel[1]
             |vpiActual:
             \_logic_typespec: , line:65:16, endln:65:44
-          |vpiConstType:9
+          |vpiOpType:67
+          |vpiOperand:
+          \_operation: , line:65:78, endln:66:79
+            |vpiParent:
+            \_operation: , line:65:60, endln:66:80
+            |vpiOpType:11
+            |vpiOperand:
+            \_operation: , line:62:53, endln:63:92
+              |vpiParent:
+              \_operation: , line:65:78, endln:66:79
+              |vpiTypespec:
+              \_ref_typespec: (work@top.gen_part_sel[1])
+                |vpiParent:
+                \_operation: , line:62:53, endln:63:92
+                |vpiFullName:work@top.gen_part_sel[1]
+                |vpiActual:
+                \_logic_typespec: , line:62:16, endln:62:42
+              |vpiOpType:24
+              |vpiOperand:
+              \_constant: , line:62:53, endln:62:94
+              |vpiOperand:
+              \_constant: , line:63:53, endln:63:92
+            |vpiOperand:
+            \_constant: , line:66:78, endln:66:79
+              |vpiParent:
+              \_operation: , line:65:78, endln:66:79
+              |vpiDecompile:4
+              |vpiSize:64
+              |UINT:4
+              |vpiConstType:9
         |vpiLhs:
         \_parameter: (work@top.gen_part_sel[1].DigestOffset), line:65:45, endln:65:57
 \_weaklyReferenced:
@@ -5013,7 +5048,6 @@ design: (work@top)
 \_parameter: (PartEnd), line:62:43, endln:62:50
   |vpiParent:
   \_param_assign: , line:62:43, endln:63:92
-  |UINT:0
   |vpiTypespec:
   \_ref_typespec: (PartEnd)
     |vpiParent:
@@ -5025,19 +5059,24 @@ design: (work@top)
   |vpiName:PartEnd
 \_param_assign: , line:62:43, endln:63:92
   |vpiRhs:
-  \_constant: , line:62:53, endln:62:94
+  \_operation: , line:62:53, endln:63:92
     |vpiParent:
     \_param_assign: , line:62:43, endln:63:92
-    |vpiDecompile:0
-    |vpiSize:8
-    |UINT:0
-    |vpiTypespec:
-    \_ref_typespec: 
+    |vpiOpType:24
+    |vpiOperand:
+    \_constant: , line:62:53, endln:62:94
       |vpiParent:
-      \_constant: , line:62:53, endln:62:94
-      |vpiActual:
-      \_logic_typespec: , line:62:16, endln:62:42
-    |vpiConstType:9
+      \_operation: , line:62:53, endln:63:92
+      |vpiSize:8
+      |UINT:200
+      |vpiConstType:9
+    |vpiOperand:
+    \_constant: , line:63:53, endln:63:92
+      |vpiParent:
+      \_operation: , line:62:53, endln:63:92
+      |vpiSize:8
+      |UINT:56
+      |vpiConstType:9
   |vpiLhs:
   \_parameter: (PartEnd), line:62:43, endln:62:50
 \_operation: , line:62:53, endln:62:94
@@ -5066,24 +5105,6 @@ design: (work@top)
   |vpiOpType:67
   |vpiOperand:
   \_constant: , line:20:19, endln:20:21
-\_operation: , line:62:53, endln:63:92
-  |vpiParent:
-  \_param_assign: , line:62:43, endln:63:92
-  |vpiOpType:24
-  |vpiOperand:
-  \_constant: , line:62:53, endln:62:94
-    |vpiParent:
-    \_operation: , line:62:53, endln:63:92
-    |vpiSize:8
-    |UINT:200
-    |vpiConstType:9
-  |vpiOperand:
-  \_constant: , line:63:53, endln:63:92
-    |vpiParent:
-    \_operation: , line:62:53, endln:63:92
-    |vpiSize:8
-    |UINT:56
-    |vpiConstType:9
 \_integer_typespec: , line:63:54, endln:63:72
   |UINT:8
 \_logic_typespec: , line:65:16, endln:65:44
@@ -5112,7 +5133,6 @@ design: (work@top)
 \_parameter: (DigestOffset), line:65:45, endln:65:57
   |vpiParent:
   \_param_assign: , line:65:45, endln:66:80
-  |UINT:124
   |vpiTypespec:
   \_ref_typespec: (DigestOffset)
     |vpiParent:
@@ -5124,33 +5144,99 @@ design: (work@top)
   |vpiName:DigestOffset
 \_param_assign: , line:65:45, endln:66:80
   |vpiRhs:
-  \_constant: , line:65:60, endln:66:80
+  \_operation: , line:65:60, endln:66:80
     |vpiParent:
     \_param_assign: , line:65:45, endln:66:80
-    |vpiDecompile:124
-    |vpiSize:7
-    |UINT:124
     |vpiTypespec:
     \_ref_typespec: 
       |vpiParent:
-      \_constant: , line:65:60, endln:66:80
+      \_operation: , line:65:60, endln:66:80
       |vpiActual:
-      \_logic_typespec: , line:65:16, endln:65:44
-    |vpiConstType:9
+      \_integer_typespec: , line:65:60, endln:65:76
+    |vpiOpType:67
+    |vpiOperand:
+    \_operation: , line:65:78, endln:66:79
+      |vpiParent:
+      \_operation: , line:65:60, endln:66:80
+      |vpiOpType:11
+      |vpiOperand:
+      \_operation: , line:65:78, endln:65:85
+        |vpiParent:
+        \_operation: , line:65:78, endln:66:79
+        |vpiTypespec:
+        \_ref_typespec: 
+          |vpiParent:
+          \_operation: , line:65:78, endln:65:85
+          |vpiActual:
+          \_logic_typespec: , line:62:16, endln:62:42
+        |vpiOpType:24
+        |vpiOperand:
+        \_constant: , line:62:53, endln:62:94
+          |vpiParent:
+          \_operation: , line:65:78, endln:65:85
+          |vpiSize:8
+          |UINT:200
+          |vpiConstType:9
+        |vpiOperand:
+        \_constant: , line:63:53, endln:63:92
+          |vpiParent:
+          \_operation: , line:65:78, endln:65:85
+          |vpiSize:8
+          |UINT:56
+          |vpiConstType:9
+      |vpiOperand:
+      \_constant: , line:66:78, endln:66:79
+        |vpiParent:
+        \_operation: , line:65:78, endln:66:79
+        |vpiDecompile:4
+        |vpiSize:64
+        |UINT:4
+        |vpiConstType:9
   |vpiLhs:
   \_parameter: (DigestOffset), line:65:45, endln:65:57
-\_param_assign: , line:62:43, endln:63:92
+\_integer_typespec: , line:65:60, endln:65:76
+  |UINT:7
+\_operation: , line:62:53, endln:63:92
   |vpiParent:
-  \_gen_scope: (work@top.gen_part_sel[1]), line:61:39, endln:68:6
-  |vpiRhs:
-  \_constant: , line:62:53, endln:63:92
-  |vpiLhs:
-  \_parameter: (work@top.gen_part_sel[1].PartEnd), line:62:43, endln:62:50
+  \_operation: , line:65:78, endln:66:79
+  |vpiTypespec:
+  \_ref_typespec: (work@top.gen_part_sel[1])
+    |vpiParent:
+    \_operation: , line:62:53, endln:63:92
+    |vpiFullName:work@top.gen_part_sel[1]
+    |vpiActual:
+    \_logic_typespec: , line:62:16, endln:62:42
+  |vpiOpType:24
+  |vpiOperand:
+  \_constant: , line:62:53, endln:62:94
+  |vpiOperand:
+  \_constant: , line:63:53, endln:63:92
+\_operation: , line:65:78, endln:66:79
+  |vpiParent:
+  \_operation: , line:65:60, endln:66:80
+  |vpiOpType:11
+  |vpiOperand:
+  \_operation: , line:62:53, endln:63:92
+  |vpiOperand:
+  \_constant: , line:66:78, endln:66:79
+\_operation: , line:65:60, endln:66:80
+  |vpiParent:
+  \_param_assign: , line:65:45, endln:66:80
+  |vpiTypespec:
+  \_ref_typespec: (work@top.gen_part_sel[1])
+    |vpiParent:
+    \_operation: , line:65:60, endln:66:80
+    |vpiFullName:work@top.gen_part_sel[1]
+    |vpiActual:
+    \_logic_typespec: , line:65:16, endln:65:44
+  |vpiOpType:67
+  |vpiOperand:
+  \_operation: , line:65:78, endln:66:79
 \_param_assign: , line:65:45, endln:66:80
   |vpiParent:
   \_gen_scope: (work@top.gen_part_sel[1]), line:61:39, endln:68:6
   |vpiRhs:
-  \_constant: , line:65:60, endln:66:80
+  \_operation: , line:65:60, endln:66:80
   |vpiLhs:
   \_parameter: (work@top.gen_part_sel[1].DigestOffset), line:65:45, endln:65:57
 \_logic_typespec: , line:42:2, endln:42:27
@@ -5586,6 +5672,12 @@ design: (work@top)
   \_parameter: (work@top.gen_part_sel[1].k), line:61:0
   |vpiParamAssign:
   \_param_assign: , line:62:43, endln:63:92
+    |vpiParent:
+    \_gen_scope: (work@top.gen_part_sel[1]), line:61:39, endln:68:6
+    |vpiRhs:
+    \_operation: , line:62:53, endln:63:92
+    |vpiLhs:
+    \_parameter: (work@top.gen_part_sel[1].PartEnd), line:62:43, endln:62:50
   |vpiParamAssign:
   \_param_assign: , line:65:45, endln:66:80
 \_gen_scope_array: (work@top.gen_part_sel[1]), line:61:39, endln:68:6
