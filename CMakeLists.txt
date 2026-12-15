@@ -403,7 +403,7 @@ add_custom_target(GenerateVhdlParser DEPENDS
 # The recursive-descent parsers (-rdparser), generated from the parser
 # grammars by scripts/generate_rd_parser.py.  It reads only the parser .g4:
 # token names are resolved by the compiler against the ANTLR parser header.
-# SystemVerilog and VHDL are generated independently.
+# SystemVerilog, its preprocessor and VHDL are generated independently.
 set(RD_PARSER_GENDIR ${GENDIR}/src/SourceCompile/RdParser)
 add_custom_command(
   OUTPUT ${RD_PARSER_GENDIR}/SvRdParser.cpp ${RD_PARSER_GENDIR}/SvRdParser.h
@@ -431,9 +431,23 @@ add_custom_command(
           ${PROJECT_SOURCE_DIR}/scripts/generate_rd_parser.py
   COMMENT "Generating the VHDL recursive-descent parser"
   VERBATIM)
+add_custom_command(
+  OUTPUT ${RD_PARSER_GENDIR}/SvPpRdParser.cpp ${RD_PARSER_GENDIR}/SvPpRdParser.h
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${RD_PARSER_GENDIR}
+  COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/generate_rd_parser.py
+          --grammar ${PROJECT_SOURCE_DIR}/grammar/SV3_1aPpParser.g4
+          --parser SV3_1aPpParser --class SvPpRdParser --start top_level_rule
+          --token-capacity 256
+          --out-cpp ${RD_PARSER_GENDIR}/SvPpRdParser.cpp
+          --out-h ${RD_PARSER_GENDIR}/SvPpRdParser.h --header-include SvPpRdParser.h
+  DEPENDS ${PROJECT_SOURCE_DIR}/grammar/SV3_1aPpParser.g4
+          ${PROJECT_SOURCE_DIR}/scripts/generate_rd_parser.py
+  COMMENT "Generating the SystemVerilog preprocessor recursive-descent parser"
+  VERBATIM)
 add_custom_target(GenerateRdParsers DEPENDS
   ${RD_PARSER_GENDIR}/SvRdParser.cpp ${RD_PARSER_GENDIR}/SvRdParser.h
-  ${RD_PARSER_GENDIR}/VhdlRdParser.cpp ${RD_PARSER_GENDIR}/VhdlRdParser.h)
+  ${RD_PARSER_GENDIR}/VhdlRdParser.cpp ${RD_PARSER_GENDIR}/VhdlRdParser.h
+  ${RD_PARSER_GENDIR}/SvPpRdParser.cpp ${RD_PARSER_GENDIR}/SvPpRdParser.h)
 
 add_custom_command(
   OUTPUT ${GENDIR}/src/parser/generated-listeners.tstamp
@@ -639,6 +653,7 @@ set(surelog_generated_SRC
   ${surelog_vhdl_grammars-GENERATED_SRC}
   ${RD_PARSER_GENDIR}/SvRdParser.cpp
   ${RD_PARSER_GENDIR}/VhdlRdParser.cpp
+  ${RD_PARSER_GENDIR}/SvPpRdParser.cpp
 
   # Derived from parser generation.
   ${GENDIR}/src/SourceCompile/VObjectTypes.cpp
@@ -833,6 +848,7 @@ if (SURELOG_BUILD_TESTS)
     src/Expression/ExprBuilder_test.cpp
     src/SourceCompile/ParseFile_test.cpp
     src/SourceCompile/PreprocessFile_test.cpp
+    src/SourceCompile/RdParser/SvPpRdParser_test.cpp
     src/SourceCompile/RdParser/SvRdParser_test.cpp
     src/SourceCompile/RdParser/VhdlRdParser_test.cpp
     src/SourceCompile/SymbolTable_test.cpp
@@ -842,6 +858,7 @@ if (SURELOG_BUILD_TESTS)
   )
   # Compiled against the generated headers.
   add_dependencies(SvRdParser_test GenerateRdParsers)
+  add_dependencies(SvPpRdParser_test GenerateRdParsers)
   add_dependencies(VhdlRdParser_test GenerateRdParsers)
 endif()
 

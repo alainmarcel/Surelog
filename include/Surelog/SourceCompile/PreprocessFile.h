@@ -58,6 +58,9 @@ class MacroInfo;
 class SV3_1aPpLexer;
 class SV3_1aPpParser;
 class SV3_1aPpParserBaseListener;
+namespace rd {
+class RdParserBase;
+}  // namespace rd
 
 #define LINE1 1
 
@@ -266,6 +269,9 @@ class PreprocessFile final {
     SV3_1aPpLexer* m_pplexer = nullptr;
     antlr4::CommonTokenStream* m_pptokens = nullptr;
     SV3_1aPpParser* m_ppparser = nullptr;
+    // The recursive-descent parser that built m_pptree (the default), which
+    // owns the tree.
+    rd::RdParserBase* m_rdParser = nullptr;
     antlr4::tree::ParseTree* m_pptree = nullptr;
     DescriptiveErrorListener* m_errorListener = nullptr;
   };

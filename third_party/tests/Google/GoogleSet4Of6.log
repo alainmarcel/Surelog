@@ -324,14 +324,11 @@ Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 22.12--line-illegal-2.sv -l 22.12--line-illegal-2.sv.log
-[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.12--line-illegal-2.sv:17:8: Syntax error: mismatched input 'somefile' expecting STRING,
+[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.12--line-illegal-2.sv:17:8: Syntax error: unexpected 'somefile',
 `line 1 somefile 2
         ^-- ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.12--line-illegal-2.sv:17:8:.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.12--line-illegal-2.sv:17:9: Syntax error: unexpected '2',
-somefile 2
-         ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1503,7 +1500,7 @@ Processing: -cd chapter-14 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [   NOTE] : 0
 Processed 189 tests.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 4
 [  ERROR] : 15
 [WARNING] : 339
 [   NOTE] : 0

@@ -3949,7 +3949,7 @@ Processing: -cd . +incdir+. -parse -noelab -nocache -nobuiltin -nonote -noinfo -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd . +incdir+. -parse -noelab -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns t_preproc.v -l t_preproc.v.log
-[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:284:8: Syntax error: no viable alternative at input '`define /* multi\t\\n\t line1*/',
+[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:284:8: Syntax error: unexpected '/* multi\t\\n\t line1*/',
 `define /* multi	\
         ^-- ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:284:8:.
 [ERR:PP0101] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc_inc2.vh:6: Cannot open include file "${SURELOG_DIR}/third_party/tests/Verilator/<t_preproc_inc3.vh>".
@@ -4034,7 +4034,7 @@ assign o2 = tmp_o2 ;
      ^--.
 [ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:263: Unknown macro "error".
 [ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:266: Unknown macro "error".
-[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:293: Unknown macro "bug202".
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:285: Unknown macro "bug202".
 [ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:400: Unknown macro "error".
 [ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:505: Unknown macro "UNKNOWN".
 [ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Verilator/t_preproc.v:618: Unknown macro "dbg_hdl".

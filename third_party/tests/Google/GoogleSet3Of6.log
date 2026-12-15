@@ -333,13 +333,11 @@ Processing: -cd chapter-12 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 22.11--pragma-invalid.sv -l 22.11--pragma-invalid.sv.log
-[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:17:7: Syntax error: mismatched input '\n' expecting Spaces,
+[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:17:7: Syntax error: unexpected '\n',
 `pragma
        ^-- ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:17:7:.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:18: Syntax error: unexpected end of file,
-.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1600,7 +1598,7 @@ Processing: -cd chapter-14 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [   NOTE] : 0
 Processed 189 tests.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 2
 [  ERROR] : 29
 [WARNING] : 429
 [   NOTE] : 0

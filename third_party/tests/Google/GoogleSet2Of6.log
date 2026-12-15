@@ -383,7 +383,7 @@ Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 22.12--line-illegal-4.sv -l 22.12--line-illegal-4.sv.log
-[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.12--line-illegal-4.sv:17:18: Syntax error: mismatched input '\n' expecting Spaces,
+[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.12--line-illegal-4.sv:17:18: Syntax error: unexpected '\n',
 `line 1 "somefile"
                   ^-- ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.12--line-illegal-4.sv:17:18:.
 [  FATAL] : 0

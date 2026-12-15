@@ -541,9 +541,7 @@ bool VhdlParseFile::parse() {
         {VhdlParser::KW_BEGIN, VhdlParser::KW_END, VhdlParser::KW_IS});
     antlr4::tree::ParseTree* tree = rdParser->parseRecovering();
     for (antlr4::Token* t : rdParser->syntaxErrors()) {
-      const std::string msg = t->getType() == antlr4::Token::EOF
-                                  ? std::string("unexpected end of file")
-                                  : StrCat("unexpected '", t->getText(), "'");
+      const std::string msg = rd::RdParserBase::syntaxErrorMessage(t);
       errorListener.syntaxError(nullptr, t, t->getLine(),
                                 t->getCharPositionInLine(), msg, nullptr);
     }

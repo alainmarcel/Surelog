@@ -250,6 +250,28 @@ antlr4::Token* RdParserBase::failureToken() const {
   return tokAt(pos);
 }
 
+std::string RdParserBase::syntaxErrorMessage(antlr4::Token* t) {
+  if (t->getType() == antlr4::Token::EOF) return "unexpected end of file";
+  std::string msg = "unexpected '";
+  for (char ch : t->getText()) {
+    switch (ch) {
+      case '\n':
+        msg += "\\n";
+        break;
+      case '\r':
+        msg += "\\r";
+        break;
+      case '\t':
+        msg += "\\t";
+        break;
+      default:
+        msg += ch;
+    }
+  }
+  msg += "'";
+  return msg;
+}
+
 std::vector<antlr4::Token*> RdParserBase::deletedTokens() const {
   std::vector<size_t> indices(m_deleted.begin(), m_deleted.end());
   std::sort(indices.begin(), indices.end());
@@ -301,14 +323,17 @@ bool RdParserBase::deleteAroundFailure(bool cascade) {
   };
   size_t from = f;
   size_t to = f;
+  // Whether a deletion ending at a statement end takes it.
+  const bool takeEnd = !m_keepStmtEnds;
   if (cascade) {
     while (to != eof && !in(m_stmtEnds, to)) ++to;
-    if (to != eof) ++to;
+    if (to != eof && takeEnd) ++to;
   } else {
     while (from > 0 && !boundary(from - 1)) --from;
-    if (f != eof && !in(m_blockKeywords, f)) {
+    if (f != eof && !in(m_blockKeywords, f) &&
+        (takeEnd || !in(m_stmtEnds, f))) {
       while (to != eof && !boundary(to)) ++to;
-      if (to != eof && in(m_stmtEnds, to)) ++to;
+      if (to != eof && in(m_stmtEnds, to) && takeEnd) ++to;
     }
   }
   if (to == from) {
@@ -318,7 +343,8 @@ bool RdParserBase::deleteAroundFailure(bool cascade) {
   for (size_t i = from; i < to; ++i)
     m_deleted.insert(m_toks[i]->getTokenIndex());
   m_resumeIndex = m_toks[to]->getTokenIndex();
-  m_resumeClean = to > from && in(m_stmtEnds, to - 1);
+  m_resumeClean =
+      to > from && (takeEnd ? in(m_stmtEnds, to - 1) : in(m_stmtEnds, to));
   return true;
 }
 
@@ -375,6 +401,13 @@ bool RdParserBase::match(size_t type, antlr4::ParserRuleContext* ctx) {
     if (m_pos > m_consumedEnd) m_consumedEnd = m_pos;
   }
   return true;
+}
+
+bool RdParserBase::matchEofInSet(antlr4::ParserRuleContext* ctx) {
+  const bool matched = m_matchedEOF;
+  const bool ok = match(antlr4::Token::EOF, ctx);
+  m_matchedEOF = matched;
+  return ok;
 }
 
 bool RdParserBase::predFind(uint64_t key, int* result) const {

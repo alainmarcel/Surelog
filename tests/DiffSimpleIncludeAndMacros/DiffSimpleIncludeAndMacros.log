@@ -2,7 +2,7 @@
 |       |  FILE UNIT COMP  |  ALL COMPILATION  |
 |-------|------------------|-------------------|
 | FATAL |         0        |         0         |
-|SYNTAX |        16        |        16         |
+|SYNTAX |        15        |        15         |
 | ERROR |        20        |        20         |
 |WARNING|        17        |        17         |
 | INFO  |                  |                   |

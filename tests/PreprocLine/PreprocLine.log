@@ -1,5 +1,5 @@
 [INF:CM0023] Creating log file "${SURELOG_DIR}/build/regression/PreprocLine/slpp_all/surelog.log".
-[SNT:PP0106] ${SURELOG_DIR}/tests/PreprocLine/dut.sv:9:6: Syntax error: mismatched input '`new_line_num' expecting INTEGRAL_NUMBER,
+[SNT:PP0106] ${SURELOG_DIR}/tests/PreprocLine/dut.sv:9:6: Syntax error: unexpected '`new_line_num',
 `line `new_line_num `foo(line) 1
       ^-- ${SURELOG_DIR}/tests/PreprocLine/dut.sv:9:6:.
 [ERR:PP0101] ${SURELOG_DIR}/tests/PreprocLine/dut.sv:7: Cannot open include file "${SURELOG_DIR}/tests/PreprocLine/line.vh".
@@ -45,7 +45,7 @@ n<> u<35> t<Subroutine_call_statement> p<36> c<34> l<5:9> el<5:74>
 n<> u<36> t<Statement_item> p<37> c<35> l<5:9> el<5:74>
 n<> u<37> t<Statement> p<38> c<36> l<5:9> el<5:74>
 n<> u<38> t<Statement_or_null> p<40> c<37> s<39> l<5:9> el<5:74>
-n<> u<39> t<END> p<40> f<0> l<11:5> el<11:8>
+n<> u<39> t<END> p<40> f<75> l<11:5> el<11:8>
 n<> u<40> t<Seq_block> p<41> c<21> l<2:13> el<11:8>
 n<> u<41> t<Statement_item> p<42> c<40> l<2:13> el<11:8>
 n<> u<42> t<Statement> p<43> c<41> l<2:13> el<11:8>
@@ -54,7 +54,7 @@ n<> u<44> t<Initial_construct> p<45> c<43> l<2:5> el<11:8>
 n<> u<45> t<Module_common_item> p<46> c<44> l<2:5> el<11:8>
 n<> u<46> t<Module_or_generate_item> p<47> c<45> l<2:5> el<11:8>
 n<> u<47> t<Non_port_module_item> p<49> c<46> s<48> l<2:5> el<11:8>
-n<> u<48> t<ENDMODULE> p<49> f<0> l<12:1> el<12:10>
+n<> u<48> t<ENDMODULE> p<49> f<75> l<12:1> el<12:10>
 n<> u<49> t<Module_declaration> p<50> c<4> l<1:1> el<12:10>
 n<> u<50> t<Description> p<51> c<49> l<1:1> el<12:10>
 n<> u<51> t<Source_text> p<52> c<50> l<1:1> el<12:10>

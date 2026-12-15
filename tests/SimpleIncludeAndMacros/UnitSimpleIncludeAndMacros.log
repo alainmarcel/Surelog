@@ -31,7 +31,7 @@ ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/mode.vh:42:9: No default value for a
              ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top.v:45:9: macro used in macro "TOP".
 [ERR:PP0102] ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top.v:44:1: Unknown macro "TOP".
 [INF:PP0122] Preprocessing source file "${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_1.v".
-[SNT:PP0106] ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_1.v:13:17: Syntax error: missing Simple_identifier at '\n',
+[SNT:PP0106] ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_1.v:13:17: Syntax error: unexpected '\n',
 `default_nettype 
                  ^-- ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_1.v:13:17:.
 [NTE:PP0105] ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_1.v:10:1: Multiply defined macro "single",
@@ -100,9 +100,6 @@ $display(1,,,,3); // argument b omitted, replaced by nothing
 ^--.
 [ERR:PA0203] ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top.v:47: Unknown macro "TOP".
 [INF:PA0201] Parsing source file "${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_1.v".
-[SNT:PA0207] ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_1.v:13:17: Syntax error: unexpected '<',
-`default_nettype <missing Simple_identifier>
-                 ^--.
 [INF:PA0201] Parsing source file "${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_2.v".
 [SNT:PA0207] ${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_2.v:17:1: Syntax error: unexpected '$',
  $display("Internal error: null handle at %s, line %d.","${SURELOG_DIR}/tests/SimpleIncludeAndMacros/top_2.v", 17); 
@@ -136,7 +133,7 @@ assign abc[A].clk = B.duA_clk_x;
   ^--.
 [INF:PA0201] Parsing source file "${SURELOG_DIR}/tests/SimpleIncludeAndMacros/lib.v".
 [  FATAL] : 0
-[ SYNTAX] : 16
+[ SYNTAX] : 15
 [  ERROR] : 20
 [WARNING] : 17
 [   NOTE] : 6

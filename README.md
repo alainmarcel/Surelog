@@ -40,7 +40,7 @@ We started maintaining a list of ideas for contribution under [Help Wanted](http
 ## Features
 
  * The preprocessor and the parser use Antlr 4.10 as a parser generator, we track Antlr/main.
- * Parsing goes through recursive-descent parsers generated at build time from the same ANTLR grammars (scripts/generate_rd_parser.py). They build the same parse trees as ANTLR and are several times faster (about 50x on UVM); they report syntax errors themselves and recover from them. -nordparser parses with ANTLR alone.
+ * Parsing (and SystemVerilog preprocessing) goes through recursive-descent parsers generated at build time from the same ANTLR grammars (scripts/generate_rd_parser.py). They build the same parse trees as ANTLR and are several times faster (about 50x on UVM); they report syntax errors themselves and recover from them. -nordparser parses with ANTLR alone.
  * The preprocessor and the parser ASTs are made persistent on disk using Cap'n'Proto, enabling incremental compilation.
  * The tool is built thread safe and performs multithread parsing.
  * Large files/modules/packages are split for multi-threading compilation.
@@ -299,7 +299,7 @@ target_link_libraries(<your project name> surelog)
    -filterdirectives     Filters out simple directives like default_nettype in pre-processor's output
    -filterprotected      Filters out protected regions in pre-processor's output
    -filtercomments       Filters out comments in pre-processor's output
-   -rdparser             Parses SystemVerilog and VHDL with the recursive-descent parsers generated
+   -rdparser             Preprocesses and parses SystemVerilog, and parses VHDL, with the recursive-descent parsers generated
                          from the ANTLR grammars (the default); they report syntax errors at the token
                          where the parse failed and recover by dropping the failing statement
    -nordparser           Parses with the ANTLR parsers only

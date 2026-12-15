@@ -130,6 +130,9 @@ class Block:
   def __init__(self, alts, kind=''):
     self.alts = alts
     self.kind = kind  # '', '?', '*', '+'
+    # `*?`, `+?`, `??`: when leaving the block and staying in it both
+    # parse, ANTLR leaves (its exit branch comes first in the decision).
+    self.greedy = True
 
 
 class Alt:
@@ -225,6 +228,9 @@ class G4Parser:
           atom.kind = suffix[1]
         else:
           atom = Block([Alt([atom])], suffix[1])
+        if self.peek() == ('P', '?'):
+          self.i += 1
+          atom.greedy = False
       elems.append(atom)
     label = None
     if self.peek() == ('P', '#'):
@@ -752,14 +758,21 @@ class Gen:
     self.block_info[id(e)] = info
     fo = self.follow_of[id(e)]
     after_block = self.kname(owner, j + 1)
-    info['fns'] = [self.gen_alt_fn(a, rule) for a in e.alts]
+    # ANTLR matches a block of single tokens as a SET, with consume() and not
+    # match(): EOF matched there does not set its matched-EOF flag, and the
+    # rules exited after it keep their last real token as their stop.
+    is_set = len(e.alts) > 1 and all(
+        len(a.elems) == 1 and isinstance(a.elems[0], Tok) for a in e.alts)
+    info['fns'] = [self.gen_alt_fn(a, rule, eof_in_set=is_set)
+                   for a in e.alts]
     fns = info['fns']
     if e.kind == '':
       info['d'] = self.gen_decision(rule, e.alts, fns, fo, False, False,
                                     after_block, None)
     elif e.kind == '?':
       info['d'] = self.gen_decision(rule, e.alts, fns, fo, True, False,
-                                    after_block, after_block)
+                                    after_block, after_block,
+                                    greedy=e.greedy)
     else:
       f, _, _ = self.A.elem_info(e)
       inner = (fo[0] | set(f), fo[1])
@@ -768,7 +781,7 @@ class Gen:
         info['d0'] = self.gen_decision(rule, e.alts, fns, inner, False, False,
                                        kl, None)
       info['dloop'] = self.gen_decision(rule, e.alts, fns, fo, True, True,
-                                        kl, after_block)
+                                        kl, after_block, greedy=e.greedy)
     return info
 
   def gen_elem(self, e, rule, ind, owner, j):
@@ -813,18 +826,21 @@ class Gen:
       lines += self.loop_code(info['dloop'], fns, sp)
     return lines
 
-  def gen_alt_fn(self, alt, rule):
+  def gen_alt_fn(self, alt, rule, eof_in_set=False):
     name = f'a{len(self.alt_fns)}'
     self.alt_fns.append(None)
     idx = len(self.alt_fns) - 1
-    body = self.gen_seq(alt, rule, 2)
+    if eof_in_set and alt.elems[0].name == 'EOF':
+      body = ['  if (!matchEofInSet(c)) return false;']
+    else:
+      body = self.gen_seq(alt, rule, 2)
     code = [f'bool {self.C}::{name}(antlr4::ParserRuleContext* c) {{',
             '  (void)c;'] + body + ['  return true;', '}', '']
     self.alt_fns[idx] = (name, code)
     return name
 
   def gen_decision(self, rule, alts, fns, fo, exit_opt, loop, alt_cont,
-                   exit_cont, precs=None):
+                   exit_cont, precs=None, greedy=True):
     """A predictor: returns 1..len(alts) for an alternative, len(alts)+1 for
     the exit (when exit_opt), 0 when no alternative fits.  `alt_cont` /
     `exit_cont` parse what comes after an alternative / the exit, for the
@@ -889,6 +905,12 @@ class Gen:
     else:
       lines.append(f'  int cand[{n + 1}];')
       lines.append('  int nc = 0;')
+      exit_test = (f'  if (followOk(la, {fo_id}, {str(fo[1]).lower()})) '
+                   f'cand[nc++] = {n + 1};')
+      if exit_opt and not greedy:
+        # Non-greedy: the exit is the first candidate, so it wins when both
+        # it and an alternative parse (the first viable one is taken).
+        lines.append(exit_test)
       for k, (f, nl, ng) in enumerate(infos):
         extra = None
         if nl:
@@ -899,9 +921,8 @@ class Gen:
         if precs:
           cond = f'{precs[k]} >= prec && ({cond})'
         lines.append(f'  if ({cond}) cand[nc++] = {k + 1};')
-      if exit_opt:
-        lines.append(f'  if (followOk(la, {fo_id}, {str(fo[1]).lower()})) '
-                     f'cand[nc++] = {n + 1};')
+      if exit_opt and greedy:
+        lines.append(exit_test)
       fn_table = ', '.join(f'&{self.C}::{fn}' for fn in fns)
       conts = [alt_cont] * n + ([exit_cont] if exit_opt else [])
       k_table = ', '.join(f'&{self.C}::{k}' for k in conts)

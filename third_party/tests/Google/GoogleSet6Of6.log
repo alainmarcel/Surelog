@@ -405,20 +405,12 @@ Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 22.4--include_two_in_one_line.sv -l 22.4--include_two_in_one_line.sv.log
-[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:9: Syntax error: extraneous input '<' expecting {ESCAPED_IDENTIFIER, Macro_identifier, Macro_Escaped_identifier, STRING, Simple_identifier},
+[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:9: Syntax error: unexpected '<',
 `include <dummy_include.sv> `include <dummy_include.sv>
          ^-- ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:9:.
-[SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:37: Syntax error: extraneous input '<' expecting {ESCAPED_IDENTIFIER, Macro_identifier, Macro_Escaped_identifier, STRING, Simple_identifier},
-`include <dummy_include.sv> `include <dummy_include.sv>
-                                     ^-- ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:37:.
-[ERR:PP0119] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:1: Invalid include filename.
-[ERR:PP0119] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:29: Invalid include filename.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8: Syntax error: unexpected '.',
-.sv> .sv>
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 3
-[  ERROR] : 2
+[ SYNTAX] : 1
+[  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 22.6--ifdef-nested.sv -l 22.6--ifdef-nested.sv.log
@@ -1578,7 +1570,7 @@ Processing: -cd chapter-25 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [   NOTE] : 0
 Processed 189 tests.
 [  FATAL] : 0
-[ SYNTAX] : 8
-[  ERROR] : 33
+[ SYNTAX] : 6
+[  ERROR] : 31
 [WARNING] : 382
 [   NOTE] : 0

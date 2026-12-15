@@ -45,6 +45,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -111,10 +112,14 @@ class RdParserBase {
   // The token types that bound the statement a recovery deletes: a
   // statement end (deleted with the statement) and the block keywords
   // (`begin`, `end...`: never deleted unless the failure is on one).
+  // `keepStatementEnds`: a deletion stops before a statement end instead of
+  // taking it (the preprocessor's newlines, which carry the line numbers).
   void setRecoveryTokens(std::vector<size_t> statementEnds,
-                         std::vector<size_t> blockKeywords) {
+                         std::vector<size_t> blockKeywords,
+                         bool keepStatementEnds = false) {
     m_stmtEnds = std::move(statementEnds);
     m_blockKeywords = std::move(blockKeywords);
+    m_keepStmtEnds = keepStatementEnds;
   }
   // The tokens parseRecovering() failed at, in source order: one per
   // syntax error.
@@ -124,6 +129,10 @@ class RdParserBase {
   // The tokens the recovery deleted, in source order: what they would
   // have reported from the tree (an undefined macro) is reported from here.
   std::vector<antlr4::Token*> deletedTokens() const;
+  // The message of a syntax error at `t`: "unexpected '<text>'", with a
+  // newline, return or tab in the text escaped as ANTLR shows them, or
+  // "unexpected end of file".
+  static std::string syntaxErrorMessage(antlr4::Token* t);
 
  protected:
   RdParserBase(antlr4::TokenStream* tokens,
@@ -163,6 +172,7 @@ class RdParserBase {
   void sortSyntaxErrors();
   std::vector<antlr4::Token*> m_syntaxErrors;
   std::vector<size_t> m_stmtEnds;
+  bool m_keepStmtEnds = false;
   std::vector<size_t> m_blockKeywords;
   // Indices in the token stream of the tokens deleted by the recovery.
   std::unordered_set<size_t> m_deleted;
@@ -210,6 +220,9 @@ class RdParserBase {
 
   // ---- matching
   bool match(size_t type, antlr4::ParserRuleContext* ctx);
+  // EOF as one token of a set: matched like match(), but (as ANTLR's set
+  // match) without setting m_matchedEOF.
+  bool matchEofInSet(antlr4::ParserRuleContext* ctx);
   bool fail();
   // A failure decided at the token at `pos` (see fail()).
   bool failAt(size_t pos) {

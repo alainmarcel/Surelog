@@ -44,6 +44,7 @@
 #include <utility>
 #include <vector>
 
+#include "SourceCompile/RdParser/SvPpRdParser.h"
 #include "Surelog/Cache/PPCache.h"
 #include "Surelog/CommandLine/CommandLineParser.h"
 #include "Surelog/Common/Containers.h"
@@ -62,6 +63,7 @@
 #include "Surelog/SourceCompile/IncludeFileInfo.h"
 #include "Surelog/SourceCompile/LoopCheck.h"
 #include "Surelog/SourceCompile/MacroInfo.h"
+#include "Surelog/SourceCompile/RdParser/RdTreeCompare.h"
 #include "Surelog/SourceCompile/SV3_1aPpTreeShapeListener.h"
 #include "Surelog/SourceCompile/SymbolTable.h"
 #include "Surelog/Utils/StringUtils.h"
@@ -336,8 +338,10 @@ PreprocessFile::AntlrParserHandler::~AntlrParserHandler() {
   // delete m_pptree;  // INVALID MEMORY READ can be seen in AdvancedDebug
   if (m_clearAntlrCache) {
     m_pplexer->getInterpreter<antlr4::atn::LexerATNSimulator>()->clearDFA();
-    m_ppparser->getInterpreter<antlr4::atn::ParserATNSimulator>()->clearDFA();
+    if (m_ppparser != nullptr)
+      m_ppparser->getInterpreter<antlr4::atn::ParserATNSimulator>()->clearDFA();
   }
+  delete m_rdParser;
   delete m_ppparser;
   delete m_pptokens;
   delete m_pplexer;
@@ -503,53 +507,129 @@ bool PreprocessFile::preprocess() {
       }
     }
 
-    m_antlrParserHandler->m_ppparser =
-        new SV3_1aPpParser(m_antlrParserHandler->m_pptokens);
-    m_antlrParserHandler->m_ppparser
-        ->getInterpreter<antlr4::atn::ParserATNSimulator>()
-        ->setPredictionMode(antlr4::atn::PredictionMode::SLL);
-    m_antlrParserHandler->m_ppparser->removeErrorListeners();
-    m_antlrParserHandler->m_ppparser->setErrorHandler(
-        std::make_shared<antlr4::BailErrorStrategy>());
-    try {
-      m_antlrParserHandler->m_pptree =
-          m_antlrParserHandler->m_ppparser->top_level_rule();
-
+    const CommandLineParser::RdParserMode rdMode =
+        getCompileSourceFile()->getCommandLineParser()->rdParserMode();
+    if (rdMode == CommandLineParser::RdParserMode::On) {
+      // The recursive-descent parser.  It reports the syntax errors itself,
+      // at the token where the parse failed, and recovers by deleting the
+      // failing line (its newline kept): ANTLR's parser does not run.
+      auto* rdParser = new rd::SvPpRdParser(m_antlrParserHandler->m_pptokens);
+      m_antlrParserHandler->m_rdParser = rdParser;
+      // A failing line is deleted, its newline kept: the lines after it
+      // keep their numbers.
+      rdParser->setRecoveryTokens({SV3_1aPpParser::CR}, {},
+                                  /*keepStatementEnds=*/true);
+      antlr4::tree::ParseTree* tree = rdParser->parseRecovering();
+      for (antlr4::Token* t : rdParser->syntaxErrors()) {
+        const std::string msg = rd::RdParserBase::syntaxErrorMessage(t);
+        m_antlrParserHandler->m_errorListener->syntaxError(
+            nullptr, t, t->getLine(), t->getCharPositionInLine(), msg, nullptr);
+      }
+      if (tree == nullptr && rdParser->tooDeep()) {
+        if (antlr4::Token* t = rdParser->failureToken()) {
+          m_antlrParserHandler->m_errorListener->syntaxError(
+              nullptr, t, t->getLine(), t->getCharPositionInLine(),
+              "nesting too deep for the parser", nullptr);
+        }
+      }
+      // No deletion made the input valid (or it is too deep): the errors
+      // are reported, and the text stands as empty.
+      if (tree == nullptr) tree = rdParser->parseEmpty();
+      m_antlrParserHandler->m_pptree = tree;
       if (m_macroBody.empty() &&
           getCompileSourceFile()->getCommandLineParser()->profile()) {
-        StrAppend(&m_profileInfo, "PP SSL Parsing: ",
+        StrAppend(&m_profileInfo, "PP RD Parsing: ",
                   StringUtils::to_string(tmr.elapsed_rounded()), "s ",
                   fileSystem->toPath(m_fileId), "\n");
         tmr.reset();
       }
-    } catch (antlr4::ParseCancellationException& pex) {
-      m_antlrParserHandler->m_pptokens->reset();
-      m_antlrParserHandler->m_ppparser->reset();
-      m_antlrParserHandler->m_ppparser->addErrorListener(
-          m_antlrParserHandler->m_errorListener);
-      m_antlrParserHandler->m_ppparser->setErrorHandler(
-          std::make_shared<antlr4::DefaultErrorStrategy>());
+    } else {
+      m_antlrParserHandler->m_ppparser =
+          new SV3_1aPpParser(m_antlrParserHandler->m_pptokens);
       m_antlrParserHandler->m_ppparser
           ->getInterpreter<antlr4::atn::ParserATNSimulator>()
-          ->setPredictionMode(antlr4::atn::PredictionMode::LL);
-      m_antlrParserHandler->m_pptree =
-          m_antlrParserHandler->m_ppparser->top_level_rule();
+          ->setPredictionMode(antlr4::atn::PredictionMode::SLL);
+      m_antlrParserHandler->m_ppparser->removeErrorListeners();
+      m_antlrParserHandler->m_ppparser->setErrorHandler(
+          std::make_shared<antlr4::BailErrorStrategy>());
+      try {
+        m_antlrParserHandler->m_pptree =
+            m_antlrParserHandler->m_ppparser->top_level_rule();
 
-      if (m_macroBody.empty() &&
-          getCompileSourceFile()->getCommandLineParser()->profile()) {
-        StrAppend(&m_profileInfo, "PP LL  Parsing: ",
-                  StringUtils::to_string(tmr.elapsed_rounded()), "s ",
-                  fileSystem->toPath(m_fileId), "\n");
-        tmr.reset();
+        if (m_macroBody.empty() &&
+            getCompileSourceFile()->getCommandLineParser()->profile()) {
+          StrAppend(&m_profileInfo, "PP SSL Parsing: ",
+                    StringUtils::to_string(tmr.elapsed_rounded()), "s ",
+                    fileSystem->toPath(m_fileId), "\n");
+          tmr.reset();
+        }
+      } catch (antlr4::ParseCancellationException& pex) {
+        m_antlrParserHandler->m_pptokens->reset();
+        m_antlrParserHandler->m_ppparser->reset();
+        m_antlrParserHandler->m_ppparser->addErrorListener(
+            m_antlrParserHandler->m_errorListener);
+        m_antlrParserHandler->m_ppparser->setErrorHandler(
+            std::make_shared<antlr4::DefaultErrorStrategy>());
+        m_antlrParserHandler->m_ppparser
+            ->getInterpreter<antlr4::atn::ParserATNSimulator>()
+            ->setPredictionMode(antlr4::atn::PredictionMode::LL);
+        m_antlrParserHandler->m_pptree =
+            m_antlrParserHandler->m_ppparser->top_level_rule();
+
+        if (m_macroBody.empty() &&
+            getCompileSourceFile()->getCommandLineParser()->profile()) {
+          StrAppend(&m_profileInfo, "PP LL  Parsing: ",
+                    StringUtils::to_string(tmr.elapsed_rounded()), "s ",
+                    fileSystem->toPath(m_fileId), "\n");
+          tmr.reset();
+        }
+      }
+      if (rdMode == CommandLineParser::RdParserMode::Check) {
+        // Both parsers: ANTLR's tree is used, the recursive-descent one is
+        // compared with it.
+        Timer rdTmr;
+        rd::SvPpRdParser rdParser(m_antlrParserHandler->m_pptokens);
+        antlr4::tree::ParseTree* tree = rdParser.parse();
+        const bool antlrErrors =
+            m_antlrParserHandler->m_ppparser->getNumberOfSyntaxErrors() > 0;
+        std::string status;
+        std::string detail;
+        antlr4::Token* where = nullptr;
+        if (tree == nullptr) {
+          where = rdParser.failureToken();
+          status = antlrErrors ? "BOTH_REJECT"
+                               : (rdParser.tooDeep() ? "DEEP" : "DECLINE");
+        } else if (antlrErrors) {
+          status = "ANTLR_REJECT";
+        } else {
+          detail = rd::compareParseTrees(
+              m_antlrParserHandler->m_pptree, tree,
+              m_antlrParserHandler->m_ppparser->getRuleNames(), &where);
+          status = detail.empty() ? "SAME" : "DIFF";
+        }
+        rd::rdLog(StrCat("RDCHECK PP ", status, " ",
+                         m_macroBody.empty() ? fileSystem->toPath(m_fileId)
+                                             : StrCat("macro ", macroName),
+                         ":", where ? where->getLine() : 0, " rd=",
+                         rdTmr.elapsed(), detail.empty() ? "" : " : ", detail));
       }
     }
 
-    if (m_debugPPTree)
+    if (m_debugPPTree) {
+      // The rule names come from an ANTLR parser: the one that parsed, or
+      // (after the recursive-descent parser) one made for them alone.
+      std::unique_ptr<SV3_1aPpParser> namer;
+      SV3_1aPpParser* parser = m_antlrParserHandler->m_ppparser;
+      if (parser == nullptr) {
+        namer =
+            std::make_unique<SV3_1aPpParser>(m_antlrParserHandler->m_pptokens);
+        parser = namer.get();
+      }
       std::cout << "PP TREE: "
-                << m_antlrParserHandler->m_pptree->toStringTree(
-                       m_antlrParserHandler->m_ppparser)
+                << m_antlrParserHandler->m_pptree->toStringTree(parser)
                 << std::endl
                 << std::endl;
+    }
 
     if (m_macroBody.empty()) {
       getCompileSourceFile()->registerAntlrPpHandlerForId(m_fileId,

@@ -1,5 +1,5 @@
 [INF:CM0023] Creating log file "${SURELOG_DIR}/build/regression/TestMacros/slpp_all/surelog.log".
-[SNT:PP0106] ${SURELOG_DIR}/tests/TestMacros/TestMacros.v:14:7: Syntax error: no viable alternative at input '`define\n',
+[SNT:PP0106] ${SURELOG_DIR}/tests/TestMacros/TestMacros.v:14:7: Syntax error: unexpected '\n',
 `define
        ^-- ${SURELOG_DIR}/tests/TestMacros/TestMacros.v:14:7:.
 [ERR:PP0111] ${SURELOG_DIR}/tests/TestMacros/TestMacros.v:12: Illegally redefining compiler directive "`define" as a macro name.
