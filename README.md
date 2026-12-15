@@ -39,8 +39,7 @@ We started maintaining a list of ideas for contribution under [Help Wanted](http
 
 ## Features
 
- * The preprocessor and the parser use Antlr 4.10 as a parser generator, we track Antlr/main.
- * Parsing (and SystemVerilog preprocessing) goes through recursive-descent parsers generated at build time from the same ANTLR grammars (scripts/generate_rd_parser.py). They build the same parse trees as ANTLR and are several times faster (about 50x on UVM); they report syntax errors themselves and recover from them. -nordparser parses with ANTLR alone.
+ * The grammars are ANTLR 4 grammars; since version 2.1 they are parsed by recursive-descent parsers generated from them (see [Recursive-descent parsers](#recursive-descent-parsers) below).
  * The preprocessor and the parser ASTs are made persistent on disk using Cap'n'Proto, enabling incremental compilation.
  * The tool is built thread safe and performs multithread parsing.
  * Large files/modules/packages are split for multi-threading compilation.
@@ -53,6 +52,29 @@ We started maintaining a list of ideas for contribution under [Help Wanted](http
     * Customize the message formats
     * Waive messages
  * Surelog creates a [UHDM](https://github.com/chipsalliance/UHDM/) compiled database of the design that can be read by 3rd party tools (Synthesis, Simulator, Linter, Formal...) using the Standard VPI API.
+
+## Recursive-descent parsers
+
+Since version 2.1, Surelog parses with **recursive-descent parsers** generated at build time from its ANTLR grammars ([scripts/generate_rd_parser.py](scripts/generate_rd_parser.py)), instead of ANTLR's own ALL(*) parsers. They build the same parse trees, with the same ANTLR context classes, so every listener and every later stage runs unchanged. Over the full regression (`-rdparser-check`, about 86,000 SystemVerilog and VHDL files and preprocessor inputs), every input that both accept gets an identical tree.
+
+* **2.1:** SystemVerilog and VHDL parsing, the default. On a syntax error the file was handed back to ANTLR, which reported it.
+* **2.2:** the parsers report syntax errors themselves, at the token where the parse failed, and recover by dropping the failing statement. The SystemVerilog preprocessor has its own recursive-descent parser too. ANTLR's parsers are no longer called by default.
+
+`-nordparser` parses with ANTLR alone, and `-rdparser-check` runs both parsers and reports the first difference between their trees. Both stay available, and so does the ANTLR runtime.
+
+The parsers are fastest where ANTLR's prediction was slowest: UVM's class-heavy code, and large packages. Measured single-threaded, without a cache (`-nocache -mt 0`), on one run of each regression design. "Parse" is the time Surelog reports for parsing (`-profile`); "total" is the wall-clock time of the whole run, elaboration included.
+
+| design | parse, ANTLR | parse, RD | speedup | total, ANTLR | total, RD | speedup |
+|---|---:|---:|---:|---:|---:|---:|
+| UVM 1800.2-2020.3.1 package | 31.9 s | 0.68 s | **47x** | 35.5 s | 2.2 s | **16x** |
+| Ibex (with its UVM testbench) | 35.5 s | 0.84 s | **42x** | 46.9 s | 9.0 s | **5.2x** |
+| SweRV EH1 (with its UVM testbench) | 34.8 s | 1.44 s | **24x** | 46.0 s | 7.5 s | **6.1x** |
+| SCR1 | 2.12 s | 0.11 s | **19x** | 2.73 s | 0.50 s | **5.5x** |
+| Ariane (CVA6, 2024) | 6.92 s | 0.67 s | **10x** | 9.8 s | 2.6 s | **3.8x** |
+| Nyuzi | 2.26 s | 0.25 s | **9x** | 5.9 s | 3.6 s | **1.7x** |
+| OpenTitan Earlgrey | 3.19 s | 0.52 s | **6x** | 7.6 s | 3.9 s | **1.9x** |
+| SmallBoom (one generated 200k-line file) | 3.47 s | 2.11 s | **1.6x** | 13.0 s | 11.2 s | **1.2x** |
+| neorv32 (VHDL) | | | | 1.41 s | 0.61 s | **2.3x** |
 
 ## Build instructions and test:
 
