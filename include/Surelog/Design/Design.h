@@ -32,6 +32,7 @@
 #include <cstdint>
 #include <functional>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <string_view>
@@ -185,6 +186,13 @@ class Design final {
 
   void addBindStmt(std::string_view targetName, BindStmt* stmt);
 
+  // A cache that must live and die with this design: the package-parameter
+  // name index of CompileHelper::getValue.  Type-erased (its type is local
+  // to CompileExpression.cpp); a shared_ptr<void> still destroys it right.
+  std::shared_ptr<void>& packageParameterIndex() {
+    return m_packageParameterIndex;
+  }
+
  protected:
   // Thread-safe
   void addFileContent(PathId fileId, FileContent* content);
@@ -229,6 +237,8 @@ class Design final {
                          DefParam* parent) const;
 
   ErrorContainer* m_errors;
+
+  std::shared_ptr<void> m_packageParameterIndex;
 
   LibrarySet* m_librarySet;
 

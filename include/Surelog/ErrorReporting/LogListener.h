@@ -39,6 +39,8 @@ namespace SURELOG {
 // A thread-safe log listener that flushes it contents to a named file on disk.
 // Supports caching a fixed number of messages if the messages arrives before
 // the listener is initialized.
+class FileSystem;
+
 class LogListener {
  private:
   static constexpr uint32_t DEFAULT_MAX_QUEUED_MESSAGE_COUNT = 100;
@@ -60,7 +62,7 @@ class LogListener {
 
  public:
   LogListener() = default;
-  virtual ~LogListener() = default;  // virtual as used as interface
+  virtual ~LogListener();  // virtual as used as interface
 
   virtual LogResult initialize(PathId fileId);
 
@@ -77,6 +79,12 @@ class LogListener {
   // NOTE: Internal protected/private methods aren't thread-safe.
   void enqueue(std::string_view message);
   void flush(std::ostream& strm);
+  // The log file, held open between messages: reopening it in append mode
+  // for every line cost 9% of a run printing a million messages (one per
+  // generate block).  Each message is still flushed as it is written.
+  std::ostream* openStream();
+  void closeStream();
+  void releaseStream();  // closeStream() on Windows only
 
  protected:
   PathId fileId;
@@ -84,6 +92,8 @@ class LogListener {
   std::deque<std::string> queued;
   int32_t droppedCount = 0;
   uint32_t maxQueuedMessageCount = DEFAULT_MAX_QUEUED_MESSAGE_COUNT;
+  std::ostream* stream = nullptr;
+  FileSystem* streamFileSystem = nullptr;
 
  public:
   LogListener(const LogListener&) = delete;

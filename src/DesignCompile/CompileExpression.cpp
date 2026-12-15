@@ -31,9 +31,11 @@
 #include <cstring>
 #include <functional>
 #include <iostream>
+#include <memory>
 #include <set>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -1053,6 +1055,61 @@ static void attachDeclParamTypespec(any *result, const any *lhs,
   rop->Typespec(rt0);
 }
 
+// The first parameter named `bare` in package order, as a scan of every
+// package's parameters finds it: in each package only the first element of
+// that name counts, and it counts only if it is a `parameter`.  Scanning
+// was ~3% of a large elaboration (every Value-store constant with no
+// typespec looked its name up in every package); the index belongs to the
+// design and is rebuilt when the packages or their parameter lists change
+// size.
+static const UHDM::parameter *findPackageParameter(Design *design,
+                                                   std::string_view bare,
+                                                   DesignComponent *&declc) {
+  struct Index {
+    std::vector<size_t> sizes;
+    std::unordered_map<std::string,
+                       std::vector<std::pair<UHDM::any *, Package *>>>
+        firsts;
+  };
+  std::shared_ptr<void> &slot = design->packageParameterIndex();
+  if (!slot) slot = std::make_shared<Index>();
+  Index &idx = *static_cast<Index *>(slot.get());
+  std::vector<size_t> sizes;
+  for (auto &pentry : design->getPackageDefinitions()) {
+    Package *pack = pentry.second;
+    sizes.push_back((pack && pack->getParameters())
+                        ? pack->getParameters()->size() + 1
+                        : 0);
+  }
+  if (idx.sizes != sizes) {
+    idx = Index();
+    idx.sizes = sizes;
+    for (auto &pentry : design->getPackageDefinitions()) {
+      Package *pack = pentry.second;
+      if (pack == nullptr || pack->getParameters() == nullptr) continue;
+      std::set<std::string_view> seen;
+      for (auto p : *pack->getParameters()) {
+        if (!seen.insert(p->VpiName()).second) continue;
+        idx.firsts[std::string(p->VpiName())].emplace_back(p, pack);
+      }
+    }
+  }
+  auto it = idx.firsts.find(std::string(bare));
+  if (it == idx.firsts.end()) return nullptr;
+  for (auto &[p, pack] : it->second) {
+    // A stale entry (an element renamed in place) falls back to the scan.
+    if (p->VpiName() != bare) {
+      idx = Index();
+      return findPackageParameter(design, bare, declc);
+    }
+    if (const UHDM::parameter *declp = any_cast<const UHDM::parameter *>(p)) {
+      declc = pack;
+      return declp;
+    }
+  }
+  return nullptr;
+}
+
 any *CompileHelper::getValue(std::string_view name, DesignComponent *component,
                              CompileDesign *compileDesign, Reduce reduce,
                              ValuedComponentI *instance, PathId fileId,
@@ -1240,7 +1297,25 @@ any *CompileHelper::getValue(std::string_view name, DesignComponent *component,
       if (netlist) {
         UHDM::VectorOfparam_assign *param_assigns = netlist->param_assigns();
         if (param_assigns) {
-          for (param_assign *param : *param_assigns) {
+          // The param_assigns named `name`, from the netlist's index (a
+          // linear scan of every instance's list was ~4% of a large
+          // elaboration); the whole list when the index cannot answer.
+          std::vector<param_assign *> named;
+          bool scan = false;
+          if (const std::vector<uint32_t> *at =
+                  netlist->paramAssignsNamed(name)) {
+            for (uint32_t i : *at) {
+              param_assign *pa = (*param_assigns)[i];
+              if (!pa || !pa->Lhs() || pa->Lhs()->VpiName() != name) {
+                scan = true;
+                break;
+              }
+              named.push_back(pa);
+            }
+          } else {
+            scan = true;
+          }
+          for (param_assign *param : scan ? *param_assigns : named) {
             if (param && param->Lhs()) {
               const std::string_view param_name = param->Lhs()->VpiName();
               if (param_name == name) {
@@ -1276,7 +1351,21 @@ any *CompileHelper::getValue(std::string_view name, DesignComponent *component,
           }
         }
         if (auto variables = netlist->variables()) {
-          for (auto var : *variables) {
+          std::vector<UHDM::variables *> named;
+          bool scan = false;
+          if (const std::vector<uint32_t> *at = netlist->variablesNamed(name)) {
+            for (uint32_t i : *at) {
+              UHDM::variables *v = (*variables)[i];
+              if (!v || v->VpiName() != name) {
+                scan = true;
+                break;
+              }
+              named.push_back(v);
+            }
+          } else {
+            scan = true;
+          }
+          for (auto var : scan ? *variables : named) {
             if (var->VpiName() == name) {
               if (const expr *exp = var->Expr()) {
                 UHDM_OBJECT_TYPE vartype = var->UhdmType();
@@ -1455,18 +1544,7 @@ any *CompileHelper::getValue(std::string_view name, DesignComponent *component,
     }
     if (declp == nullptr) {
       Design *design = compileDesign->getCompiler()->getDesign();
-      for (auto &pentry : design->getPackageDefinitions()) {
-        Package *pack = pentry.second;
-        if (pack == nullptr || pack->getParameters() == nullptr) continue;
-        for (auto p : *pack->getParameters()) {
-          if (p->VpiName() == bare) {
-            declp = any_cast<const UHDM::parameter *>(p);
-            declc = pack;
-            break;
-          }
-        }
-        if (declp) break;
-      }
+      declp = findPackageParameter(design, bare, declc);
     }
     // Attach ONLY for a provably ASCENDING single-range logic vector — the
     // one shape where the missing typespec flips the read (everything else

@@ -31,6 +31,8 @@
 #include <functional>
 #include <map>
 #include <string>
+#include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -105,6 +107,15 @@ class Netlist {
     m_param_assigns = assigns;
   }
 
+  // The positions, in order, of the param_assigns whose Lhs is named `name`,
+  // and of the variables named `name` -- a name lookup without a scan
+  // (CompileHelper::getValue walks these for every name it resolves).
+  // nullptr: the index cannot answer and the caller must scan (an element
+  // had no name yet when it was indexed).  A position may be stale: the
+  // caller still checks the name of the element it reads.
+  const std::vector<uint32_t>* paramAssignsNamed(std::string_view name);
+  const std::vector<uint32_t>* variablesNamed(std::string_view name);
+
   std::vector<UHDM::port*>& actualPorts() { return m_actualPorts; }
   SymbolTable& getSymbolTable() { return m_symbolTable; }
   ModPortMap& getModPortMap() { return m_modPortMap; }
@@ -131,6 +142,20 @@ class Netlist {
   std::vector<UHDM::param_assign*>* m_param_assigns = nullptr;
   std::vector<UHDM::process_stmt*>* m_process_stmts = nullptr;
   // Helpers
+  struct NameIndex {
+    const void* vec = nullptr;   // the vector indexed
+    size_t size = 0;             // how many of its elements
+    const void* last = nullptr;  // the last element indexed
+    bool complete = true;        // every indexed element had a name
+    std::unordered_map<std::string, std::vector<uint32_t>> pos;
+  };
+  template <typename T, typename NameOf>
+  static const std::vector<uint32_t>* lookupNamed(NameIndex& idx,
+                                                  const std::vector<T*>* vec,
+                                                  std::string_view name,
+                                                  NameOf nameOf);
+  NameIndex m_paramAssignIndex;
+  NameIndex m_variableIndex;
   std::vector<UHDM::port*> m_actualPorts;
   SymbolTable m_symbolTable;
   ModPortMap m_modPortMap;

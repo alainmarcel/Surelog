@@ -23,6 +23,9 @@
 
 #include "Surelog/Design/Netlist.h"
 
+#include <uhdm/param_assign.h>
+#include <uhdm/variables.h>
+
 namespace SURELOG {
 
 Netlist::~Netlist() {  // NOLINT(modernize-use-equals-default)
@@ -41,6 +44,52 @@ Netlist::~Netlist() {  // NOLINT(modernize-use-equals-default)
   delete m_assign_stmts;
   delete m_param_assigns;
   */
+}
+
+template <typename T, typename NameOf>
+const std::vector<uint32_t>* Netlist::lookupNamed(NameIndex& idx,
+                                                  const std::vector<T*>* vec,
+                                                  std::string_view name,
+                                                  NameOf nameOf) {
+  static const std::vector<uint32_t> kNone;
+  if (vec == nullptr) return &kNone;
+  // Rebuilt when the vector is replaced, shrinks, or no longer holds the
+  // last element indexed where it was; otherwise only the appended tail is
+  // indexed (the vectors grow one element at a time, interleaved with
+  // lookups).
+  if (idx.vec != vec || vec->size() < idx.size ||
+      (idx.size > 0 && (*vec)[idx.size - 1] != idx.last)) {
+    idx = NameIndex();
+    idx.vec = vec;
+  }
+  for (size_t i = idx.size; i < vec->size(); i++) {
+    const T* e = (*vec)[i];
+    std::string_view n = e ? nameOf(e) : std::string_view();
+    if (n.empty()) {
+      idx.complete = false;
+    } else {
+      idx.pos[std::string(n)].push_back((uint32_t)i);
+    }
+  }
+  idx.size = vec->size();
+  idx.last = idx.size ? (*vec)[idx.size - 1] : nullptr;
+  // An element with no name yet may get one later, anywhere in the order.
+  if (!idx.complete) return nullptr;
+  auto it = idx.pos.find(std::string(name));
+  return it != idx.pos.end() ? &it->second : &kNone;
+}
+
+const std::vector<uint32_t>* Netlist::paramAssignsNamed(std::string_view name) {
+  return lookupNamed(m_paramAssignIndex, m_param_assigns, name,
+                     [](const UHDM::param_assign* pa) {
+                       return pa->Lhs() ? pa->Lhs()->VpiName()
+                                        : std::string_view();
+                     });
+}
+
+const std::vector<uint32_t>* Netlist::variablesNamed(std::string_view name) {
+  return lookupNamed(m_variableIndex, m_variables, name,
+                     [](const UHDM::variables* v) { return v->VpiName(); });
 }
 
 }  // namespace SURELOG
