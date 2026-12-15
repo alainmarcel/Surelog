@@ -336,7 +336,7 @@ Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [SNT:PP0106] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:17:7: Syntax error: mismatched input '\n' expecting Spaces,
 `pragma
        ^-- ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:17:7:.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:18: Syntax error: missing Simple_identifier at '<EOF>',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.11--pragma-invalid.sv:18: Syntax error: unexpected end of file,
 .
 [  FATAL] : 0
 [ SYNTAX] : 2
@@ -831,26 +831,11 @@ Processing: -cd chapter-6 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -n
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-6 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 6.9.2--vector_vectored_inv.sv -l 6.9.2--vector_vectored_inv.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-6/6.9.2--vector_vectored_inv.sv:17:7: Syntax error: no viable alternative at input 'module top();\n\tlogic vectored',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-6/6.9.2--vector_vectored_inv.sv:17:7: Syntax error: unexpected 'vectored',
 	logic vectored [15:0] a = 0;
        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-6/6.9.2--vector_vectored_inv.sv:16:11: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-6/6.9.2--vector_vectored_inv.sv:16:12: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-6/6.9.2--vector_vectored_inv.sv:17:7: Syntax error: mismatched input 'vectored' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-	logic vectored [15:0] a = 0;
-       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-6/6.9.2--vector_vectored_inv.sv:17:23: Syntax error: missing ';' at 'a',
-	logic vectored [15:0] a = 0;
-                       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-6/6.9.2--vector_vectored_inv.sv:19:1: Syntax error: mismatched input 'assign' expecting <EOF>,
-	assign a[1] = 1;
- ^--.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1615,7 +1600,7 @@ Processing: -cd chapter-14 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [   NOTE] : 0
 Processed 189 tests.
 [  FATAL] : 0
-[ SYNTAX] : 8
+[ SYNTAX] : 3
 [  ERROR] : 29
 [WARNING] : 429
 [   NOTE] : 0

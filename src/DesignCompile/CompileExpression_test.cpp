@@ -111,8 +111,8 @@ TEST(CompileExpression, ExprFromParseTree3) {
   // elaboration performed here!
   auto fC = pharness.parse(
       "module top();"
-      "parameter p1 = {1'b1, 2'b10}"
-      "parameter p2 = '{1'b1, 2'b10}"
+      "parameter p1 = {1'b1, 2'b10};"
+      "parameter p2 = '{1'b1, 2'b10};"
       "endmodule");
   NodeId root = fC->getRootNode();
   std::vector<NodeId> assigns =

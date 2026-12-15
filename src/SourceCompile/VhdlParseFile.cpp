@@ -529,55 +529,62 @@ bool VhdlParseFile::parse() {
   }
   bool parsed = false;
   if (rdMode == 1) {
-    // The recursive-descent parser; on a syntax error (or a lexer error) it
-    // declines and ANTLR parses the file, reporting the errors.
+    // The recursive-descent parser.  It reports the syntax errors itself,
+    // at the token where the parse failed, and recovers by deleting the
+    // failing statement: ANTLR's parser does not run.  A lexer error was
+    // reported by the lexer already.
     m_tokens->fill();
-    if (m_syntaxErrors == 0) {
-      Timer rdTmr;
-      auto rdParser = std::make_unique<rd::VhdlRdParser>(m_tokens.get());
-      if (antlr4::tree::ParseTree* tree = rdParser->parse()) {
-        m_tree = tree;
-        m_rdParser = std::move(rdParser);
-        parsed = true;
-        if (std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
-          rd::rdLog(StrCat("RDPARSE OK ", fileSystem->toPath(m_fileId),
-                           " rd=", rdTmr.elapsed()));
-        }
-      } else {
-        antlr4::Token* t = rdParser->failureToken();
-        rd::rdLog(StrCat("RDPARSE ",
-                         rdParser->tooDeep() ? "DEEP " : "FALLBACK ",
-                         fileSystem->toPath(m_fileId), ":",
-                         t ? t->getLine() : 0, " rd=", rdTmr.elapsed()));
-        if (rdParser->tooDeep()) {
-          // Nested deeper than the stack allows: ANTLR would overflow it.
-          Location loc(
-              m_fileId, t ? static_cast<uint32_t>(t->getLine()) : 0,
-              t ? static_cast<uint16_t>(t->getCharPositionInLine()) : 0,
-              m_symbolTable->registerSymbol("nesting too deep for the parser"));
-          Error err(ErrorDefinition::PA_SYNTAX_ERROR, loc);
-          m_errors->addError(err);
-          ++m_syntaxErrors;
-          if (antlr4::tree::ParseTree* tree = rdParser->parseEmpty()) {
-            m_tree = tree;
-            m_rdParser = std::move(rdParser);
-            parsed = true;
-          }
-        }
-      }
+    Timer rdTmr;
+    auto rdParser = std::make_unique<rd::VhdlRdParser>(m_tokens.get());
+    rdParser->setRecoveryTokens(
+        {VhdlParser::SEMI},
+        {VhdlParser::KW_BEGIN, VhdlParser::KW_END, VhdlParser::KW_IS});
+    antlr4::tree::ParseTree* tree = rdParser->parseRecovering();
+    for (antlr4::Token* t : rdParser->syntaxErrors()) {
+      const std::string msg = t->getType() == antlr4::Token::EOF
+                                  ? std::string("unexpected end of file")
+                                  : StrCat("unexpected '", t->getText(), "'");
+      errorListener.syntaxError(nullptr, t, t->getLine(),
+                                t->getCharPositionInLine(), msg, nullptr);
+    }
+    antlr4::Token* t = rdParser->failureToken();
+    if (std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
+      rd::rdLog(StrCat("RDPARSE ",
+                       tree != nullptr       ? "OK "
+                       : rdParser->tooDeep() ? "DEEP "
+                                             : "INVALID ",
+                       fileSystem->toPath(m_fileId), ":",
+                       tree == nullptr && t ? t->getLine() : 0,
+                       " errors=", rdParser->syntaxErrors().size(),
+                       " rd=", rdTmr.elapsed()));
+    }
+    if (tree == nullptr && rdParser->tooDeep()) {
+      // Nested deeper than the stack allows: ANTLR would overflow it.
+      Location loc(
+          m_fileId, t ? static_cast<uint32_t>(t->getLine()) : 0,
+          t ? static_cast<uint16_t>(t->getCharPositionInLine()) : 0,
+          m_symbolTable->registerSymbol("nesting too deep for the parser"));
+      Error err(ErrorDefinition::PA_SYNTAX_ERROR, loc);
+      m_errors->addError(err);
+      ++m_syntaxErrors;
+    }
+    // No deletion made the input valid (or it is too deep): the errors are
+    // reported, and the file stands as empty.
+    if (tree == nullptr) tree = rdParser->parseEmpty();
+    if (tree != nullptr) {
+      m_tree = tree;
+      m_rdParser = std::move(rdParser);
+      parsed = true;
     }
   }
-  if (!parsed) {
+  // ANTLR's parser runs only with -nordparser or -rdparser-check.
+  if (!parsed && rdMode != 1) {
     Timer antlrTmr;
     m_parser = std::make_unique<VhdlParser>(m_tokens.get());
     m_parser->removeErrorListeners();
     m_parser->addErrorListener(&errorListener);
     m_tree = m_parser->design_file();
     const double antlrSeconds = antlrTmr.elapsed();
-    if (rdMode == 1 && std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
-      rd::rdLog(StrCat("RDPARSE ANTLR ", fileSystem->toPath(m_fileId),
-                       " antlr=", antlrSeconds));
-    }
     if (rdMode == 2) {
       Timer rdTmr;
       rd::VhdlRdParser rdParser(m_tokens.get());

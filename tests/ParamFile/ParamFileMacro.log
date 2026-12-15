@@ -4,7 +4,7 @@ AST_DEBUG_BEGIN
 LIB:  work
 FILE: ${SURELOG_DIR}/tests/ParamFile/dut.sv
 n<> u<0> t<_INVALID_> f<0> l<0:0>
-n<> u<1> t<Null_rule> p<206> s<205> l<3:1> el<1:3>
+n<> u<1> t<Null_rule> p<184> s<183> l<3:1> el<1:3>
 n<module> u<2> t<Module_keyword> p<13> s<3> l<3:1> el<3:7>
 n<dut> u<3> t<StringConst> p<13> s<12> l<3:8> el<3:11>
 n<> u<4> t<PortDir_Out> p<9> s<8> l<3:13> el<3:19>
@@ -16,202 +16,180 @@ n<> u<9> t<Net_port_header> p<11> c<4> s<10> l<3:13> el<3:25>
 n<o> u<10> t<StringConst> p<11> l<3:26> el<3:27>
 n<> u<11> t<Ansi_port_declaration> p<12> c<9> l<3:13> el<3:27>
 n<> u<12> t<List_of_port_declarations> p<13> c<11> l<3:12> el<3:28>
-n<> u<13> t<Module_ansi_header> p<63> c<2> s<35> l<3:1> el<3:29>
-n<> u<14> t<Data_type_or_implicit> p<30> s<29> l<4:14> el<4:14>
-n<SRAMInitFile> u<15> t<StringConst> p<28> s<27> l<4:14> el<4:26>
-n<toto> u<16> t<StringConst> p<17> l<4:30> el<4:34>
-n<> u<17> t<Primary_literal> p<18> c<16> l<4:30> el<4:34>
-n<> u<18> t<Constant_primary> p<19> c<17> l<4:30> el<4:34>
-n<> u<19> t<Constant_expression> p<25> c<18> s<24> l<4:30> el<4:34>
-n<blah> u<20> t<StringConst> p<21> l<4:35> el<4:39>
-n<> u<21> t<Primary_literal> p<22> c<20> l<4:35> el<4:39>
-n<> u<22> t<Constant_primary> p<23> c<21> l<4:35> el<4:39>
-n<> u<23> t<Constant_expression> p<25> c<22> l<4:35> el<4:39>
-n<> u<24> t<BinOp_Div> p<25> s<23> l<4:34> el<4:35>
-n<> u<25> t<Constant_expression> p<26> c<19> l<4:30> el<4:39>
-n<> u<26> t<Constant_mintypmax_expression> p<27> c<25> l<4:30> el<4:39>
-n<> u<27> t<Constant_param_expression> p<28> c<26> l<4:29> el<4:39>
-n<> u<28> t<Param_assignment> p<29> c<15> l<4:14> el<4:39>
-n<> u<29> t<List_of_param_assignments> p<30> c<28> l<4:14> el<4:39>
-n<> u<30> t<Parameter_declaration> p<31> c<14> l<4:4> el<4:39>
-n<> u<31> t<Package_or_generate_item_declaration> p<32> c<30> l<4:4> el<4:40>
-n<> u<32> t<Module_or_generate_item_declaration> p<33> c<31> l<4:4> el<4:40>
-n<> u<33> t<Module_common_item> p<34> c<32> l<4:4> el<4:40>
-n<> u<34> t<Module_or_generate_item> p<35> c<33> l<4:4> el<4:40>
-n<> u<35> t<Non_port_module_item> p<63> c<34> s<61> l<4:4> el<4:40>
-n<ram_1p> u<36> t<StringConst> p<59> s<46> l<5:4> el<5:10>
-n<MemInitFile> u<37> t<StringConst> p<44> s<43> l<6:7> el<6:18>
-n<SRAMInitFile> u<38> t<StringConst> p<39> l<6:19> el<6:31>
-n<> u<39> t<Primary_literal> p<40> c<38> l<6:19> el<6:31>
-n<> u<40> t<Primary> p<41> c<39> l<6:19> el<6:31>
-n<> u<41> t<Expression> p<42> c<40> l<6:19> el<6:31>
-n<> u<42> t<Mintypmax_expression> p<43> c<41> l<6:19> el<6:31>
-n<> u<43> t<Param_expression> p<44> c<42> l<6:19> el<6:31>
-n<> u<44> t<Named_parameter_assignment> p<45> c<37> l<6:6> el<6:32>
-n<> u<45> t<List_of_parameter_assignments> p<46> c<44> l<6:6> el<6:32>
-n<> u<46> t<Parameter_value_assignment> p<59> c<45> s<58> l<5:11> el<7:5>
-n<u_ram> u<47> t<StringConst> p<48> l<7:6> el<7:11>
-n<> u<48> t<Name_of_instance> p<58> c<47> s<57> l<7:6> el<7:11>
-n<out> u<49> t<StringConst> p<56> s<54> l<8:13> el<8:16>
-n<o> u<50> t<StringConst> p<51> l<8:17> el<8:18>
-n<> u<51> t<Primary_literal> p<52> c<50> l<8:17> el<8:18>
-n<> u<52> t<Primary> p<53> c<51> l<8:17> el<8:18>
-n<> u<53> t<Expression> p<56> c<52> s<55> l<8:17> el<8:18>
-n<> u<54> t<OPEN_PARENS> p<56> s<53> l<8:16> el<8:17>
-n<> u<55> t<CLOSE_PARENS> p<56> l<8:18> el<8:19>
-n<> u<56> t<Named_port_connection> p<57> c<49> l<8:12> el<8:19>
-n<> u<57> t<List_of_port_connections> p<58> c<56> l<8:12> el<8:19>
-n<> u<58> t<Hierarchical_instance> p<59> c<48> l<7:6> el<9:5>
-n<> u<59> t<Module_instantiation> p<60> c<36> l<5:4> el<9:6>
-n<> u<60> t<Module_or_generate_item> p<61> c<59> l<5:4> el<9:6>
-n<> u<61> t<Non_port_module_item> p<63> c<60> s<62> l<5:4> el<9:6>
-n<> u<62> t<ENDMODULE> p<63> l<10:1> el<10:10>
-n<> u<63> t<Module_declaration> p<64> c<13> l<3:1> el<10:10>
-n<> u<64> t<Description> p<205> c<63> s<204> l<3:1> el<10:10>
-n<module> u<65> t<Module_keyword> p<89> s<66> l<12:1> el<12:7>
-n<ram_1p> u<66> t<StringConst> p<89> s<79> l<12:8> el<12:14>
-n<> u<67> t<Data_type_or_implicit> p<77> s<76> l<13:23> el<13:23>
-n<MemInitFile> u<68> t<StringConst> p<75> s<74> l<13:23> el<13:34>
-n<""> u<69> t<StringLiteral> p<70> l<13:37> el<13:39>
-n<> u<70> t<Primary_literal> p<71> c<69> l<13:37> el<13:39>
-n<> u<71> t<Constant_primary> p<72> c<70> l<13:37> el<13:39>
-n<> u<72> t<Constant_expression> p<73> c<71> l<13:37> el<13:39>
-n<> u<73> t<Constant_mintypmax_expression> p<74> c<72> l<13:37> el<13:39>
-n<> u<74> t<Constant_param_expression> p<75> c<73> l<13:37> el<13:39>
-n<> u<75> t<Param_assignment> p<76> c<68> l<13:23> el<13:39>
-n<> u<76> t<List_of_param_assignments> p<77> c<75> l<13:23> el<13:39>
-n<> u<77> t<Parameter_declaration> p<78> c<67> l<13:9> el<13:39>
-n<> u<78> t<Parameter_port_declaration> p<79> c<77> l<13:9> el<13:39>
-n<> u<79> t<Parameter_port_list> p<89> c<78> s<88> l<12:15> el<14:2>
-n<> u<80> t<PortDir_Out> p<85> s<84> l<15:9> el<15:15>
-n<> u<81> t<IntVec_TypeLogic> p<82> l<15:16> el<15:21>
-n<> u<82> t<Data_type> p<83> c<81> l<15:16> el<15:21>
-n<> u<83> t<Data_type_or_implicit> p<84> c<82> l<15:16> el<15:21>
-n<> u<84> t<Net_port_type> p<85> c<83> l<15:16> el<15:21>
-n<> u<85> t<Net_port_header> p<87> c<80> s<86> l<15:9> el<15:21>
-n<out> u<86> t<StringConst> p<87> l<15:22> el<15:25>
-n<> u<87> t<Ansi_port_declaration> p<88> c<85> l<15:9> el<15:25>
-n<> u<88> t<List_of_port_declarations> p<89> c<87> l<14:3> el<16:2>
-n<> u<89> t<Module_ansi_header> p<203> c<65> s<201> l<12:1> el<16:3>
-n<MemInitFile> u<90> t<StringConst> p<91> l<19:7> el<19:18>
-n<> u<91> t<Primary_literal> p<92> c<90> l<19:7> el<19:18>
-n<> u<92> t<Primary> p<93> c<91> l<19:7> el<19:18>
-n<> u<93> t<Expression> p<99> c<92> s<98> l<19:7> el<19:18>
-n<""> u<94> t<StringLiteral> p<95> l<19:22> el<19:24>
-n<> u<95> t<Primary_literal> p<96> c<94> l<19:22> el<19:24>
-n<> u<96> t<Primary> p<97> c<95> l<19:22> el<19:24>
-n<> u<97> t<Expression> p<99> c<96> l<19:22> el<19:24>
-n<> u<98> t<BinOp_Not> p<99> s<97> l<19:19> el<19:21>
-n<> u<99> t<Expression> p<100> c<93> l<19:7> el<19:24>
-n<> u<100> t<Expression_or_cond_pattern> p<101> c<99> l<19:7> el<19:24>
-n<> u<101> t<Cond_predicate> p<140> c<100> s<139> l<19:7> el<19:24>
-n<gen_meminit> u<102> t<StringConst> p<136> s<119> l<19:34> el<19:45>
-n<> u<103> t<Dollar_keyword> p<115> s<104> l<20:7> el<20:8>
-n<display> u<104> t<StringConst> p<115> s<114> l<20:8> el<20:15>
-n<"Initializing memory %m from file '%s'."> u<105> t<StringLiteral> p<106> l<20:16> el<20:56>
-n<> u<106> t<Primary_literal> p<107> c<105> l<20:16> el<20:56>
-n<> u<107> t<Primary> p<108> c<106> l<20:16> el<20:56>
-n<> u<108> t<Expression> p<114> c<107> s<113> l<20:16> el<20:56>
-n<MemInitFile> u<109> t<StringConst> p<110> l<20:58> el<20:69>
-n<> u<110> t<Primary_literal> p<111> c<109> l<20:58> el<20:69>
-n<> u<111> t<Primary> p<112> c<110> l<20:58> el<20:69>
-n<> u<112> t<Expression> p<113> c<111> l<20:58> el<20:69>
-n<> u<113> t<Argument> p<114> c<112> l<20:58> el<20:69>
-n<> u<114> t<List_of_arguments> p<115> c<108> l<20:16> el<20:69>
-n<> u<115> t<Subroutine_call> p<116> c<103> l<20:7> el<20:70>
-n<> u<116> t<Subroutine_call_statement> p<117> c<115> l<20:7> el<20:71>
-n<> u<117> t<Statement_item> p<118> c<116> l<20:7> el<20:71>
-n<> u<118> t<Statement> p<119> c<117> l<20:7> el<20:71>
-n<> u<119> t<Statement_or_null> p<136> c<118> s<134> l<20:7> el<20:71>
-n<out> u<120> t<StringConst> p<121> l<21:14> el<21:17>
-n<> u<121> t<Ps_or_hierarchical_identifier> p<124> c<120> s<123> l<21:14> el<21:17>
-n<> u<122> t<Bit_select> p<123> l<21:18> el<21:18>
-n<> u<123> t<Select> p<124> c<122> l<21:18> el<21:18>
-n<> u<124> t<Variable_lvalue> p<129> c<121> s<128> l<21:14> el<21:17>
-n<> u<125> t<Number_1Tickb1> p<126> l<21:20> el<21:24>
-n<> u<126> t<Primary_literal> p<127> c<125> l<21:20> el<21:24>
-n<> u<127> t<Primary> p<128> c<126> l<21:20> el<21:24>
-n<> u<128> t<Expression> p<129> c<127> l<21:20> el<21:24>
-n<> u<129> t<Variable_assignment> p<131> c<124> l<21:14> el<21:24>
-n<> u<130> t<ASSIGN> p<131> s<129> l<21:7> el<21:13>
-n<> u<131> t<Procedural_continuous_assignment> p<132> c<130> l<21:7> el<21:24>
-n<> u<132> t<Statement_item> p<133> c<131> l<21:7> el<21:25>
-n<> u<133> t<Statement> p<134> c<132> l<21:7> el<21:25>
-n<> u<134> t<Statement_or_null> p<136> c<133> s<135> l<21:7> el<21:25>
-n<> u<135> t<END> p<136> l<22:3> el<22:6>
-n<> u<136> t<Seq_block> p<137> c<102> l<19:26> el<22:6>
-n<> u<137> t<Statement_item> p<138> c<136> l<19:26> el<22:6>
-n<> u<138> t<Statement> p<139> c<137> l<19:26> el<22:6>
-n<> u<139> t<Statement_or_null> p<140> c<138> l<19:26> el<22:6>
-n<> u<140> t<Conditional_statement> p<141> c<101> l<19:3> el<22:6>
-n<> u<141> t<Statement_item> p<142> c<140> l<19:3> el<22:6>
-n<> u<142> t<Statement> p<143> c<141> l<19:3> el<22:6>
-n<> u<143> t<Statement_or_null> p<194> c<142> s<192> l<19:3> el<22:6>
-n<MemInitFile> u<144> t<StringConst> p<145> l<24:7> el<24:18>
-n<> u<145> t<Primary_literal> p<146> c<144> l<24:7> el<24:18>
-n<> u<146> t<Primary> p<147> c<145> l<24:7> el<24:18>
-n<> u<147> t<Expression> p<153> c<146> s<152> l<24:7> el<24:18>
-n<""> u<148> t<StringLiteral> p<149> l<24:22> el<24:24>
-n<> u<149> t<Primary_literal> p<150> c<148> l<24:22> el<24:24>
-n<> u<150> t<Primary> p<151> c<149> l<24:22> el<24:24>
-n<> u<151> t<Expression> p<153> c<150> l<24:22> el<24:24>
-n<> u<152> t<BinOp_Equiv> p<153> s<151> l<24:19> el<24:21>
-n<> u<153> t<Expression> p<154> c<147> l<24:7> el<24:24>
-n<> u<154> t<Expression_or_cond_pattern> p<155> c<153> l<24:7> el<24:24>
-n<> u<155> t<Cond_predicate> p<189> c<154> s<188> l<24:7> el<24:24>
-n<gen_nomeminit> u<156> t<StringConst> p<185> s<168> l<24:34> el<24:47>
-n<> u<157> t<Dollar_keyword> p<164> s<158> l<25:7> el<25:8>
-n<display> u<158> t<StringConst> p<164> s<163> l<25:8> el<25:15>
-n<"Initializing memory file is empty."> u<159> t<StringLiteral> p<160> l<25:16> el<25:52>
-n<> u<160> t<Primary_literal> p<161> c<159> l<25:16> el<25:52>
-n<> u<161> t<Primary> p<162> c<160> l<25:16> el<25:52>
-n<> u<162> t<Expression> p<163> c<161> l<25:16> el<25:52>
-n<> u<163> t<List_of_arguments> p<164> c<162> l<25:16> el<25:52>
-n<> u<164> t<Subroutine_call> p<165> c<157> l<25:7> el<25:53>
-n<> u<165> t<Subroutine_call_statement> p<166> c<164> l<25:7> el<25:54>
-n<> u<166> t<Statement_item> p<167> c<165> l<25:7> el<25:54>
-n<> u<167> t<Statement> p<168> c<166> l<25:7> el<25:54>
-n<> u<168> t<Statement_or_null> p<185> c<167> s<183> l<25:7> el<25:54>
-n<out> u<169> t<StringConst> p<170> l<26:14> el<26:17>
-n<> u<170> t<Ps_or_hierarchical_identifier> p<173> c<169> s<172> l<26:14> el<26:17>
-n<> u<171> t<Bit_select> p<172> l<26:18> el<26:18>
-n<> u<172> t<Select> p<173> c<171> l<26:18> el<26:18>
-n<> u<173> t<Variable_lvalue> p<178> c<170> s<177> l<26:14> el<26:17>
-n<> u<174> t<Number_1Tickb0> p<175> l<26:20> el<26:24>
-n<> u<175> t<Primary_literal> p<176> c<174> l<26:20> el<26:24>
-n<> u<176> t<Primary> p<177> c<175> l<26:20> el<26:24>
-n<> u<177> t<Expression> p<178> c<176> l<26:20> el<26:24>
-n<> u<178> t<Variable_assignment> p<180> c<173> l<26:14> el<26:24>
-n<> u<179> t<ASSIGN> p<180> s<178> l<26:7> el<26:13>
-n<> u<180> t<Procedural_continuous_assignment> p<181> c<179> l<26:7> el<26:24>
-n<> u<181> t<Statement_item> p<182> c<180> l<26:7> el<26:25>
-n<> u<182> t<Statement> p<183> c<181> l<26:7> el<26:25>
-n<> u<183> t<Statement_or_null> p<185> c<182> s<184> l<26:7> el<26:25>
-n<> u<184> t<END> p<185> l<27:3> el<27:6>
-n<> u<185> t<Seq_block> p<186> c<156> l<24:26> el<27:6>
-n<> u<186> t<Statement_item> p<187> c<185> l<24:26> el<27:6>
-n<> u<187> t<Statement> p<188> c<186> l<24:26> el<27:6>
-n<> u<188> t<Statement_or_null> p<189> c<187> l<24:26> el<27:6>
-n<> u<189> t<Conditional_statement> p<190> c<155> l<24:3> el<27:6>
-n<> u<190> t<Statement_item> p<191> c<189> l<24:3> el<27:6>
-n<> u<191> t<Statement> p<192> c<190> l<24:3> el<27:6>
-n<> u<192> t<Statement_or_null> p<194> c<191> s<193> l<24:3> el<27:6>
-n<> u<193> t<END> p<194> l<28:1> el<28:4>
-n<> u<194> t<Seq_block> p<195> c<143> l<18:9> el<28:4>
-n<> u<195> t<Statement_item> p<196> c<194> l<18:9> el<28:4>
-n<> u<196> t<Statement> p<197> c<195> l<18:9> el<28:4>
-n<> u<197> t<Statement_or_null> p<198> c<196> l<18:9> el<28:4>
-n<> u<198> t<Initial_construct> p<199> c<197> l<18:1> el<28:4>
-n<> u<199> t<Module_common_item> p<200> c<198> l<18:1> el<28:4>
-n<> u<200> t<Module_or_generate_item> p<201> c<199> l<18:1> el<28:4>
-n<> u<201> t<Non_port_module_item> p<203> c<200> s<202> l<18:1> el<28:4>
-n<> u<202> t<ENDMODULE> p<203> l<30:1> el<30:10>
-n<> u<203> t<Module_declaration> p<204> c<89> l<12:1> el<30:10>
-n<> u<204> t<Description> p<205> c<203> l<12:1> el<30:10>
-n<> u<205> t<Source_text> p<206> c<64> l<3:1> el<30:10>
-n<> u<206> t<Top_level_rule> c<1> l<3:1> el<32:1>
+n<> u<13> t<Module_ansi_header> p<41> c<2> s<39> l<3:1> el<3:29>
+n<ram_1p> u<14> t<StringConst> p<37> s<24> l<5:4> el<5:10>
+n<MemInitFile> u<15> t<StringConst> p<22> s<21> l<6:7> el<6:18>
+n<SRAMInitFile> u<16> t<StringConst> p<17> l<6:19> el<6:31>
+n<> u<17> t<Primary_literal> p<18> c<16> l<6:19> el<6:31>
+n<> u<18> t<Primary> p<19> c<17> l<6:19> el<6:31>
+n<> u<19> t<Expression> p<20> c<18> l<6:19> el<6:31>
+n<> u<20> t<Mintypmax_expression> p<21> c<19> l<6:19> el<6:31>
+n<> u<21> t<Param_expression> p<22> c<20> l<6:19> el<6:31>
+n<> u<22> t<Named_parameter_assignment> p<23> c<15> l<6:6> el<6:32>
+n<> u<23> t<List_of_parameter_assignments> p<24> c<22> l<6:6> el<6:32>
+n<> u<24> t<Parameter_value_assignment> p<37> c<23> s<36> l<5:11> el<7:5>
+n<u_ram> u<25> t<StringConst> p<26> l<7:6> el<7:11>
+n<> u<26> t<Name_of_instance> p<36> c<25> s<35> l<7:6> el<7:11>
+n<out> u<27> t<StringConst> p<34> s<32> l<8:13> el<8:16>
+n<o> u<28> t<StringConst> p<29> l<8:17> el<8:18>
+n<> u<29> t<Primary_literal> p<30> c<28> l<8:17> el<8:18>
+n<> u<30> t<Primary> p<31> c<29> l<8:17> el<8:18>
+n<> u<31> t<Expression> p<34> c<30> s<33> l<8:17> el<8:18>
+n<> u<32> t<OPEN_PARENS> p<34> s<31> l<8:16> el<8:17>
+n<> u<33> t<CLOSE_PARENS> p<34> l<8:18> el<8:19>
+n<> u<34> t<Named_port_connection> p<35> c<27> l<8:12> el<8:19>
+n<> u<35> t<List_of_port_connections> p<36> c<34> l<8:12> el<8:19>
+n<> u<36> t<Hierarchical_instance> p<37> c<26> l<7:6> el<9:5>
+n<> u<37> t<Module_instantiation> p<38> c<14> l<5:4> el<9:6>
+n<> u<38> t<Module_or_generate_item> p<39> c<37> l<5:4> el<9:6>
+n<> u<39> t<Non_port_module_item> p<41> c<38> s<40> l<5:4> el<9:6>
+n<> u<40> t<ENDMODULE> p<41> l<10:1> el<10:10>
+n<> u<41> t<Module_declaration> p<42> c<13> l<3:1> el<10:10>
+n<> u<42> t<Description> p<183> c<41> s<182> l<3:1> el<10:10>
+n<module> u<43> t<Module_keyword> p<67> s<44> l<12:1> el<12:7>
+n<ram_1p> u<44> t<StringConst> p<67> s<57> l<12:8> el<12:14>
+n<> u<45> t<Data_type_or_implicit> p<55> s<54> l<13:23> el<13:23>
+n<MemInitFile> u<46> t<StringConst> p<53> s<52> l<13:23> el<13:34>
+n<""> u<47> t<StringLiteral> p<48> l<13:37> el<13:39>
+n<> u<48> t<Primary_literal> p<49> c<47> l<13:37> el<13:39>
+n<> u<49> t<Constant_primary> p<50> c<48> l<13:37> el<13:39>
+n<> u<50> t<Constant_expression> p<51> c<49> l<13:37> el<13:39>
+n<> u<51> t<Constant_mintypmax_expression> p<52> c<50> l<13:37> el<13:39>
+n<> u<52> t<Constant_param_expression> p<53> c<51> l<13:37> el<13:39>
+n<> u<53> t<Param_assignment> p<54> c<46> l<13:23> el<13:39>
+n<> u<54> t<List_of_param_assignments> p<55> c<53> l<13:23> el<13:39>
+n<> u<55> t<Parameter_declaration> p<56> c<45> l<13:9> el<13:39>
+n<> u<56> t<Parameter_port_declaration> p<57> c<55> l<13:9> el<13:39>
+n<> u<57> t<Parameter_port_list> p<67> c<56> s<66> l<12:15> el<14:2>
+n<> u<58> t<PortDir_Out> p<63> s<62> l<15:9> el<15:15>
+n<> u<59> t<IntVec_TypeLogic> p<60> l<15:16> el<15:21>
+n<> u<60> t<Data_type> p<61> c<59> l<15:16> el<15:21>
+n<> u<61> t<Data_type_or_implicit> p<62> c<60> l<15:16> el<15:21>
+n<> u<62> t<Net_port_type> p<63> c<61> l<15:16> el<15:21>
+n<> u<63> t<Net_port_header> p<65> c<58> s<64> l<15:9> el<15:21>
+n<out> u<64> t<StringConst> p<65> l<15:22> el<15:25>
+n<> u<65> t<Ansi_port_declaration> p<66> c<63> l<15:9> el<15:25>
+n<> u<66> t<List_of_port_declarations> p<67> c<65> l<14:3> el<16:2>
+n<> u<67> t<Module_ansi_header> p<181> c<43> s<179> l<12:1> el<16:3>
+n<MemInitFile> u<68> t<StringConst> p<69> l<19:7> el<19:18>
+n<> u<69> t<Primary_literal> p<70> c<68> l<19:7> el<19:18>
+n<> u<70> t<Primary> p<71> c<69> l<19:7> el<19:18>
+n<> u<71> t<Expression> p<77> c<70> s<76> l<19:7> el<19:18>
+n<""> u<72> t<StringLiteral> p<73> l<19:22> el<19:24>
+n<> u<73> t<Primary_literal> p<74> c<72> l<19:22> el<19:24>
+n<> u<74> t<Primary> p<75> c<73> l<19:22> el<19:24>
+n<> u<75> t<Expression> p<77> c<74> l<19:22> el<19:24>
+n<> u<76> t<BinOp_Not> p<77> s<75> l<19:19> el<19:21>
+n<> u<77> t<Expression> p<78> c<71> l<19:7> el<19:24>
+n<> u<78> t<Expression_or_cond_pattern> p<79> c<77> l<19:7> el<19:24>
+n<> u<79> t<Cond_predicate> p<118> c<78> s<117> l<19:7> el<19:24>
+n<gen_meminit> u<80> t<StringConst> p<114> s<97> l<19:34> el<19:45>
+n<> u<81> t<Dollar_keyword> p<93> s<82> l<20:7> el<20:8>
+n<display> u<82> t<StringConst> p<93> s<92> l<20:8> el<20:15>
+n<"Initializing memory %m from file '%s'."> u<83> t<StringLiteral> p<84> l<20:16> el<20:56>
+n<> u<84> t<Primary_literal> p<85> c<83> l<20:16> el<20:56>
+n<> u<85> t<Primary> p<86> c<84> l<20:16> el<20:56>
+n<> u<86> t<Expression> p<92> c<85> s<91> l<20:16> el<20:56>
+n<MemInitFile> u<87> t<StringConst> p<88> l<20:58> el<20:69>
+n<> u<88> t<Primary_literal> p<89> c<87> l<20:58> el<20:69>
+n<> u<89> t<Primary> p<90> c<88> l<20:58> el<20:69>
+n<> u<90> t<Expression> p<91> c<89> l<20:58> el<20:69>
+n<> u<91> t<Argument> p<92> c<90> l<20:58> el<20:69>
+n<> u<92> t<List_of_arguments> p<93> c<86> l<20:16> el<20:69>
+n<> u<93> t<Subroutine_call> p<94> c<81> l<20:7> el<20:70>
+n<> u<94> t<Subroutine_call_statement> p<95> c<93> l<20:7> el<20:71>
+n<> u<95> t<Statement_item> p<96> c<94> l<20:7> el<20:71>
+n<> u<96> t<Statement> p<97> c<95> l<20:7> el<20:71>
+n<> u<97> t<Statement_or_null> p<114> c<96> s<112> l<20:7> el<20:71>
+n<out> u<98> t<StringConst> p<99> l<21:14> el<21:17>
+n<> u<99> t<Ps_or_hierarchical_identifier> p<102> c<98> s<101> l<21:14> el<21:17>
+n<> u<100> t<Bit_select> p<101> l<21:18> el<21:18>
+n<> u<101> t<Select> p<102> c<100> l<21:18> el<21:18>
+n<> u<102> t<Variable_lvalue> p<107> c<99> s<106> l<21:14> el<21:17>
+n<> u<103> t<Number_1Tickb1> p<104> l<21:20> el<21:24>
+n<> u<104> t<Primary_literal> p<105> c<103> l<21:20> el<21:24>
+n<> u<105> t<Primary> p<106> c<104> l<21:20> el<21:24>
+n<> u<106> t<Expression> p<107> c<105> l<21:20> el<21:24>
+n<> u<107> t<Variable_assignment> p<109> c<102> l<21:14> el<21:24>
+n<> u<108> t<ASSIGN> p<109> s<107> l<21:7> el<21:13>
+n<> u<109> t<Procedural_continuous_assignment> p<110> c<108> l<21:7> el<21:24>
+n<> u<110> t<Statement_item> p<111> c<109> l<21:7> el<21:25>
+n<> u<111> t<Statement> p<112> c<110> l<21:7> el<21:25>
+n<> u<112> t<Statement_or_null> p<114> c<111> s<113> l<21:7> el<21:25>
+n<> u<113> t<END> p<114> l<22:3> el<22:6>
+n<> u<114> t<Seq_block> p<115> c<80> l<19:26> el<22:6>
+n<> u<115> t<Statement_item> p<116> c<114> l<19:26> el<22:6>
+n<> u<116> t<Statement> p<117> c<115> l<19:26> el<22:6>
+n<> u<117> t<Statement_or_null> p<118> c<116> l<19:26> el<22:6>
+n<> u<118> t<Conditional_statement> p<119> c<79> l<19:3> el<22:6>
+n<> u<119> t<Statement_item> p<120> c<118> l<19:3> el<22:6>
+n<> u<120> t<Statement> p<121> c<119> l<19:3> el<22:6>
+n<> u<121> t<Statement_or_null> p<172> c<120> s<170> l<19:3> el<22:6>
+n<MemInitFile> u<122> t<StringConst> p<123> l<24:7> el<24:18>
+n<> u<123> t<Primary_literal> p<124> c<122> l<24:7> el<24:18>
+n<> u<124> t<Primary> p<125> c<123> l<24:7> el<24:18>
+n<> u<125> t<Expression> p<131> c<124> s<130> l<24:7> el<24:18>
+n<""> u<126> t<StringLiteral> p<127> l<24:22> el<24:24>
+n<> u<127> t<Primary_literal> p<128> c<126> l<24:22> el<24:24>
+n<> u<128> t<Primary> p<129> c<127> l<24:22> el<24:24>
+n<> u<129> t<Expression> p<131> c<128> l<24:22> el<24:24>
+n<> u<130> t<BinOp_Equiv> p<131> s<129> l<24:19> el<24:21>
+n<> u<131> t<Expression> p<132> c<125> l<24:7> el<24:24>
+n<> u<132> t<Expression_or_cond_pattern> p<133> c<131> l<24:7> el<24:24>
+n<> u<133> t<Cond_predicate> p<167> c<132> s<166> l<24:7> el<24:24>
+n<gen_nomeminit> u<134> t<StringConst> p<163> s<146> l<24:34> el<24:47>
+n<> u<135> t<Dollar_keyword> p<142> s<136> l<25:7> el<25:8>
+n<display> u<136> t<StringConst> p<142> s<141> l<25:8> el<25:15>
+n<"Initializing memory file is empty."> u<137> t<StringLiteral> p<138> l<25:16> el<25:52>
+n<> u<138> t<Primary_literal> p<139> c<137> l<25:16> el<25:52>
+n<> u<139> t<Primary> p<140> c<138> l<25:16> el<25:52>
+n<> u<140> t<Expression> p<141> c<139> l<25:16> el<25:52>
+n<> u<141> t<List_of_arguments> p<142> c<140> l<25:16> el<25:52>
+n<> u<142> t<Subroutine_call> p<143> c<135> l<25:7> el<25:53>
+n<> u<143> t<Subroutine_call_statement> p<144> c<142> l<25:7> el<25:54>
+n<> u<144> t<Statement_item> p<145> c<143> l<25:7> el<25:54>
+n<> u<145> t<Statement> p<146> c<144> l<25:7> el<25:54>
+n<> u<146> t<Statement_or_null> p<163> c<145> s<161> l<25:7> el<25:54>
+n<out> u<147> t<StringConst> p<148> l<26:14> el<26:17>
+n<> u<148> t<Ps_or_hierarchical_identifier> p<151> c<147> s<150> l<26:14> el<26:17>
+n<> u<149> t<Bit_select> p<150> l<26:18> el<26:18>
+n<> u<150> t<Select> p<151> c<149> l<26:18> el<26:18>
+n<> u<151> t<Variable_lvalue> p<156> c<148> s<155> l<26:14> el<26:17>
+n<> u<152> t<Number_1Tickb0> p<153> l<26:20> el<26:24>
+n<> u<153> t<Primary_literal> p<154> c<152> l<26:20> el<26:24>
+n<> u<154> t<Primary> p<155> c<153> l<26:20> el<26:24>
+n<> u<155> t<Expression> p<156> c<154> l<26:20> el<26:24>
+n<> u<156> t<Variable_assignment> p<158> c<151> l<26:14> el<26:24>
+n<> u<157> t<ASSIGN> p<158> s<156> l<26:7> el<26:13>
+n<> u<158> t<Procedural_continuous_assignment> p<159> c<157> l<26:7> el<26:24>
+n<> u<159> t<Statement_item> p<160> c<158> l<26:7> el<26:25>
+n<> u<160> t<Statement> p<161> c<159> l<26:7> el<26:25>
+n<> u<161> t<Statement_or_null> p<163> c<160> s<162> l<26:7> el<26:25>
+n<> u<162> t<END> p<163> l<27:3> el<27:6>
+n<> u<163> t<Seq_block> p<164> c<134> l<24:26> el<27:6>
+n<> u<164> t<Statement_item> p<165> c<163> l<24:26> el<27:6>
+n<> u<165> t<Statement> p<166> c<164> l<24:26> el<27:6>
+n<> u<166> t<Statement_or_null> p<167> c<165> l<24:26> el<27:6>
+n<> u<167> t<Conditional_statement> p<168> c<133> l<24:3> el<27:6>
+n<> u<168> t<Statement_item> p<169> c<167> l<24:3> el<27:6>
+n<> u<169> t<Statement> p<170> c<168> l<24:3> el<27:6>
+n<> u<170> t<Statement_or_null> p<172> c<169> s<171> l<24:3> el<27:6>
+n<> u<171> t<END> p<172> l<28:1> el<28:4>
+n<> u<172> t<Seq_block> p<173> c<121> l<18:9> el<28:4>
+n<> u<173> t<Statement_item> p<174> c<172> l<18:9> el<28:4>
+n<> u<174> t<Statement> p<175> c<173> l<18:9> el<28:4>
+n<> u<175> t<Statement_or_null> p<176> c<174> l<18:9> el<28:4>
+n<> u<176> t<Initial_construct> p<177> c<175> l<18:1> el<28:4>
+n<> u<177> t<Module_common_item> p<178> c<176> l<18:1> el<28:4>
+n<> u<178> t<Module_or_generate_item> p<179> c<177> l<18:1> el<28:4>
+n<> u<179> t<Non_port_module_item> p<181> c<178> s<180> l<18:1> el<28:4>
+n<> u<180> t<ENDMODULE> p<181> l<30:1> el<30:10>
+n<> u<181> t<Module_declaration> p<182> c<67> l<12:1> el<30:10>
+n<> u<182> t<Description> p<183> c<181> l<12:1> el<30:10>
+n<> u<183> t<Source_text> p<184> c<42> l<3:1> el<30:10>
+n<> u<184> t<Top_level_rule> c<1> l<3:1> el<32:1>
 AST_DEBUG_END
-[SNT:PA0207] ${SURELOG_DIR}/tests/ParamFile/dut.sv:4:28: Syntax error: extraneous input '/' expecting {''b0', ''b1', ''B0', ''B1', ''0', ''1', '1'b0', '1'b1', '1'bx', '1'bX', '1'B0', '1'B1', '1'Bx', '1'BX', Integral_number, Real_number, String, '(', 'virtual', 'type', 'const', 'local', 'super', '{', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'signed', 'unsigned', '$', '+', '-', DOLLAR_UNIT, '!', ''', 'this', DOLLAR_ROOT, 'randomize', 'sample', '&', '|', '~|', '~&', '^~', Escaped_identifier, '~', '^', '~^', Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/tests/ParamFile/dut.sv:4:28: Syntax error: unexpected '/',
    parameter SRAMInitFile = /toto/blah;
                             ^--.
 [  FATAL] : 0

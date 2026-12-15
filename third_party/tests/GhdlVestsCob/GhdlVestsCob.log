@@ -522,12 +522,9 @@ Processing: -cd vhdl-93/ashenden/compliant -parse -nocache -nobuiltin -nonote -n
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd vhdl-93/ashenden/compliant -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ../../../../GhdlVests/vhdl-93/ashenden/compliant/ch_11_fg_11_06.vhd ../../../../GhdlVests/vhdl-93/ashenden/compliant/ch_16_fg_16_02.vhd ../../../../GhdlVests/vhdl-93/ashenden/compliant/ch_13_fg_13_03.vhd ../../../../GhdlVests/vhdl-93/ashenden/compliant/ch_18_fg_18_09.vhd ../../../../GhdlVests/vhdl-93/ashenden/compliant/ch_11_fg_11_05.vhd ../../../../GhdlVests/vhdl-93/ashenden/compliant/ch_13_fg_13_02.vhd ../../../../GhdlVests/vhdl-93/ashenden/compliant/bv_arithmetic.vhd ../../../../GhdlVests/vhdl-93/ashenden/compliant/bv_arithmetic_body.vhd ch_13_fg_13_17.cob.vhd -l ch_13_fg_13_17.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/compliant/ch_18_fg_18_09.vhd:113:31: Syntax error: extraneous input 'process' expecting {KW_PROCEDURE, KW_FUNCTION, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, STRING_LITERAL, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/compliant/ch_18_fg_18_09.vhd:115:25: Syntax error: extraneous input 'end' expecting {KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_BEGIN, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_TYPE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/compliant/ch_18_fg_18_09.vhd:115:29: Syntax error: extraneous input 'architecture' expecting {KW_PROCEDURE, KW_FUNCTION, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, STRING_LITERAL, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/compliant/ch_18_fg_18_09.vhd:116: Syntax error: extraneous input '<EOF>' expecting {KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_BEGIN, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_TYPE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/ashenden/compliant/ch_18_fg_18_09.vhd:113:31: Syntax error: unexpected 'process'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4285,56 +4282,52 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1275.cob.vhd -l tc1275.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1275.cob.vhd:46:7: Syntax error: no viable alternative at input 'S1>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1275.cob.vhd:46:7: Syntax error: unexpected '>'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1276.cob.vhd -l tc1276.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1276.cob.vhd:46:7: Syntax error: no viable alternative at input 'S1and'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1276.cob.vhd:46:7: Syntax error: unexpected 'and'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1277.cob.vhd -l tc1277.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1277.cob.vhd:44:6: Syntax error: no viable alternative at input 'S1**'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1277.cob.vhd:44:6: Syntax error: unexpected '**'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1278.cob.vhd -l tc1278.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1278.cob.vhd:44:4: Syntax error: extraneous input 'abs' expecting {KW_BLOCK, KW_NEXT, KW_LOOP, KW_REPORT, KW_END, KW_EXIT, KW_RETURN, KW_WITH, KW_WAIT, KW_WHILE, KW_ASSERT, KW_FOR, KW_IF, KW_CASE, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1278.cob.vhd:44:4: Syntax error: unexpected 'abs'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1279.cob.vhd -l tc1279.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1279.cob.vhd:44:4: Syntax error: mismatched input '5.2E1' expecting {KW_BLOCK, KW_NEXT, KW_LOOP, KW_REPORT, KW_END, KW_EXIT, KW_RETURN, KW_WITH, KW_WAIT, KW_WHILE, KW_ASSERT, KW_FOR, KW_IF, KW_CASE, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1279.cob.vhd:48:4: Syntax error: extraneous input 'wait' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1279.cob.vhd:49:6: Syntax error: extraneous input 'PROCESS' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1279.cob.vhd:51: Syntax error: extraneous input 'END' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1279.cob.vhd:44:4: Syntax error: unexpected '5.2E1'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1280.cob.vhd -l tc1280.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1280.cob.vhd:45:8: Syntax error: no viable alternative at input 'TWO-'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1280.cob.vhd:45:8: Syntax error: unexpected '-'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1281.cob.vhd -l tc1281.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1281.cob.vhd:42:2: Syntax error: extraneous input 'Function' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1281.cob.vhd:42:17: Syntax error: no viable alternative at input 'FUN_1return'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1281.cob.vhd:46:2: Syntax error: extraneous input 'TESTING' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1281.cob.vhd:42:2: Syntax error: unexpected 'Function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1281.cob.vhd:46:2: Syntax error: unexpected 'TESTING'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4345,14 +4338,14 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1283.cob.vhd -l tc1283.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1283.cob.vhd:45:11: Syntax error: no viable alternative at input 'INIT_1'('.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1283.cob.vhd:45:11: Syntax error: unexpected '('.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1284.cob.vhd -l tc1284.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1284.cob.vhd:46:79: Syntax error: mismatched input 'IN' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1284.cob.vhd:46:79: Syntax error: unexpected 'IN'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4383,47 +4376,46 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1652.cob.vhd -l tc1652.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1652.cob.vhd:45:4: Syntax error: extraneous input ';' expecting {KW_BLOCK, KW_NEXT, KW_LOOP, KW_REPORT, KW_END, KW_EXIT, KW_RETURN, KW_WITH, KW_WAIT, KW_WHILE, KW_ASSERT, KW_FOR, KW_IF, KW_CASE, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1652.cob.vhd:45:4: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1683.cob.vhd -l tc1683.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1683.cob.vhd:42:10: Syntax error: no viable alternative at input 'TESTINGPROCESS'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1683.cob.vhd:42:10: Syntax error: unexpected 'PROCESS'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1683.cob.vhd:49:14: Syntax error: unexpected 'PROCESS'.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1685.cob.vhd -l tc1685.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1685.cob.vhd:46:6: Syntax error: mismatched input ';' expecting {KW_PROCESS, KW_POSTPONED}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1685.cob.vhd:46:6: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1686.cob.vhd -l tc1686.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1686.cob.vhd:49:4: Syntax error: missing ';' at 'TESTING'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1686.cob.vhd:49:4: Syntax error: unexpected 'TESTING'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ../../../../../GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2997.vhd ../../../../../GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2925.vhd ../../../../../GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2992.vhd ../../../../../GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc790.vhd tc1689.cob.vhd -l tc1689.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2997.vhd:32:2: Syntax error: no viable alternative at input 'packagec02s05b00x00p02n01i02997pkgisentity'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2997.vhd:36:2: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2925.vhd:37:4: Syntax error: mismatched input 'architecture' expecting {KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_BEGIN, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_TYPE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2925.vhd:43:4: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2992.vhd:32:2: Syntax error: no viable alternative at input 'packagec02s05b00x00p02n01i02992pkgisarchitecture'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2992.vhd:40:2: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc790.vhd:32:2: Syntax error: mismatched input 'architecture' expecting {KW_DEFAULT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_GENERIC, KW_USE, KW_SHARED, KW_SIGNAL, KW_BEGIN, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_PROPERTY, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_END, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_SEQUENCE, KW_TYPE, KW_PORT}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc790.vhd:35:2: Syntax error: extraneous input 'END' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1689.cob.vhd:45:4: Syntax error: mismatched input 'for' expecting {KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_BEGIN, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_IS, KW_TYPE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1689.cob.vhd:45:21: Syntax error: extraneous input 'entity' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1689.cob.vhd:46:4: Syntax error: mismatched input 'port' expecting {';', ','}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2997.vhd:32:2: Syntax error: unexpected 'entity'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2997.vhd:36:2: Syntax error: unexpected 'end'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2925.vhd:37:4: Syntax error: unexpected 'architecture'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2925.vhd:43:4: Syntax error: unexpected 'end'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2992.vhd:32:2: Syntax error: unexpected 'architecture'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc2992.vhd:38:8: Syntax error: unexpected 'process'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVests/vhdl-93/billowitch/non_compliant/analyzer_failure/tc790.vhd:32:2: Syntax error: unexpected 'architecture'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1689.cob.vhd:45:4: Syntax error: unexpected 'for'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1689.cob.vhd:52:6: Syntax error: unexpected 'PROCESS'.
 [  FATAL] : 0
-[ SYNTAX] : 11
+[ SYNTAX] : 9
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4434,7 +4426,7 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1702.cob.vhd -l tc1702.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1702.cob.vhd:51:27: Syntax error: mismatched input 'when' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1702.cob.vhd:51:27: Syntax error: unexpected 'when'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4453,28 +4445,28 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1722.cob.vhd -l tc1722.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1722.cob.vhd:44:9: Syntax error: no viable alternative at input 'k<=;'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1722.cob.vhd:44:9: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1730.cob.vhd -l tc1730.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1730.cob.vhd:49:8: Syntax error: no viable alternative at input 'PROCP1'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1730.cob.vhd:49:8: Syntax error: unexpected 'P1'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1742.cob.vhd -l tc1742.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1742.cob.vhd:42:21: Syntax error: extraneous input 'guarded' expecting {KW_ABS, KW_XNOR, KW_UNAFFECTED, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1742.cob.vhd:42:21: Syntax error: unexpected 'guarded'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1743.cob.vhd -l tc1743.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1743.cob.vhd:44:23: Syntax error: extraneous input 'guarded' expecting {KW_ABS, KW_XNOR, KW_UNAFFECTED, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1743.cob.vhd:44:23: Syntax error: unexpected 'guarded'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4517,7 +4509,7 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1758.cob.vhd -l tc1758.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1758.cob.vhd:44:15: Syntax error: no viable alternative at input 'elsetransport'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1758.cob.vhd:44:15: Syntax error: unexpected 'transport'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4536,21 +4528,21 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1764.cob.vhd -l tc1764.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1764.cob.vhd:46:4: Syntax error: missing KW_SELECT at 'TS'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1764.cob.vhd:46:4: Syntax error: unexpected 'TS'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1765.cob.vhd -l tc1765.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1765.cob.vhd:47:4: Syntax error: extraneous input 'transport' expecting {KW_ABS, KW_XNOR, KW_UNAFFECTED, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1765.cob.vhd:47:4: Syntax error: unexpected 'transport'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1767.cob.vhd -l tc1767.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1767.cob.vhd:49:4: Syntax error: mismatched input '2' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1767.cob.vhd:49:4: Syntax error: unexpected '2'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4575,7 +4567,7 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1772.cob.vhd -l tc1772.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1772.cob.vhd:43:25: Syntax error: mismatched input ',' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1772.cob.vhd:43:25: Syntax error: unexpected ','.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4600,7 +4592,7 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1790.cob.vhd -l tc1790.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1790.cob.vhd:48:11: Syntax error: mismatched input ':' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1790.cob.vhd:48:11: Syntax error: unexpected ':'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4703,26 +4695,23 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1857.cob.vhd -l tc1857.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1857.cob.vhd:59: Syntax error: extraneous input 'END' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<', '\u003F'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1857.cob.vhd:59:32: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1857.cob.vhd:59: Syntax error: unexpected 'END'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1858.cob.vhd -l tc1858.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1858.cob.vhd:65: Syntax error: extraneous input 'END' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<', '\u003F'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1858.cob.vhd:65:32: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1858.cob.vhd:65: Syntax error: unexpected 'END'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -synth -nocache -nobuiltin -nonote -noinfo -elabuhdm tc1859.cob.vhd -l tc1859.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1859.cob.vhd:61: Syntax error: extraneous input 'END' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<', '\u003F'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1859.cob.vhd:61:32: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc1859.cob.vhd:61: Syntax error: unexpected 'END'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4926,12 +4915,11 @@ Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocach
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd vhdl-93/billowitch/non_compliant/analyzer_failure -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tc821.cob.vhd -l tc821.cob.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc821.cob.vhd:43:2: Syntax error: extraneous input 'case' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc821.cob.vhd:43:11: Syntax error: no viable alternative at input 'erris'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc821.cob.vhd:48:6: Syntax error: extraneous input 'case' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc821.cob.vhd:50:2: Syntax error: extraneous input 'TESTING' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc821.cob.vhd:43:2: Syntax error: unexpected 'case'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc821.cob.vhd:48:6: Syntax error: unexpected 'case'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlVestsCob/vhdl-93/billowitch/non_compliant/analyzer_failure/tc821.cob.vhd:50:9: Syntax error: unexpected ':'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -5429,7 +5417,7 @@ Processing: -cd vhdl-93/clifton-labs/compliant/functional/variable -parse -nocac
 [   NOTE] : 0
 Processed 890 tests.
 [  FATAL] : 0
-[ SYNTAX] : 54
+[ SYNTAX] : 42
 [  ERROR] : 7
 [WARNING] : 28
 [   NOTE] : 0

@@ -1,54 +1,21 @@
 [INF:CM0023] Creating log file "${SURELOG_DIR}/build/regression/ElabSysTaskKeyword/slpp_all/surelog.log".
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_item.sv:4:3: Syntax error: mismatched input 'void' expecting Simple_identifier,
+[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_item.sv:4:3: Syntax error: unexpected 'void',
   $void();
    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_item.sv:4:8: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-  $void();
-        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_item.sv:4:9: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-  $void();
-         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_always.sv:2:15: Syntax error: no viable alternative at input '$void',
+[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_always.sv:2:15: Syntax error: unexpected 'void',
   always @(*) $void();
                ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_always.sv:2:15: Syntax error: mismatched input 'void' expecting Simple_identifier,
-  always @(*) $void();
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_always.sv:2:20: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-  always @(*) $void();
-                    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_always.sv:2:21: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-  always @(*) $void();
-                     ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_initial.sv:2:11: Syntax error: no viable alternative at input '$void',
+[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_initial.sv:2:11: Syntax error: unexpected 'void',
   initial $void;
            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_initial.sv:2:11: Syntax error: mismatched input 'void' expecting Simple_identifier,
-  initial $void;
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_module.sv:2:3: Syntax error: mismatched input 'module' expecting Simple_identifier,
+[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_module.sv:2:3: Syntax error: unexpected 'module',
   $module();
    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_module.sv:2:10: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-  $module();
-          ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_module.sv:2:11: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-  $module();
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/checker_module.sv:3: Syntax error: extraneous input 'endchecker' expecting <EOF>,
-endchecker
-^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/program_item.sv:2:3: Syntax error: mismatched input 'void' expecting Simple_identifier,
+[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/program_item.sv:2:3: Syntax error: unexpected 'void',
   $void();
    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/program_item.sv:2:8: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-  $void();
-        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/tests/ElabSysTaskKeyword/program_item.sv:2:9: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-  $void();
-         ^--.
 [  FATAL] : 0
-[ SYNTAX] : 16
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0

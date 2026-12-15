@@ -145,6 +145,8 @@ bool RdParserBase::beginParse(bool retry) {
   for (size_t i = 0; i < n; ++i) {
     antlr4::Token* t = m_tokens->get(i);
     if (t->getChannel() != antlr4::Token::DEFAULT_CHANNEL) continue;
+    if (!m_deleted.empty() && m_deleted.count(t->getTokenIndex()) != 0)
+      continue;
     m_toks.push_back(t);
     m_types.push_back(t->getType());
     if (t->getType() == antlr4::Token::EOF) break;
@@ -158,6 +160,7 @@ bool RdParserBase::beginParse(bool retry) {
   m_tooDeep = false;
   m_matchedEOF = false;
   m_failPos = ~size_t{0};
+  m_consumedEnd = 0;
   m_horizonHits = 0;
   m_buildHits = 0;
   m_checkDepth = 0;
@@ -187,7 +190,8 @@ bool RdParserBase::beginParse(bool retry) {
     m_sh->pred.clear();
     m_sh->predTypes.clear();
   }
-  m_predOn = std::getenv("SURELOG_RDPARSER_NOPREDCACHE") == nullptr;
+  m_predOn =
+      !m_noPredCache && std::getenv("SURELOG_RDPARSER_NOPREDCACHE") == nullptr;
   m_look = 0;
   m_textPreds = 0;
   m_frames.clear();
@@ -235,9 +239,87 @@ void RdParserBase::keepOnlyEof() {
   m_types.erase(m_types.begin(), m_types.end() - 1);
 }
 
+size_t RdParserBase::failurePos() const {
+  if (m_failPos == ~size_t{0}) return ~size_t{0};
+  return std::max(m_failPos, m_consumedEnd);
+}
+
 antlr4::Token* RdParserBase::failureToken() const {
-  if (m_failPos == ~size_t{0} || m_toks.empty()) return nullptr;
-  return tokAt(m_failPos);
+  const size_t pos = failurePos();
+  if (pos == ~size_t{0} || m_toks.empty()) return nullptr;
+  return tokAt(pos);
+}
+
+std::vector<antlr4::Token*> RdParserBase::deletedTokens() const {
+  std::vector<size_t> indices(m_deleted.begin(), m_deleted.end());
+  std::sort(indices.begin(), indices.end());
+  std::vector<antlr4::Token*> tokens;
+  tokens.reserve(indices.size());
+  for (size_t i : indices) tokens.push_back(m_tokens->get(i));
+  return tokens;
+}
+
+bool RdParserBase::recordSyntaxError() {
+  antlr4::Token* t = failureToken();
+  if (t == nullptr) return false;
+  m_syntaxErrors.push_back(t);
+  return true;
+}
+
+void RdParserBase::sortSyntaxErrors() {
+  std::sort(m_syntaxErrors.begin(), m_syntaxErrors.end(),
+            [](antlr4::Token* a, antlr4::Token* b) {
+              return a->getTokenIndex() < b->getTokenIndex();
+            });
+  m_syntaxErrors.erase(
+      std::unique(m_syntaxErrors.begin(), m_syntaxErrors.end()),
+      m_syntaxErrors.end());
+}
+
+bool RdParserBase::cascadeFailure() const {
+  if (m_resumeIndex == ~size_t{0} || failurePos() == ~size_t{0}) return false;
+  // The position of the resume token in this parse's token list.
+  const auto it = std::lower_bound(m_toks.begin(), m_toks.end(), m_resumeIndex,
+                                   [](antlr4::Token* t, size_t index) {
+                                     return t->getTokenIndex() < index;
+                                   });
+  const size_t resume = static_cast<size_t>(it - m_toks.begin());
+  const size_t f = failurePos();
+  if (f < resume || f - resume >= kCascadeTokens) return false;
+  return !m_resumeClean || f == resume;
+}
+
+bool RdParserBase::deleteAroundFailure(bool cascade) {
+  if (failurePos() == ~size_t{0} || m_toks.empty()) return false;
+  const size_t eof = m_toks.size() - 1;  // the EOF token
+  const size_t f = std::min(failurePos(), eof);
+  auto in = [this](const std::vector<size_t>& types, size_t pos) {
+    return std::find(types.begin(), types.end(), m_types[pos]) != types.end();
+  };
+  auto boundary = [&](size_t pos) {
+    return in(m_stmtEnds, pos) || in(m_blockKeywords, pos);
+  };
+  size_t from = f;
+  size_t to = f;
+  if (cascade) {
+    while (to != eof && !in(m_stmtEnds, to)) ++to;
+    if (to != eof) ++to;
+  } else {
+    while (from > 0 && !boundary(from - 1)) --from;
+    if (f != eof && !in(m_blockKeywords, f)) {
+      while (to != eof && !boundary(to)) ++to;
+      if (to != eof && in(m_stmtEnds, to)) ++to;
+    }
+  }
+  if (to == from) {
+    if (f == eof) return false;
+    to = f + 1;
+  }
+  for (size_t i = from; i < to; ++i)
+    m_deleted.insert(m_toks[i]->getTokenIndex());
+  m_resumeIndex = m_toks[to]->getTokenIndex();
+  m_resumeClean = to > from && in(m_stmtEnds, to - 1);
+  return true;
 }
 
 uint32_t RdParserBase::internDynSet(const uint64_t* words) {
@@ -290,6 +372,7 @@ bool RdParserBase::match(size_t type, antlr4::ParserRuleContext* ctx) {
     if (m_build) m_matchedEOF = true;
   } else {
     ++m_pos;
+    if (m_pos > m_consumedEnd) m_consumedEnd = m_pos;
   }
   return true;
 }

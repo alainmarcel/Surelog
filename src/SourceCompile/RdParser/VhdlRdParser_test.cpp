@@ -27,6 +27,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include "Surelog/SourceCompile/RdParser/RdTreeCompare.h"
 
@@ -85,6 +86,32 @@ TEST(VhdlRdParserTest, EntityArchitecture) {
                        "  q <= std_logic_vector(r);\n"
                        "end architecture;\n"),
       "");
+}
+
+TEST(VhdlRdParserTest, RecoveryReportsEachErrorWhereItIs) {
+  Lexed lexed(
+      "entity e is\n"
+      "  port (a : in bit; y : out bit);\n"
+      "end entity;\n"
+      "architecture rtl of e is\n"
+      "  signal s : bit\n"  // no ';'
+      "begin\n"
+      "  y <= a and ;\n"  // no operand
+      "end architecture;\n");
+  rd::VhdlRdParser rdParser(&lexed.tokens);
+  rdParser.setRecoveryTokens(
+      {VhdlParser::SEMI},
+      {VhdlParser::KW_BEGIN, VhdlParser::KW_END, VhdlParser::KW_IS});
+  antlr4::tree::ParseTree* tree = rdParser.parseRecovering();
+  std::vector<std::string> errors;
+  for (antlr4::Token* t : rdParser.syntaxErrors()) {
+    errors.push_back(std::to_string(t->getLine()) + ":" +
+                     std::to_string(t->getCharPositionInLine()) + " '" +
+                     t->getText() + "'");
+  }
+  EXPECT_EQ(errors, (std::vector<std::string>{"6:0 'begin'", "7:13 ';'"}));
+  ASSERT_NE(tree, nullptr);
+  EXPECT_NE(tree->getText().find("entitye"), std::string::npos);
 }
 
 TEST(VhdlRdParserTest, PackagesAndSubprograms) {

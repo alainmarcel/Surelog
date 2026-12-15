@@ -975,7 +975,11 @@ class Gen:
               '      }',
               '    }',
               '    nc = kept;',
-              '    if (kept == 0) return 0;',
+              '    // Every candidate starts with `la`: the input fails at la2.',
+              '    if (kept == 0) {',
+              '      failAt(m_pos + 1);',
+              '      return 0;',
+              '    }',
               '    if (kept == 1) return last;',
               '  }']
     return lines
@@ -1110,6 +1114,11 @@ class Gen:
     h.append('  // The tree of an empty input, over the EOF token of the stream: what')
     h.append('  // stands for the file when tooDeep() stopped the parse.')
     h.append(f'  {P}::{ctx_class(self.start)}* parseEmpty();')
+    h.append('  // Parses with error recovery: at each syntax error, the failing')
+    h.append('  // statement is deleted (setRecoveryTokens()) and the input parsed')
+    h.append('  // again.  The failure tokens are in syntaxErrors(); nullptr when no')
+    h.append('  // deletion makes the input valid, or it is too deep.')
+    h.append(f'  {P}::{ctx_class(self.start)}* parseRecovering();')
     h.append('')
     h.append(' private:')
     h.append(f'  using AltFn = bool ({C}::*)(antlr4::ParserRuleContext*);')
@@ -1226,6 +1235,32 @@ class Gen:
     s.append('    ++m_retries;')
     s.append('  }')
     s.append('  return nullptr;')
+    s.append('}')
+    s.append('')
+    s.append(f'{P}::{ctx_class(self.start)}* {C}::parseRecovering() {{')
+    s.append('  m_syntaxErrors.clear();')
+    s.append('  m_deleted.clear();')
+    s.append('  m_resumeIndex = ~size_t{0};')
+    s.append('  m_noPredCache = false;')
+    s.append(f'  {P}::{ctx_class(self.start)}* tree = parse();')
+    s.append('  if (tree != nullptr || m_tooDeep) return tree;')
+    s.append('  // Invalid: the failure points are taken from parses without the')
+    s.append('  // prediction cache (see m_noPredCache), the first one included.')
+    s.append('  m_noPredCache = true;')
+    s.append('  // Every round deletes at least one token; past 100 errors the')
+    s.append('  // input is not worth recovering.')
+    s.append('  for (int round = 0; round < 100; ++round) {')
+    s.append('    tree = parse();')
+    s.append('    if (tree != nullptr || m_tooDeep) break;')
+    s.append('    // A cascade (debris of the previous error) is not reported.')
+    s.append('    const bool cascade = cascadeFailure();')
+    s.append('    if (failureToken() == nullptr) break;')
+    s.append('    if (!cascade) recordSyntaxError();')
+    s.append('    if (!deleteAroundFailure(cascade)) break;')
+    s.append('  }')
+    s.append('  m_noPredCache = false;')
+    s.append('  sortSyntaxErrors();')
+    s.append('  return tree;')
     s.append('}')
     s.append('')
     s.append(f'{P}::{ctx_class(self.start)}* {C}::parseEmpty() {{')

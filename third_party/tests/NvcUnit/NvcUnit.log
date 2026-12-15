@@ -2568,10 +2568,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm aggre
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm aggregate2.vhd -l aggregate2.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/aggregate2.vhd:11:14: Syntax error: no viable alternative at input 'data[word=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/aggregate2.vhd:12:2: Syntax error: extraneous input ')' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/aggregate2.vhd:11:14: Syntax error: unexpected '=>'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -2648,21 +2647,19 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm based
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm basic_identifier.vhd -l basic_identifier.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:1:9: Syntax error: extraneous input '_' expecting KW_IS.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:2:8: Syntax error: mismatched input '_' expecting KW_IS.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:2:25: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:3:7: Syntax error: extraneous input '_' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:8:15: Syntax error: extraneous input '_' expecting KW_OF.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:12:14: Syntax error: mismatched input '_' expecting KW_OF.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:14:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:1:9: Syntax error: unexpected '_'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:2:8: Syntax error: unexpected '_'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:3:7: Syntax error: unexpected '_'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:8:15: Syntax error: unexpected '_'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/basic_identifier.vhd:12:14: Syntax error: unexpected '_'.
 [  FATAL] : 0
-[ SYNTAX] : 7
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bitstring.vhd -l bitstring.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/bitstring.vhd:27:31: Syntax error: extraneous input '"1\2"' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/bitstring.vhd:29:32: Syntax error: mismatched input '"' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/bitstring.vhd:27:31: Syntax error: unexpected '"1\2"'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/bitstring.vhd:29:32: Syntax error: unexpected '"'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -2695,7 +2692,7 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm conca
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm cond1.vhd -l cond1.vhd.log
 [WRN:PA0216] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/cond1.vhd:10:4: `warning directive: this is a warning.
 [ERR:PA0217] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/cond1.vhd:17:4: `error directive: Should not be here.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/cond1.vhd:38: Syntax error: no viable alternative at input 'packagecond2is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/cond1.vhd:38: Syntax error: unexpected end of file.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 1
@@ -2738,16 +2735,17 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm enum.
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error.vhd -l error.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error.vhd:7:8: Syntax error: no viable alternative at input 'badsyntax'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error.vhd:11:9: Syntax error: no viable alternative at input 'somemore'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error.vhd:17:7: Syntax error: mismatched input ';' expecting {KW_PROCESS, KW_POSTPONED}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error.vhd:7:8: Syntax error: unexpected 'syntax'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error.vhd:11:9: Syntax error: unexpected 'more'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error.vhd:17:7: Syntax error: unexpected ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error.vhd:25:12: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 4
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error10.vhd -l error10.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error10.vhd:6:11: Syntax error: missing {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER} at 'in'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error10.vhd:6:11: Syntax error: unexpected 'in'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -2773,11 +2771,13 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error2.vhd -l error2.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:22:38: Syntax error: no viable alternative at input 'blahblah'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:24:8: Syntax error: mismatched input 'procedure' expecting KW_LOOP.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:47:32: Syntax error: mismatched input '1' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:22:38: Syntax error: unexpected 'blah'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:35:19: Syntax error: unexpected 'return'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:40:20: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:49:20: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error2.vhd:56:20: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -2803,14 +2803,14 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error6.vhd -l error6.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error6.vhd:15: Syntax error: extraneous input '<EOF>' expecting {KW_COMPONENT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_SIGNAL, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_END, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_TYPE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error6.vhd:15: Syntax error: unexpected end of file.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error7.vhd -l error7.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error7.vhd:18: Syntax error: mismatched input '<EOF>' expecting {KW_CONTEXT, KW_ENTITY, KW_VUNIT, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/error7.vhd:18: Syntax error: unexpected end of file.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -2835,14 +2835,14 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm expli
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm expr.vhd -l expr.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/expr.vhd:38:16: Syntax error: no viable alternative at input 'x:=y**-'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/expr.vhd:38:16: Syntax error: unexpected '-'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm extended.vhd -l extended.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/extended.vhd:12:12: Syntax error: mismatched input '\' expecting ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/extended.vhd:12:12: Syntax error: unexpected '\'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -2861,39 +2861,27 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm func.
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm fuzzing.vhd -l fuzzing.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/fuzzing.vhd:10:28: Syntax error: mismatched input '#' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/fuzzing.vhd:16:7: Syntax error: missing KW_FUNCTION at 'bad1'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/fuzzing.vhd:16:12: Syntax error: mismatched input 'is' expecting {KW_GENERIC, KW_RETURN, KW_PARAMETER, '('}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/fuzzing.vhd:25:52: Syntax error: mismatched input ')' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_OTHERS, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/fuzzing.vhd:10:28: Syntax error: unexpected '#'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/fuzzing.vhd:16:7: Syntax error: unexpected 'bad1'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/fuzzing.vhd:25:52: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue222.vhd generate.vhd -l generate.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:13: Syntax error: extraneous input 'entity' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:22: Syntax error: extraneous input 'block' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:24:4: Syntax error: extraneous input 'block' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:25: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:25:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:32:5: Syntax error: no viable alternative at input 'compport'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:32:25: Syntax error: mismatched input ';' expecting '<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:37: Syntax error: extraneous input 'if' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:37:8: Syntax error: no viable alternative at input 'truegenerate'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:39:4: Syntax error: extraneous input 'generate' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:40: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:40:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:58: Syntax error: extraneous input 'for' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:60:4: Syntax error: extraneous input 'generate' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:61: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:61:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:13: Syntax error: unexpected 'entity'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:22: Syntax error: unexpected 'block'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:32:5: Syntax error: unexpected 'port'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:37: Syntax error: unexpected 'if'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:58: Syntax error: unexpected 'for'.
 [  FATAL] : 0
-[ SYNTAX] : 16
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm names5.vhd extended.vhd gensub.vhd -l gensub.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/extended.vhd:12:12: Syntax error: mismatched input '\' expecting ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/extended.vhd:12:12: Syntax error: unexpected '\'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -2957,13 +2945,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ir104
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue1038.vhd -l issue1038.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:26:45: Syntax error: no viable alternative at input 'FUNCTIONfunc1(ia:integer_array:=(1,2,3,next'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:28:4: Syntax error: extraneous input 'RETURN' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:29:6: Syntax error: extraneous input 'FUNCTION' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:30: Syntax error: extraneous input 'BEGIN' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:31:21: Syntax error: mismatched input ';' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:26:45: Syntax error: unexpected 'next'.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3039,7 +3023,7 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue1202.vhd -l issue1202.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1202.vhd:7:23: Syntax error: missing KW_NEW at 'work'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1202.vhd:7:23: Syntax error: unexpected 'work'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3113,10 +3097,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue1607.vhd -l issue1607.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1607.vhd:15:40: Syntax error: mismatched input 'when' expecting {')', ','}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1607.vhd:16:42: Syntax error: mismatched input 'when' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1607.vhd:15:40: Syntax error: unexpected 'when'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3145,8 +3128,8 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue1718.vhd -l issue1718.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1718.vhd:4:30: Syntax error: extraneous input '"5"' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1718.vhd:5:30: Syntax error: extraneous input '"5"' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1718.vhd:4:30: Syntax error: unexpected '"5"'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1718.vhd:5:30: Syntax error: unexpected '"5"'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -3159,29 +3142,18 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue222.vhd -l issue222.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:13: Syntax error: extraneous input 'entity' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:22: Syntax error: extraneous input 'block' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:24:4: Syntax error: extraneous input 'block' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:25: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:25:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:32:5: Syntax error: no viable alternative at input 'compport'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:32:25: Syntax error: mismatched input ';' expecting '<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:37: Syntax error: extraneous input 'if' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:37:8: Syntax error: no viable alternative at input 'truegenerate'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:39:4: Syntax error: extraneous input 'generate' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:40: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:40:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:58: Syntax error: extraneous input 'for' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:60:4: Syntax error: extraneous input 'generate' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:61: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:61:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:13: Syntax error: unexpected 'entity'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:22: Syntax error: unexpected 'block'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:32:5: Syntax error: unexpected 'port'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:37: Syntax error: unexpected 'if'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue222.vhd:58: Syntax error: unexpected 'for'.
 [  FATAL] : 0
-[ SYNTAX] : 16
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue360.vhd -l issue360.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue360.vhd:8:5: Syntax error: mismatched input ';' expecting {KW_PROCESS, KW_POSTPONED}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue360.vhd:8:5: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3200,10 +3172,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue388.vhd -l issue388.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue388.vhd:11:29: Syntax error: no viable alternative at input 'input(7downto0=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue388.vhd:12:37: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue388.vhd:11:29: Syntax error: unexpected '=>'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3282,13 +3253,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue1038.vhd issue569.vhd -l issue569.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:26:45: Syntax error: no viable alternative at input 'FUNCTIONfunc1(ia:integer_array:=(1,2,3,next'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:28:4: Syntax error: extraneous input 'RETURN' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:29:6: Syntax error: extraneous input 'FUNCTION' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:30: Syntax error: extraneous input 'BEGIN' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:31:21: Syntax error: mismatched input ';' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1038.vhd:26:45: Syntax error: unexpected 'next'.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3494,14 +3461,10 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue942.vhd -l issue942.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:9:4: Syntax error: no viable alternative at input 'proceduretest_func()'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:11:8: Syntax error: mismatched input 'procedure' expecting {KW_PROCESS, KW_POSTPONED}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:12:2: Syntax error: extraneous input 'begin' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:14:6: Syntax error: extraneous input 'process' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:16: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:16:20: Syntax error: mismatched input ';' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:9:4: Syntax error: unexpected ')'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue942.vhd:14:6: Syntax error: unexpected 'process'.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3530,20 +3493,20 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm issue
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm lcs2016_i03.vhd -l lcs2016_i03.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:20:32: Syntax error: no viable alternative at input 'f1[returninteger]=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:27:38: Syntax error: no viable alternative at input 'x[returninteger]=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:33:42: Syntax error: no viable alternative at input 'f1[returnboolean]=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:39:41: Syntax error: no viable alternative at input 'g[returninteger]=>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:20:32: Syntax error: unexpected '=>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:27:38: Syntax error: unexpected '=>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:33:42: Syntax error: unexpected '=>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/lcs2016_i03.vhd:39:41: Syntax error: unexpected '=>'.
 [  FATAL] : 0
 [ SYNTAX] : 4
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm literal.vhd -l literal.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:39:28: Syntax error: mismatched input '_' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:40:28: Syntax error: mismatched input '_' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:41:31: Syntax error: mismatched input '_' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:42:29: Syntax error: mismatched input '#' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:39:28: Syntax error: unexpected '_'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:40:28: Syntax error: unexpected '_'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:41:31: Syntax error: unexpected '_'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/literal.vhd:42:29: Syntax error: unexpected '#'.
 [  FATAL] : 0
 [ SYNTAX] : 4
 [  ERROR] : 0
@@ -3642,18 +3605,14 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm packa
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm pkgindecl.vhd -l pkgindecl.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/pkgindecl.vhd:5:25: Syntax error: no viable alternative at input 'functiontest(packageinner_pkgisend'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/pkgindecl.vhd:6:2: Syntax error: extraneous input ')' expecting {KW_COMPONENT, KW_DEFAULT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_SIGNAL, KW_BEGIN, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_PROPERTY, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_FOR, KW_SEQUENCE, KW_TYPE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/pkgindecl.vhd:7:6: Syntax error: extraneous input 'function' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/pkgindecl.vhd:8: Syntax error: extraneous input 'begin' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/pkgindecl.vhd:9:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/pkgindecl.vhd:5:25: Syntax error: unexpected 'end'.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm procedure.vhd -l procedure.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/procedure.vhd:34:9: Syntax error: no viable alternative at input 'pureprocedure'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/procedure.vhd:34:9: Syntax error: unexpected 'procedure'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3666,7 +3625,7 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm proce
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm protect1.vhd -l protect1.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/protect1.vhd:8: Syntax error: mismatched input 'WDaeD6HpPZKvUqmB7Ivy5Ui' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/protect1.vhd:8: Syntax error: unexpected 'WDaeD6HpPZKvUqmB7Ivy5Ui'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3685,10 +3644,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm prote
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm protected3.vhd -l protected3.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/protected3.vhd:14:4: Syntax error: mismatched input 'package' expecting KW_PROTECTED.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/protected3.vhd:15: Syntax error: extraneous input '<EOF>' expecting {KW_COMPONENT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_SIGNAL, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_END, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_TYPE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/protected3.vhd:14:4: Syntax error: unexpected 'package'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3699,7 +3657,7 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm qual.
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm range1.vhd -l range1.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/range1.vhd:21:19: Syntax error: mismatched input 'loop' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/range1.vhd:21:19: Syntax error: unexpected 'loop'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3718,10 +3676,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm slow1
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm alias6.vhd issue1607.vhd spec.vhd -l spec.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1607.vhd:15:40: Syntax error: mismatched input 'when' expecting {')', ','}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1607.vhd:16:42: Syntax error: mismatched input 'when' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/issue1607.vhd:15:40: Syntax error: unexpected 'when'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3797,9 +3754,9 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm alias
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm vests3.vhd -l vests3.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vests3.vhd:38:45: Syntax error: extraneous input '"' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vests3.vhd:38:54: Syntax error: token recognition error at: '%;\n'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vests3.vhd:39:2: Syntax error: missing ';' at 'BEGIN'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vests3.vhd:38:45: Syntax error: unexpected '"'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/vests3.vhd:44:6: Syntax error: unexpected 'PROCESS'.
 [  FATAL] : 0
 [ SYNTAX] : 3
 [  ERROR] : 0
@@ -3896,7 +3853,7 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm visib
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm visibility4.vhd -l visibility4.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/visibility4.vhd:18:8: Syntax error: mismatched input '*' expecting {KW_ALL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/visibility4.vhd:18:8: Syntax error: unexpected '*'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3915,7 +3872,7 @@ Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm visib
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd parse -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm visibility4.vhd visibility7.vhd -l visibility7.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/visibility4.vhd:18:8: Syntax error: mismatched input '*' expecting {KW_ALL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/parse/visibility4.vhd:18:8: Syntax error: unexpected '*'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4072,7 +4029,7 @@ Processing: -cd perf -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm vital.
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm access.vhd -l access.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/access.vhd:38:17: Syntax error: no viable alternative at input 'v:=new5'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/access.vhd:38:17: Syntax error: unexpected '5'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4092,7 +4049,7 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm agg2008
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm alias.vhd -l alias.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/alias.vhd:68:29: Syntax error: extraneous input 'blah' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/alias.vhd:68:29: Syntax error: unexpected 'blah'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4234,28 +4191,24 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm entity.
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error1.vhd -l error1.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error1.vhd:25:23: Syntax error: mismatched input ';' expecting {')', ','}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error1.vhd:26:26: Syntax error: no viable alternative at input 'x(3downto1)=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error1.vhd:26:24: Syntax error: extraneous input ')' expecting '=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error1.vhd:28:20: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error1.vhd:25:23: Syntax error: unexpected ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error1.vhd:26:26: Syntax error: unexpected '=>'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error2.vhd -l error2.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error2.vhd:2:50: Syntax error: mismatched input ')' expecting '=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error2.vhd:2:51: Syntax error: mismatched input ';' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error2.vhd:2:50: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm error3.vhd -l error3.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error3.vhd:7:15: Syntax error: mismatched input '0' expecting {KW_FILE, KW_RANGE, KW_RECORD, KW_NEW, KW_PROTECTED, KW_ARRAY, KW_ACCESS, '('}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error3.vhd:8:15: Syntax error: mismatched input '7' expecting {KW_FILE, KW_RANGE, KW_RECORD, KW_NEW, KW_PROTECTED, KW_ARRAY, KW_ACCESS, '('}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/error3.vhd:7:15: Syntax error: unexpected '0'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4288,13 +4241,22 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm foreign
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm generics.vhd issue53.vhd func.vhd -l func.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:116:24: Syntax error: mismatched input '=>' expecting {')', ','}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:134:31: Syntax error: extraneous input 'inout' expecting {KW_IN, KW_TYPE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: mismatched input 'is' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: extraneous input 'function' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:34: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:116:24: Syntax error: unexpected '=>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:134:31: Syntax error: unexpected 'inout'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:135:16: Syntax error: unexpected 'map'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:36:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:39:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:115:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:116:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:117:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:118:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:177:40: Syntax error: unexpected ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:181:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:182:10: Syntax error: unexpected ':='.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 14
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4308,13 +4270,22 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm generat
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm func.vhd issue53.vhd generics.vhd -l generics.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: mismatched input 'is' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: extraneous input 'function' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:34: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:116:24: Syntax error: mismatched input '=>' expecting {')', ','}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:134:31: Syntax error: extraneous input 'inout' expecting {KW_IN, KW_TYPE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:36:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:39:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:115:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:116:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:117:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:118:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:177:40: Syntax error: unexpected ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:181:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:182:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:116:24: Syntax error: unexpected '=>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:134:31: Syntax error: unexpected 'inout'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:135:16: Syntax error: unexpected 'map'.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 14
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4325,11 +4296,19 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm generic
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm func.vhd genpack.vhd -l genpack.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: mismatched input 'is' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: extraneous input 'function' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:34: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:36:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:39:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:115:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:116:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:117:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:118:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:177:40: Syntax error: unexpected ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:181:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:182:10: Syntax error: unexpected ':='.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 11
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4414,8 +4393,8 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm integer
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm interfaces.vhd -l interfaces.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/interfaces.vhd:44:33: Syntax error: extraneous input 'inout' expecting {KW_IN, KW_TYPE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/interfaces.vhd:45:34: Syntax error: extraneous input 'out' expecting {KW_IN, KW_TYPE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/interfaces.vhd:44:33: Syntax error: unexpected 'inout'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/interfaces.vhd:45:34: Syntax error: unexpected 'out'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -5028,8 +5007,8 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm lcs2016
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm lcs2016_49.vhd -l lcs2016_49.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/lcs2016_49.vhd:17:43: Syntax error: no viable alternative at input 'func1genericmap(integer)parameter'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/lcs2016_49.vhd:19:36: Syntax error: no viable alternative at input 'proc1genericmap(integer)parameter'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/lcs2016_49.vhd:17:43: Syntax error: unexpected 'parameter'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/lcs2016_49.vhd:19:36: Syntax error: unexpected 'parameter'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -5154,25 +5133,29 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm physica
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm generics.vhd scope.vhd func.vhd issue53.vhd ports.vhd -l ports.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:116:24: Syntax error: mismatched input '=>' expecting {')', ','}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:134:31: Syntax error: extraneous input 'inout' expecting {KW_IN, KW_TYPE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: mismatched input 'is' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: extraneous input 'function' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:34: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:116:24: Syntax error: unexpected '=>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:134:31: Syntax error: unexpected 'inout'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/generics.vhd:135:16: Syntax error: unexpected 'map'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:29:32: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:32:8: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:36:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:39:8: Syntax error: unexpected 'body'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:115:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:116:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:117:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:118:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:177:40: Syntax error: unexpected ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:181:10: Syntax error: unexpected ':='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/func.vhd:182:10: Syntax error: unexpected ':='.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 14
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm procedure.vhd -l procedure.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/procedure.vhd:6:4: Syntax error: mismatched input 'begin' expecting KW_NEW.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/procedure.vhd:8:8: Syntax error: extraneous input 'procedure' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/procedure.vhd:10: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/procedure.vhd:98:33: Syntax error: no viable alternative at input 'proceduretest3(constantx:inout'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/procedure.vhd:98:33: Syntax error: extraneous input 'inout' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/procedure.vhd:98:46: Syntax error: extraneous input ')' expecting {';', ':='}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/procedure.vhd:6:4: Syntax error: unexpected 'begin'.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -5216,10 +5199,9 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm record2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm resolution.vhd -l resolution.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/resolution.vhd:17:41: Syntax error: mismatched input ',' expecting ')'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/resolution.vhd:17:51: Syntax error: mismatched input ')' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/resolution.vhd:17:41: Syntax error: unexpected ','.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -5231,10 +5213,13 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm scope.v
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm seq.vhd -l seq.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/seq.vhd:228:19: Syntax error: mismatched input 'range' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/seq.vhd:228:27: Syntax error: mismatched input 'to' expecting KW_LOOP.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/seq.vhd:228:19: Syntax error: unexpected 'range'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/seq.vhd:237:12: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/seq.vhd:251:12: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/seq.vhd:260:12: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/seq.vhd:270:12: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -5314,7 +5299,7 @@ Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm univers
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd sem -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm use.vhd -l use.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/use.vhd:34:13: Syntax error: mismatched input '1' expecting {KW_ALL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/NvcUnit/sem/use.vhd:34:13: Syntax error: unexpected '1'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -5837,7 +5822,7 @@ Processing: -cd simp -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm table.
 [   NOTE] : 0
 Processed 910 tests.
 [  FATAL] : 0
-[ SYNTAX] : 153
+[ SYNTAX] : 138
 [  ERROR] : 125
 [WARNING] : 97
 [   NOTE] : 0

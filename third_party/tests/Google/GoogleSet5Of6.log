@@ -29,26 +29,14 @@ Processing: -cd chapter-5 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -n
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-5 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 5.6--wrong-identifiers.sv -l 5.6--wrong-identifiers.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:17:6: Syntax error: no viable alternative at input 'module identifiers();\n  reg $',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:17:6: Syntax error: unexpected '$',
   reg $dollar;
       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:16:19: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module identifiers();
-                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:16:20: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module identifiers();
-                    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:17:6: Syntax error: extraneous input '$' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-  reg $dollar;
-      ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:18:6: Syntax error: extraneous input '0' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:18:6: Syntax error: unexpected '0',
   reg 0number;
       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6--wrong-identifiers.sv:19: Syntax error: extraneous input 'endmodule' expecting <EOF>,
-endmodule
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -61,25 +49,14 @@ Processing: -cd chapter-5 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -n
 Processing: -cd chapter-5 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 5.6.4--compiler-directives-preprocessor-macro_1.sv -l 5.6.4--compiler-directives-preprocessor-macro_1.sv.log
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18:9: Unknown macro "VAR_1".
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18:18: Unknown macro "VAR_2".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18:8: Syntax error: no viable alternative at input 'module top();\nint a = SURELOG_MACRO_NOT_DEFINED:VAR_1!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18:8: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:VAR_1!!!',
 int a = SURELOG_MACRO_NOT_DEFINED:VAR_1!!!  + SURELOG_MACRO_NOT_DEFINED:VAR_2!!! ;
         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:17:11: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:17:12: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18:8: Syntax error: no viable alternative at input '= SURELOG_MACRO_NOT_DEFINED:VAR_1!!!',
-int a = SURELOG_MACRO_NOT_DEFINED:VAR_1!!!  + SURELOG_MACRO_NOT_DEFINED:VAR_2!!! ;
-        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18:44: Syntax error: mismatched input '+' expecting <EOF>,
-int a = SURELOG_MACRO_NOT_DEFINED:VAR_1!!!  + SURELOG_MACRO_NOT_DEFINED:VAR_2!!! ;
-                                            ^--.
 [ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18: Unknown macro "VAR_1".
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_1.sv:18: Unknown macro "VAR_2".
 [  FATAL] : 0
-[ SYNTAX] : 5
-[  ERROR] : 3
+[ SYNTAX] : 1
+[  ERROR] : 4
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd testbenches -I../../../UVM/1800.2-2020.3.1/src/ ../../../UVM/1800.2-2020.3.1/src//uvm_pkg.sv -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns uvm_agent_active.sv -l uvm_agent_active.sv.log
@@ -131,23 +108,11 @@ Processing: -cd testbenches -I../../../UVM/1800.2-2020.3.1/src/ ../../../UVM/180
 [WARNING] : 18
 [   NOTE] : 0
 Processing: -cd chapter-15 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 15.4--mailbox-blocking.sv -l 15.4--mailbox-blocking.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-blocking.sv:21:1: Syntax error: no viable alternative at input 'module top();\n\nmailbox m;\n\ninitial begin\n\tm = new();\n\tstring',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-blocking.sv:21:1: Syntax error: unexpected 'string',
 	string msg = "abc";
  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-blocking.sv:15:11: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-blocking.sv:15:12: Syntax error: extraneous input ';' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-blocking.sv:17:8: Syntax error: extraneous input 'm' expecting ';',
-mailbox m;
-        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-blocking.sv:19: Syntax error: mismatched input 'initial' expecting <EOF>,
-initial begin
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1671,7 +1636,7 @@ Processing: -cd chapter-14 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [   NOTE] : 0
 Processed 189 tests.
 [  FATAL] : 0
-[ SYNTAX] : 16
-[  ERROR] : 39
+[ SYNTAX] : 4
+[  ERROR] : 40
 [WARNING] : 447
 [   NOTE] : 0

@@ -9649,29 +9649,22 @@ Processing: -cd synth/issue3536 -parse -nocache -nobuiltin -nonote -noinfo -elab
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd synth/issue412 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm generic_pkg.vhdl -l generic_pkg.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:8:22: Syntax error: mismatched input ')' expecting KW_IS.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:9:4: Syntax error: mismatched input 'paramater' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:10:22: Syntax error: extraneous input 'out' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:11:22: Syntax error: extraneous input 'in' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:12:22: Syntax error: extraneous input 'in' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:13:22: Syntax error: extraneous input 'in' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:14:22: Syntax error: extraneous input 'in' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:15:22: Syntax error: extraneous input 'in' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:15:41: Syntax error: extraneous input ')' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:23:22: Syntax error: no viable alternative at input 'proceduregeneric_FFgeneric(constantT:type)'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:23:18: Syntax error: mismatched input 'type' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:29:22: Syntax error: extraneous input 'in' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:30:6: Syntax error: extraneous input 'signal' expecting {KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_END, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_TYPE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:38:10: Syntax error: extraneous input 'if' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:39:4: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:42:28: Syntax error: mismatched input ';' expecting KW_IS.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:8:22: Syntax error: unexpected ')'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:11:22: Syntax error: unexpected 'in'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:12:22: Syntax error: unexpected 'in'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:13:22: Syntax error: unexpected 'in'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:14:22: Syntax error: unexpected 'in'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:15:22: Syntax error: unexpected 'in'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:23:22: Syntax error: unexpected ')'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:29:22: Syntax error: unexpected 'in'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_pkg.vhdl:38:10: Syntax error: unexpected 'if'.
 [  FATAL] : 0
-[ SYNTAX] : 16
+[ SYNTAX] : 9
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd synth/issue412 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm generic_sfifo-orig.vhdl -l generic_sfifo-orig.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_sfifo-orig.vhdl:10:20: Syntax error: mismatched input ';' expecting KW_IS.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlSynth/synth/issue412/generic_sfifo-orig.vhdl:10:20: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -13322,7 +13315,7 @@ Processing: -cd synth/warn01 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [   NOTE] : 0
 Processed 2198 tests.
 [  FATAL] : 0
-[ SYNTAX] : 17
+[ SYNTAX] : 10
 [  ERROR] : 23
 [WARNING] : 40
 [   NOTE] : 0

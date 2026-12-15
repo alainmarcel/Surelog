@@ -817,7 +817,7 @@ Processing: -cd hana +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -times
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err11.v -l syntax_err11.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err11.v:2:18: Syntax error: extraneous input 'real' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err11.v:2:18: Syntax error: unexpected 'real',
 parameter integer real x=0;
                   ^--.
 [  FATAL] : 0
@@ -826,7 +826,7 @@ parameter integer real x=0;
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err07.v -l syntax_err07.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err07.v:4:14: Syntax error: extraneous input '55' expecting ';',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err07.v:4:14: Syntax error: unexpected '55',
 assign y = (4)55;
               ^--.
 [  FATAL] : 0
@@ -841,41 +841,29 @@ Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -tim
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err02.v -l syntax_err02.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err02.v:3:16: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at '[',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err02.v:3:16: Syntax error: unexpected '[',
   input integer [3:0]x
                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err02.v:3:21: Syntax error: extraneous input 'x' expecting ')',
-  input integer [3:0]x
-                     ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err10.v -l syntax_err10.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err10.v:2:18: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at '[',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err10.v:2:18: Syntax error: unexpected '[',
 parameter integer [2:0]x=0;
                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err10.v:2:23: Syntax error: missing ';' at 'x',
-parameter integer [2:0]x=0;
-                       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err10.v:2:25: Syntax error: mismatched input '0' expecting {Pound_Pound_delay, Pound_delay, 'type', 'local', 'super', '{', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', DOLLAR_UNIT, '#', ''', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-parameter integer [2:0]x=0;
-                         ^--.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err05.v -l syntax_err05.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err05.v:2: Syntax error: extraneous input 'input' expecting {';', 'default', 'module', 'endmodule', '(', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'specify', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, '`pragma', SURELOG_MACRO_NOT_DEFINED},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err05.v:2: Syntax error: unexpected 'input',
 input x[2:0];
 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err05.v:2:12: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-input x[2:0];
-            ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -888,14 +876,11 @@ Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -tim
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err01.v -l syntax_err01.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err01.v:2:8: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at '[',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err01.v:2:8: Syntax error: unexpected '[',
 integer [31:0]w;
         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err01.v:2:14: Syntax error: extraneous input 'w' expecting ';',
-integer [31:0]w;
-              ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -906,7 +891,7 @@ Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -tim
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err08.v -l syntax_err08.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err08.v:4:13: Syntax error: no viable alternative at input 'x 55',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err08.v:4:13: Syntax error: unexpected '55',
 assign y = x 55;
              ^--.
 [  FATAL] : 0
@@ -915,7 +900,7 @@ assign y = x 55;
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err04.v -l syntax_err04.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err04.v:2:7: Syntax error: mismatched input ']' expecting ':',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err04.v:2:7: Syntax error: unexpected ']',
 wire [3]x;
        ^--.
 [  FATAL] : 0
@@ -930,7 +915,7 @@ Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -tim
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns syntax_err03.v -l syntax_err03.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err03.v:3:10: Syntax error: mismatched input ']' expecting ':',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Yosys/errors/syntax_err03.v:3:10: Syntax error: unexpected ']',
   input [3]x
           ^--.
 [  FATAL] : 0
@@ -1795,7 +1780,7 @@ Processing: -cd simple +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -tim
 [   NOTE] : 0
 Processed 253 tests.
 [  FATAL] : 0
-[ SYNTAX] : 14
+[ SYNTAX] : 9
 [  ERROR] : 4
 [WARNING] : 230
 [   NOTE] : 0

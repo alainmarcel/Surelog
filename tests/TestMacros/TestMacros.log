@@ -3,7 +3,7 @@
 `define
        ^-- ${SURELOG_DIR}/tests/TestMacros/TestMacros.v:14:7:.
 [ERR:PP0111] ${SURELOG_DIR}/tests/TestMacros/TestMacros.v:12: Illegally redefining compiler directive "`define" as a macro name.
-[SNT:PA0207] ${SURELOG_DIR}/tests/TestMacros/macros.inc:11:3: Syntax error: mismatched input 'begin' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/tests/TestMacros/macros.inc:11:3: Syntax error: unexpected 'begin',
    begin 
    ^--.
 [  FATAL] : 0

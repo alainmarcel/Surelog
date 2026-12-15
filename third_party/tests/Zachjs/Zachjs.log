@@ -1,12 +1,9 @@
 Processing: -cd resolve +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns reference.v -l reference.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/reference.v:4:4: Syntax error: extraneous input 'input' expecting {';', 'default', 'module', 'endmodule', '(', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'specify', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, '`pragma', SURELOG_MACRO_NOT_DEFINED},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/reference.v:4:4: Syntax error: unexpected 'input',
     input [width-1:0] i;
     ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/reference.v:5:4: Syntax error: extraneous input 'output' expecting {';', 'default', 'module', 'endmodule', '(', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'specify', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, '`pragma', SURELOG_MACRO_NOT_DEFINED},
-    output [width-1:0] o;
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -101,29 +98,38 @@ Processing: -cd basic +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd basic +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns flatten.v -l flatten.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: no viable alternative at input '$display($time, `',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
         $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
                         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: mismatched input '`' expecting ')',
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" A2 @+ ", out[1+a][1+b+:1]); 
                         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:25: Syntax error: mismatched input '" A1 @+ "' expecting Simple_identifier,
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:43: Syntax error: no viable alternative at input 'a]',
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                                           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:48: Syntax error: no viable alternative at input 'b+:',
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                                                ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:52: Syntax error: mismatched input ')' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                                                    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:11: Syntax error: mismatched input '111' expecting <EOF>,
-111        $display($time, `" A1 @+ ", out[2+a][1+b+:1]); 
-^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" A3 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" A4 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B1 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B2 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B3 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B4 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" C1 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" C2 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
 [  FATAL] : 0
-[ SYNTAX] : 7
+[ SYNTAX] : 10
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -288,23 +294,11 @@ Processing: -cd lex +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -
 ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:1:9: No default value for argument 1 (a) in macro definition.
 [ERR:PP0109] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5: Macro instantiation omits argument 2 (b) for "FOO",
 ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:1:9: No default value for argument 2 (b) in macro definition.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5:17: Syntax error: no viable alternative at input '$display(`',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5:17: Syntax error: unexpected '`',
         $display(`FOO
                  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5:17: Syntax error: no viable alternative at input '`',
-        $display(`FOO
-                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:7:12: Syntax error: mismatched input '1' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-            1
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:10:9: Syntax error: mismatched input ')' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-        ));
-         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:11:4: Syntax error: mismatched input 'end' expecting <EOF>,
-    end
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 3
 [WARNING] : 0
 [   NOTE] : 0
@@ -326,32 +320,31 @@ Processing: -cd lex +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -
 [WRN:PP0113] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:59:9: Unused macro argument "str".
 [ERR:PP0116] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:119:46: Illegal unterminated string: >>");
 <<.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:121: Syntax error: mismatched input '"' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:121: Syntax error: unexpected '"',
 ");
 ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:154:5: Syntax error: unexpected '"display"',
+    $"display"("display");;
+     ^--.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 1
 [WARNING] : 2
 [   NOTE] : 0
 Processing: -cd lib +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns tb_dumper.v -l tb_dumper.v.log
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:3:19: Unknown macro "TEST_VCD".
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:4:22: Unknown macro "TEST_TOP".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:3:18: Syntax error: no viable alternative at input '$dumpfile(SURELOG_MACRO_NOT_DEFINED:TEST_VCD!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:3:18: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:TEST_VCD!!!',
         $dumpfile(SURELOG_MACRO_NOT_DEFINED:TEST_VCD!!! );
                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:3:18: Syntax error: no viable alternative at input 'SURELOG_MACRO_NOT_DEFINED:TEST_VCD!!!',
-        $dumpfile(SURELOG_MACRO_NOT_DEFINED:TEST_VCD!!! );
-                  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:4:21: Syntax error: no viable alternative at input '$dumpvars(1, SURELOG_MACRO_NOT_DEFINED:TEST_TOP!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:4:21: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:TEST_TOP!!!',
         $dumpvars(1, SURELOG_MACRO_NOT_DEFINED:TEST_TOP!!! );
                      ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:4:21: Syntax error: extraneous input 'SURELOG_MACRO_NOT_DEFINED:TEST_TOP!!!' expecting ')',
-        $dumpvars(1, SURELOG_MACRO_NOT_DEFINED:TEST_TOP!!! );
-                     ^--.
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:3: Unknown macro "TEST_VCD".
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Zachjs/lib/tb_dumper.v:4: Unknown macro "TEST_TOP".
 [  FATAL] : 0
-[ SYNTAX] : 4
-[  ERROR] : 2
+[ SYNTAX] : 2
+[  ERROR] : 4
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd lib +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns empty.v -l empty.v.log
@@ -633,15 +626,13 @@ Processing: -cd relong +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve
 [   NOTE] : 0
 Processing: -cd resolve +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns module.sv -l module.sv.log
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/module.sv:8:18: Unknown macro "FANCY_SEEING_YOU".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/module.sv:8:17: Syntax error: no viable alternative at input '$display(SURELOG_MACRO_NOT_DEFINED:FANCY_SEEING_YOU!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/module.sv:8:17: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:FANCY_SEEING_YOU!!!',
         $display(SURELOG_MACRO_NOT_DEFINED:FANCY_SEEING_YOU!!! );
                  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/module.sv:8:17: Syntax error: no viable alternative at input 'SURELOG_MACRO_NOT_DEFINED:FANCY_SEEING_YOU!!!',
-        $display(SURELOG_MACRO_NOT_DEFINED:FANCY_SEEING_YOU!!! );
-                 ^--.
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/Zachjs/resolve/module.sv:8: Unknown macro "FANCY_SEEING_YOU".
 [  FATAL] : 0
-[ SYNTAX] : 2
-[  ERROR] : 1
+[ SYNTAX] : 1
+[  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd basic +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns for_decl.sv -l for_decl.sv.log
@@ -657,29 +648,38 @@ Processing: -cd basic +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd basic +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns flatten.sv -l flatten.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: no viable alternative at input '$display($time, `',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
         $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
                         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: mismatched input '`' expecting ')',
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" A2 @+ ", out[1+a][1+b+:1]); 
                         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:25: Syntax error: mismatched input '" A1 @+ "' expecting Simple_identifier,
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:43: Syntax error: no viable alternative at input 'a]',
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                                           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:48: Syntax error: no viable alternative at input 'b+:',
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                                                ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:52: Syntax error: mismatched input ')' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-        $display($time, `" A1 @+ ", out[1+a][1+b+:1]); 
-                                                    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:11: Syntax error: mismatched input '111' expecting <EOF>,
-111        $display($time, `" A1 @+ ", out[2+a][1+b+:1]); 
-^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" A3 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" A4 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B1 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B2 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B3 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" B4 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" C1 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/flatten.sv:10:24: Syntax error: unexpected '`',
+        $display($time, `" C2 @+ ", out[1+a][1+b+:1]); 
+                        ^--.
 [  FATAL] : 0
-[ SYNTAX] : 7
+[ SYNTAX] : 10
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -696,17 +696,11 @@ Processing: -cd basic +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd basic +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -parse -nocache -nobuiltin -nonote -noinfo -sverilog -timescale=1ns/1ns enum.sv -l enum.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/enum.sv:25:13: Syntax error: no viable alternative at input 'enum [',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/enum.sv:25:13: Syntax error: unexpected '[',
 typedef enum [0:0] {
              ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/enum.sv:25:13: Syntax error: mismatched input '[' expecting {'{', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-typedef enum [0:0] {
-             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/basic/enum.sv:25:19: Syntax error: mismatched input '{' expecting ';',
-typedef enum [0:0] {
-                   ^--.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -832,23 +826,11 @@ Processing: -cd lex +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -
 ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:1:9: No default value for argument 1 (a) in macro definition.
 [ERR:PP0109] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5: Macro instantiation omits argument 2 (b) for "FOO",
 ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:1:9: No default value for argument 2 (b) in macro definition.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5:17: Syntax error: no viable alternative at input '$display(`',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5:17: Syntax error: unexpected '`',
         $display(`FOO
                  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:5:17: Syntax error: no viable alternative at input '`',
-        $display(`FOO
-                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:7:12: Syntax error: mismatched input '1' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-            1
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:10:9: Syntax error: mismatched input ')' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-        ));
-         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_whitespace.sv:11:4: Syntax error: mismatched input 'end' expecting <EOF>,
-    end
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 3
 [WARNING] : 0
 [   NOTE] : 0
@@ -857,11 +839,14 @@ Processing: -cd lex +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -
 [WRN:PP0113] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:59:9: Unused macro argument "str".
 [ERR:PP0116] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:119:46: Illegal unterminated string: >>");
 <<.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:121: Syntax error: mismatched input '"' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:121: Syntax error: unexpected '"',
 ");
 ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro_iv.sv:154:5: Syntax error: unexpected '"display"',
+    $"display"("display");;
+     ^--.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 1
 [WARNING] : 2
 [   NOTE] : 0
@@ -876,11 +861,38 @@ Processing: -cd lex +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve/ -
 <<.
 [ERR:PP0116] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:102:46: Illegal unterminated string: >>");
 <<.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:41: Syntax error: mismatched input '=' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:41: Syntax error: unexpected '=',
 = "bar" ) str, str
 ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:51:19: Syntax error: unexpected ';',
+    $display(( str);
+                   ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:52:1: Syntax error: unexpected ';',
+);
+ ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:58:19: Syntax error: unexpected ';',
+    $display(( str);
+                   ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:59:1: Syntax error: unexpected ';',
+);
+ ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:65:19: Syntax error: unexpected ';',
+    $display(( str);
+                   ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:66:1: Syntax error: unexpected ';',
+);
+ ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:72:19: Syntax error: unexpected ';',
+    $display(( str);
+                   ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:73:1: Syntax error: unexpected ';',
+);
+ ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Zachjs/lex/macro.sv:91:1: Syntax error: unexpected ';',
+);
+ ^--.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 10
 [  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
@@ -994,7 +1006,7 @@ Processing: -cd relong +incdir+.+../basic/+../lex/+../lib/+../relong/+../resolve
 [   NOTE] : 0
 Processed 122 tests.
 [  FATAL] : 0
-[ SYNTAX] : 38
-[  ERROR] : 13
+[ SYNTAX] : 41
+[  ERROR] : 16
 [WARNING] : 125
 [   NOTE] : 0

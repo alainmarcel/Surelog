@@ -11,7 +11,7 @@ Processing: -cd chapter-5 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -n
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-5 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 5.6.4--compiler-directives-preprocessor-macro_0.sv -l 5.6.4--compiler-directives-preprocessor-macro_0.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_0.sv:20:16: Syntax error: no viable alternative at input 'TEST_VAR parsed not',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.6.4--compiler-directives-preprocessor-macro_0.sv:20:16: Syntax error: unexpected 'not',
 TEST_VAR parsed not correctly from template
                 ^--.
 [  FATAL] : 0
@@ -99,23 +99,11 @@ Processing: -cd testbenches -I../../../UVM/1800.2-2020.3.1/src/ ../../../UVM/180
 [WARNING] : 18
 [   NOTE] : 0
 Processing: -cd chapter-15 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 15.4--mailbox-non-blocking.sv -l 15.4--mailbox-non-blocking.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-non-blocking.sv:21:1: Syntax error: no viable alternative at input 'module top();\n\nmailbox m;\n\ninitial begin\n\tm = new();\n\tstring',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-non-blocking.sv:21:1: Syntax error: unexpected 'string',
 	string msg = "abc";
  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-non-blocking.sv:15:11: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-non-blocking.sv:15:12: Syntax error: extraneous input ';' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-non-blocking.sv:17:8: Syntax error: extraneous input 'm' expecting ';',
-mailbox m;
-        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-15/15.4--mailbox-non-blocking.sv:19: Syntax error: mismatched input 'initial' expecting <EOF>,
-initial begin
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -144,20 +132,11 @@ Processing: -cd chapter-11 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd chapter-11 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 11.3.6--assign_in_expr_inv.sv -l 11.3.6--assign_in_expr_inv.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-11/11.3.6--assign_in_expr_inv.sv:23:7: Syntax error: no viable alternative at input 'module top();\n\nint a;\nint b;\nint c;\n\ninitial begin\n\ta = b =',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-11/11.3.6--assign_in_expr_inv.sv:23:7: Syntax error: unexpected '=',
 	a = b = c = 5;	
        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-11/11.3.6--assign_in_expr_inv.sv:16:11: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-11/11.3.6--assign_in_expr_inv.sv:16:12: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-11/11.3.6--assign_in_expr_inv.sv:22: Syntax error: mismatched input 'initial' expecting <EOF>,
-initial begin
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -364,20 +343,11 @@ Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 22.5.1--define-expansion_12.sv -l 22.5.1--define-expansion_12.sv.log
 [ERR:PP0109] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_12.sv:19: Macro instantiation omits argument 3 (c) for "MACRO1",
 ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_12.sv:17:9: No default value for argument 3 (c) in macro definition.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_12.sv:19: Syntax error: no viable alternative at input 'module top ();\n`',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_12.sv:19: Syntax error: unexpected '`',
 `MACRO1 // ILLEGAL: b and c omitted, no default for c
 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_12.sv:18:12: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top ();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_12.sv:18:13: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top ();
-             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_12.sv:20: Syntax error: extraneous input 'endmodule' expecting <EOF>,
-endmodule
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
@@ -396,20 +366,11 @@ Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 22.5.1--define-expansion_6.sv -l 22.5.1--define-expansion_6.sv.log
 [ERR:PP0109] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_6.sv:19: Macro instantiation omits argument 2 (y) for "D",
 ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_6.sv:17:9: No default value for argument 2 (y) in macro definition.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_6.sv:19: Syntax error: no viable alternative at input 'module top ();\n`',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_6.sv:19: Syntax error: unexpected '`',
 `D
 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_6.sv:18:12: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top ();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_6.sv:18:13: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top ();
-             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.5.1--define-expansion_6.sv:20: Syntax error: extraneous input 'endmodule' expecting <EOF>,
-endmodule
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
@@ -452,7 +413,7 @@ Processing: -cd chapter-22 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
                                      ^-- ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:37:.
 [ERR:PP0119] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:1: Invalid include filename.
 [ERR:PP0119] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8:29: Invalid include filename.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8: Syntax error: mismatched input '.' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-22/22.4--include_two_in_one_line.sv:8: Syntax error: unexpected '.',
 .sv> .sv>
 ^--.
 [  FATAL] : 0
@@ -1617,7 +1578,7 @@ Processing: -cd chapter-25 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -
 [   NOTE] : 0
 Processed 189 tests.
 [  FATAL] : 0
-[ SYNTAX] : 21
+[ SYNTAX] : 8
 [  ERROR] : 33
 [WARNING] : 382
 [   NOTE] : 0

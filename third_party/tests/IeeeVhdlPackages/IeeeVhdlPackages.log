@@ -145,14 +145,9 @@ Processing: -cd std -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm reflect
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd std -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm standard.vhdl -l standard.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/standard.vhdl:241:46: Syntax error: no viable alternative at input 'rangeimplementation_defined;'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/standard.vhdl:270:43: Syntax error: no viable alternative at input 'rangeimplementation_defined;'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/standard.vhdl:297:4: Syntax error: no viable alternative at input 'rangeimplementation_definedunits'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/standard.vhdl:299:6: Syntax error: extraneous input 'ps' expecting {KW_COMPONENT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_SIGNAL, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_END, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_TYPE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/standard.vhdl:306:8: Syntax error: extraneous input 'units' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/standard.vhdl:337:2: Syntax error: extraneous input 'subtype' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/IeeeVhdlPackages/std/standard.vhdl:241:46: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -401,7 +396,7 @@ Processing: -cd testbench -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm t
 [   NOTE] : 0
 Processed 65 tests.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 1
 [  ERROR] : 5
 [WARNING] : 0
 [   NOTE] : 0

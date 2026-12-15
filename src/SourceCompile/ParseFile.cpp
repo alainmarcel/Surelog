@@ -1220,32 +1220,59 @@ bool ParseFile::parseOneFile_(PathId fileId, uint32_t lineOffset) {
   }
 
   const CommandLineParser::RdParserMode rdMode = rdParserMode(clp);
-  // Set when the recursive-descent parser declined the file (a syntax
-  // error, almost always); ANTLR then parses it as usual, SLL first: going
-  // straight to its LL pass measured slower, the SLL pass warming its DFA.
-  bool rdDeclined = false;
-  double rdSeconds = 0;
   if (rdMode == CommandLineParser::RdParserMode::On) {
-    // The recursive-descent parser; on a syntax error it declines and the
-    // file is parsed again below by ANTLR, which reports the errors.
+    // The recursive-descent parser.  It reports the syntax errors itself,
+    // at the token where the parse failed, and recovers by deleting the
+    // failing statement: ANTLR's parser does not run.
     Timer rdTmr;
     auto* rdParser = new rd::SvRdParser(m_antlrParserHandler->m_tokens);
-    if (antlr4::tree::ParseTree* tree = rdParser->parse()) {
-      m_antlrParserHandler->m_rdParser = rdParser;
-      m_antlrParserHandler->m_tree = tree;
-      if (std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
-        rd::rdLog(StrCat("RDPARSE OK ",
-                         rdLocation_(fileId, lineOffset, nullptr),
-                         " rd=", rdTmr.elapsed()));
-      }
-      return true;
+    rdParser->setRecoveryTokens(
+        {SV3_1aParser::SEMICOLON},
+        {SV3_1aParser::BEGIN,        SV3_1aParser::END,
+         SV3_1aParser::ENDMODULE,    SV3_1aParser::ENDINTERFACE,
+         SV3_1aParser::ENDPROGRAM,   SV3_1aParser::ENDCLASS,
+         SV3_1aParser::ENDPACKAGE,   SV3_1aParser::ENDCHECKER,
+         SV3_1aParser::ENDCONFIG,    SV3_1aParser::ENDFUNCTION,
+         SV3_1aParser::ENDTASK,      SV3_1aParser::ENDPROPERTY,
+         SV3_1aParser::ENDSEQUENCE,  SV3_1aParser::ENDGROUP,
+         SV3_1aParser::ENDGENERATE,  SV3_1aParser::ENDCASE,
+         SV3_1aParser::ENDPRIMITIVE, SV3_1aParser::ENDTABLE,
+         SV3_1aParser::ENDCLOCKING,  SV3_1aParser::ENDSPECIFY,
+         SV3_1aParser::JOIN,         SV3_1aParser::JOIN_ANY,
+         SV3_1aParser::JOIN_NONE});
+    antlr4::tree::ParseTree* tree = rdParser->parseRecovering();
+    for (antlr4::Token* t : rdParser->syntaxErrors()) {
+      const std::string msg = t->getType() == antlr4::Token::EOF
+                                  ? std::string("unexpected end of file")
+                                  : StrCat("unexpected '", t->getText(), "'");
+      m_antlrParserHandler->m_errorListener->syntaxError(
+          nullptr, t, t->getLine(), t->getCharPositionInLine(), msg, nullptr);
     }
-    rdSeconds = rdTmr.elapsed();
-    rdDeclined = true;
-    rd::rdLog(
-        StrCat("RDPARSE ", rdParser->tooDeep() ? "DEEP " : "FALLBACK ",
-               rdLocation_(fileId, lineOffset, rdParser->failureToken())));
-    if (rdParser->tooDeep()) {
+    // An undefined macro the recovery deleted is not in the tree, where the
+    // listener reports it: reported here, as the listener does.
+    for (antlr4::Token* t : rdParser->deletedTokens()) {
+      if (t->getType() != SV3_1aParser::SURELOG_MACRO_NOT_DEFINED) continue;
+      std::string name = t->getText();
+      // SURELOG_MACRO_NOT_DEFINED:<name>!!!
+      if (name.size() < 29) continue;
+      name = name.substr(26, name.size() - 29);
+      const uint32_t line = static_cast<uint32_t>(t->getLine());
+      Location loc(getFileId(line), getLineNb(line), 0, registerSymbol(name));
+      Error err(ErrorDefinition::PA_UNKOWN_MACRO, loc);
+      addError(err);
+    }
+    if (std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
+      rd::rdLog(StrCat(
+          "RDPARSE ",
+          tree != nullptr       ? "OK "
+          : rdParser->tooDeep() ? "DEEP "
+                                : "INVALID ",
+          rdLocation_(fileId, lineOffset,
+                      tree != nullptr ? nullptr : rdParser->failureToken()),
+          " errors=", rdParser->syntaxErrors().size(),
+          " rd=", rdTmr.elapsed()));
+    }
+    if (tree == nullptr && rdParser->tooDeep()) {
       // Nested deeper than the stack allows: ANTLR would overflow it.  A
       // syntax error, and the file stands as empty.
       if (antlr4::Token* t = rdParser->failureToken()) {
@@ -1256,13 +1283,13 @@ bool ParseFile::parseOneFile_(PathId fileId, uint32_t lineOffset) {
         Error err(ErrorDefinition::PA_SYNTAX_ERROR, loc);
         addError(err);
       }
-      if (antlr4::tree::ParseTree* tree = rdParser->parseEmpty()) {
-        m_antlrParserHandler->m_rdParser = rdParser;
-        m_antlrParserHandler->m_tree = tree;
-        return true;
-      }
     }
-    delete rdParser;
+    // No deletion made the input valid (or it is too deep): the errors are
+    // reported, and the file stands as empty.
+    if (tree == nullptr) tree = rdParser->parseEmpty();
+    m_antlrParserHandler->m_rdParser = rdParser;
+    m_antlrParserHandler->m_tree = tree;
+    return true;
   }
 
   Timer antlrTmr;
@@ -1337,10 +1364,6 @@ bool ParseFile::parseOneFile_(PathId fileId, uint32_t lineOffset) {
   }
   if (rdMode == CommandLineParser::RdParserMode::Check) {
     checkRdParser_(fileId, lineOffset, antlrTmr.elapsed());
-  }
-  if (rdDeclined && std::getenv("SURELOG_RDPARSER_LOG") != nullptr) {
-    rd::rdLog(StrCat("RDPARSE ANTLR ", rdLocation_(fileId, lineOffset, nullptr),
-                     " rd=", rdSeconds, " antlr=", antlrTmr.elapsed()));
   }
   /* Failed attempt to minimize memory usage:
      m_antlrParserHandler->m_parser->getInterpreter<antlr4::atn::ParserATNSimulator>()->clearDFA();

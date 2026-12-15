@@ -35,6 +35,7 @@
 #include <memory>
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include "SourceCompile/RdParser/SvRdParser.h"
 #include "Surelog/SourceCompile/RdParser/RdTreeCompare.h"
@@ -90,6 +91,82 @@ double secondsToParse(const std::string& text, bool* parsed,
   if (tooDeep != nullptr) *tooDeep = rdParser.tooDeep();
   return std::chrono::duration<double>(std::chrono::steady_clock::now() - start)
       .count();
+}
+
+// The syntax errors parseRecovering() reports, as "line:column 'text'".
+std::vector<std::string> recoveredErrors(const std::string& text, bool* parsed,
+                                         std::string* treeText = nullptr) {
+  Lexed lexed(text);
+  rd::SvRdParser rdParser(&lexed.tokens);
+  rdParser.setRecoveryTokens(
+      {SV3_1aParser::SEMICOLON},
+      {SV3_1aParser::BEGIN, SV3_1aParser::END, SV3_1aParser::ENDMODULE});
+  antlr4::tree::ParseTree* tree = rdParser.parseRecovering();
+  *parsed = tree != nullptr;
+  if (tree != nullptr && treeText != nullptr) *treeText = tree->getText();
+  std::vector<std::string> errors;
+  for (antlr4::Token* t : rdParser.syntaxErrors()) {
+    errors.push_back(std::to_string(t->getLine()) + ":" +
+                     std::to_string(t->getCharPositionInLine()) + " '" +
+                     t->getText() + "'");
+  }
+  return errors;
+}
+
+TEST(SvRdParserTest, RecoveryReportsEachErrorWhereItIs) {
+  bool parsed = false;
+  std::string text;
+  const std::vector<std::string> errors = recoveredErrors(
+      "module a;\n"
+      "  assign x = ;\n"  // no operand
+      "endmodule\n"
+      "module b;\n"
+      "  wire w\n"  // no ';'
+      "  assign y = 1;\n"
+      "  always begin z = 1 end\n"  // no ';' before end
+      "endmodule\n"
+      "module c; endmodule\n",
+      &parsed, &text);
+  EXPECT_EQ(errors, (std::vector<std::string>{"2:13 ';'", "6:2 'assign'",
+                                              "7:21 'end'"}));
+  // The rest of the file is kept: the three modules, without the deleted
+  // statements.
+  EXPECT_TRUE(parsed);
+  EXPECT_NE(text.find("modulea;endmodule"), std::string::npos) << text;
+  EXPECT_NE(text.find("alwaysbeginend"), std::string::npos) << text;
+  EXPECT_NE(text.find("modulec;endmodule"), std::string::npos) << text;
+}
+
+TEST(SvRdParserTest, RecoveryReportsConsecutiveBadStatements) {
+  // Each statement is a new error, though it fails 2 tokens after the
+  // previous recovery.  Twice: the second parse starts with the prediction
+  // cache the first one filled, which must not move the failure points.
+  for (int pass = 0; pass < 2; ++pass) {
+    bool parsed = true;
+    EXPECT_EQ(recoveredErrors("example line 10;\nexample line 11;\n"
+                              "module a; endmodule\nexample line 12;\n",
+                              &parsed),
+              (std::vector<std::string>{"1:13 '10'", "2:13 '11'", "4:13 '12'"}))
+        << "pass " << pass;
+    EXPECT_TRUE(parsed);
+  }
+}
+
+TEST(SvRdParserTest, RecoveryOnValidInputIsTheParse) {
+  const std::string src =
+      "module m(input a, output b); assign b = a; endmodule";
+  bool parsed = false;
+  EXPECT_TRUE(recoveredErrors(src, &parsed).empty());
+  EXPECT_TRUE(parsed);
+  EXPECT_EQ(compareWithAntlr(src), "");
+}
+
+TEST(SvRdParserTest, RecoveryAtEndOfFile) {
+  // No `endmodule`: nothing can be deleted to make it valid.
+  bool parsed = true;
+  EXPECT_EQ(recoveredErrors("module a;\n  wire w;\n", &parsed),
+            (std::vector<std::string>{"3:0 '<EOF>'"}));
+  EXPECT_FALSE(parsed);
 }
 
 TEST(SvRdParserTest, ModulesPortsAssigns) {

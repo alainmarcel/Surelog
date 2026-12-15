@@ -150,21 +150,13 @@ Processing: -cd asicworld code_hdl_models_lfsr.v -writepp -parse -nocache -nobui
 [   NOTE] : 0
 Processing: -cd asicworld code_verilog_tutorial_first_counter_tb.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_verilog_tutorial_first_counter_tb.v.log
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_first_counter_tb.v:9:17: Unknown macro "outfile".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_first_counter_tb.v:9:16: Syntax error: no viable alternative at input 'module testbench();\n// Declare inputs as regs and outputs as wires\nreg clock = 1, reset = 0, enable = 0;\nwire [3:0] counter_out;\ninteger file;\n\n// Initialize all variables\ninitial begin        \n  file = $fopen(SURELOG_MACRO_NOT_DEFINED:outfile!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_first_counter_tb.v:9:16: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:outfile!!!',
   file = $fopen(SURELOG_MACRO_NOT_DEFINED:outfile!!! );
                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_first_counter_tb.v:1:17: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module testbench();
-                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_first_counter_tb.v:1:18: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module testbench();
-                  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_first_counter_tb.v:8: Syntax error: mismatched input 'initial' expecting <EOF>,
-initial begin        
-^--.
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_first_counter_tb.v:9: Unknown macro "outfile".
 [  FATAL] : 0
-[ SYNTAX] : 4
-[  ERROR] : 1
+[ SYNTAX] : 1
+[  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd asicworld code_hdl_models_tff_async_reset.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_hdl_models_tff_async_reset.v.log
@@ -223,21 +215,13 @@ Processing: -cd asicworld code_hdl_models_uart.v -writepp -parse -nocache -nobui
 [   NOTE] : 0
 Processing: -cd asicworld code_verilog_tutorial_fsm_full_tb.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_verilog_tutorial_fsm_full_tb.v.log
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_fsm_full_tb.v:10:17: Unknown macro "outfile".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_fsm_full_tb.v:10:16: Syntax error: no viable alternative at input 'module testbench();\nreg clock = 0 , reset ;\nreg req_0 , req_1 ,  req_2 , req_3; \nwire gnt_0 , gnt_1 , gnt_2 , gnt_3 ;\ninteger file;\n\ninitial begin\n  // $dumpfile("testbench.vcd");\n  // $dumpvars(0, testbench);\n  file = $fopen(SURELOG_MACRO_NOT_DEFINED:outfile!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_fsm_full_tb.v:10:16: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:outfile!!!',
   file = $fopen(SURELOG_MACRO_NOT_DEFINED:outfile!!! );
                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_fsm_full_tb.v:1:17: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module testbench();
-                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_fsm_full_tb.v:1:18: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module testbench();
-                  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_fsm_full_tb.v:7: Syntax error: mismatched input 'initial' expecting <EOF>,
-initial begin
-^--.
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_fsm_full_tb.v:10: Unknown macro "outfile".
 [  FATAL] : 0
-[ SYNTAX] : 4
-[  ERROR] : 1
+[ SYNTAX] : 1
+[  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd asicworld code_verilog_tutorial_escape_id.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_verilog_tutorial_escape_id.v.log
@@ -368,12 +352,13 @@ Processing: -cd asicworld code_verilog_tutorial_bus_con.v -writepp -parse -nocac
 [   NOTE] : 0
 Processing: -cd asicworld code_verilog_tutorial_counter_tb.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_verilog_tutorial_counter_tb.v.log
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_counter_tb.v:34:16: Unknown macro "outfile".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_counter_tb.v:34:15: Syntax error: no viable alternative at input 'SURELOG_MACRO_NOT_DEFINED:outfile!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_counter_tb.v:34:15: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:outfile!!!',
  file = $fopen(SURELOG_MACRO_NOT_DEFINED:outfile!!! );
                ^--.
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_verilog_tutorial_counter_tb.v:34: Unknown macro "outfile".
 [  FATAL] : 0
 [ SYNTAX] : 1
-[  ERROR] : 1
+[  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd asicworld code_specman_switch_fabric.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_specman_switch_fabric.v.log
@@ -540,21 +525,13 @@ Processing: -cd asicworld code_hdl_models_encoder_4to2_gates.v -writepp -parse -
 [   NOTE] : 0
 Processing: -cd asicworld code_hdl_models_arbiter_tb.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_hdl_models_arbiter_tb.v.log
 [ERR:PP0102] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_hdl_models_arbiter_tb.v:22:17: Unknown macro "outfile".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_hdl_models_arbiter_tb.v:22:16: Syntax error: no viable alternative at input 'module testbench ();\n\nreg             clk = 0;\nreg             rst = 1;\nreg             req3 = 0;\nreg             req2 = 0;\nreg             req1 = 0;\nreg             req0 = 0;\nwire            gnt3;   \nwire            gnt2;   \nwire            gnt1;   \nwire            gnt0;  \n\n// Clock generator\nalways #1 clk = ~clk;\ninteger file;\n\nalways @(posedge clk)\n  $fdisplay(file, "%b", {gnt3, gnt2, gnt1, gnt0});\n\ninitial begin\n  file = $fopen(SURELOG_MACRO_NOT_DEFINED:outfile!!!',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_hdl_models_arbiter_tb.v:22:16: Syntax error: unexpected 'SURELOG_MACRO_NOT_DEFINED:outfile!!!',
   file = $fopen(SURELOG_MACRO_NOT_DEFINED:outfile!!! );
                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_hdl_models_arbiter_tb.v:1:18: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module testbench ();
-                  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_hdl_models_arbiter_tb.v:1:19: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module testbench ();
-                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_hdl_models_arbiter_tb.v:15: Syntax error: mismatched input 'always' expecting <EOF>,
-always #1 clk = ~clk;
-^--.
+[ERR:PA0203] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/asicworld/code_hdl_models_arbiter_tb.v:22: Unknown macro "outfile".
 [  FATAL] : 0
-[ SYNTAX] : 4
-[  ERROR] : 1
+[ SYNTAX] : 1
+[  ERROR] : 2
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd asicworld code_hdl_models_full_subtracter_gates.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l code_hdl_models_full_subtracter_gates.v.log
@@ -588,29 +565,23 @@ Processing: -cd opt opt_share_extend.v -writepp -parse -nocache -nobuiltin -nono
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd opt opt_share_cat_multiuser.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l opt_share_cat_multiuser.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_cat_multiuser.v:8:2: Syntax error: mismatched input ')' expecting {'.', 'interface', 'virtual', 'type', 'input', 'output', 'inout', 'ref', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', DOLLAR_UNIT, '(*', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_cat_multiuser.v:8:2: Syntax error: unexpected ')',
   );
   ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_cat_multiuser.v:15:2: Syntax error: unexpected 'always',
+  always @* begin
+  ^--.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd opt opt_expr_cmp.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l opt_expr_cmp.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_expr_cmp.v:1:12: Syntax error: no viable alternative at input 'module top(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_expr_cmp.v:1:12: Syntax error: unexpected '.',
 module top(...);
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_expr_cmp.v:1:11: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top(...);
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_expr_cmp.v:1:15: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top(...);
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_expr_cmp.v:2:2: Syntax error: mismatched input 'input' expecting <EOF>,
-  input [3:0] a;
-  ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -621,7 +592,7 @@ Processing: -cd opt opt_share_large_pmux_part.v -writepp -parse -nocache -nobuil
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd opt opt_share_add_sub.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l opt_share_add_sub.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_add_sub.v:6:2: Syntax error: mismatched input ')' expecting {'.', 'interface', 'virtual', 'type', 'input', 'output', 'inout', 'ref', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', DOLLAR_UNIT, '(*', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_add_sub.v:6:2: Syntax error: unexpected ')',
   );
   ^--.
 [  FATAL] : 0
@@ -636,11 +607,14 @@ Processing: -cd opt opt_share_diff_port_widths.v -writepp -parse -nocache -nobui
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd opt opt_share_cat.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l opt_share_cat.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_cat.v:8:2: Syntax error: mismatched input ')' expecting {'.', 'interface', 'virtual', 'type', 'input', 'output', 'inout', 'ref', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', DOLLAR_UNIT, '(*', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_cat.v:8:2: Syntax error: unexpected ')',
   );
   ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/opt/opt_share_cat.v:13:2: Syntax error: unexpected 'assign',
+  assign res = {b, sel ? cat1 : cat2, a};
+  ^--.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -869,7 +843,7 @@ Processing: -cd hana test_simulation_decoder.v -writepp -parse -nocache -nobuilt
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err11.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err11.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err11.v:2:18: Syntax error: extraneous input 'real' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err11.v:2:18: Syntax error: unexpected 'real',
 parameter integer real x=0;
                   ^--.
 [  FATAL] : 0
@@ -878,7 +852,7 @@ parameter integer real x=0;
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err07.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err07.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err07.v:4:14: Syntax error: extraneous input '55' expecting ';',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err07.v:4:14: Syntax error: unexpected '55',
 assign y = (4)55;
               ^--.
 [  FATAL] : 0
@@ -893,41 +867,29 @@ Processing: -cd errors syntax_err13.v -writepp -parse -nocache -nobuiltin -nonot
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err02.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err02.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err02.v:3:16: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at '[',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err02.v:3:16: Syntax error: unexpected '[',
   input integer [3:0]x
                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err02.v:3:21: Syntax error: extraneous input 'x' expecting ')',
-  input integer [3:0]x
-                     ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err10.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err10.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err10.v:2:18: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at '[',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err10.v:2:18: Syntax error: unexpected '[',
 parameter integer [2:0]x=0;
                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err10.v:2:23: Syntax error: missing ';' at 'x',
-parameter integer [2:0]x=0;
-                       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err10.v:2:25: Syntax error: mismatched input '0' expecting {Pound_Pound_delay, Pound_delay, 'type', 'local', 'super', '{', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', DOLLAR_UNIT, '#', ''', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-parameter integer [2:0]x=0;
-                         ^--.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err05.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err05.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err05.v:2: Syntax error: extraneous input 'input' expecting {';', 'default', 'module', 'endmodule', '(', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'specify', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, '`pragma', SURELOG_MACRO_NOT_DEFINED},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err05.v:2: Syntax error: unexpected 'input',
 input x[2:0];
 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err05.v:2:12: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-input x[2:0];
-            ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -940,14 +902,11 @@ Processing: -cd errors syntax_err06.v -writepp -parse -nocache -nobuiltin -nonot
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err01.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err01.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err01.v:2:8: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at '[',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err01.v:2:8: Syntax error: unexpected '[',
 integer [31:0]w;
         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err01.v:2:14: Syntax error: extraneous input 'w' expecting ';',
-integer [31:0]w;
-              ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -958,7 +917,7 @@ Processing: -cd errors syntax_err09.v -writepp -parse -nocache -nobuiltin -nonot
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err08.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err08.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err08.v:4:13: Syntax error: no viable alternative at input 'x 55',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err08.v:4:13: Syntax error: unexpected '55',
 assign y = x 55;
              ^--.
 [  FATAL] : 0
@@ -967,7 +926,7 @@ assign y = x 55;
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err04.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err04.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err04.v:2:7: Syntax error: mismatched input ']' expecting ':',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err04.v:2:7: Syntax error: unexpected ']',
 wire [3]x;
        ^--.
 [  FATAL] : 0
@@ -982,7 +941,7 @@ Processing: -cd errors syntax_err12.v -writepp -parse -nocache -nobuiltin -nonot
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd errors syntax_err03.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l syntax_err03.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err03.v:3:10: Syntax error: mismatched input ']' expecting ':',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/errors/syntax_err03.v:3:10: Syntax error: unexpected ']',
   input [3]x
           ^--.
 [  FATAL] : 0
@@ -1030,38 +989,14 @@ Processing: -cd svinterfaces svinterface_at_top_tb_wrapper.v -writepp -parse -no
 [WARNING] : 3
 [   NOTE] : 0
 Processing: -cd svinterfaces svinterface_at_top_wrapper.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l svinterface_at_top_wrapper.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:16:2: Syntax error: mismatched input ')' expecting {'.', 'interface', 'virtual', 'type', 'input', 'output', 'inout', 'ref', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', DOLLAR_UNIT, '(*', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:16:2: Syntax error: unexpected ')',
   );
   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:27:4: Syntax error: no viable alternative at input 'TopModule u_dut (\n    .clk(clk),\n    .rst(rst),\n    .outOther(outOther),\n    .sig(sig),\n    .flip(flip),\n    .passThrough(passThrough),\n    .#~@interfaceInstanceAtTop.setting(interfaceInstanceAtTop_setting),#~@\n    .',
-    .#~@interfaceInstanceAtTop.other_setting(interfaceInstanceAtTop_other_setting),#~@
-    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:20:4: Syntax error: no viable alternative at input '(\n    .',
-    .clk(clk),
-    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:20:4: Syntax error: extraneous input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-    .clk(clk),
-    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:20:8: Syntax error: no viable alternative at input '(',
-    .clk(clk),
-        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:20:13: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ',',
-    .clk(clk),
-             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:21:4: Syntax error: extraneous input '.' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-    .rst(rst),
-    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:21:8: Syntax error: missing ';' at '(',
-    .rst(rst),
-        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:21:13: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ',',
-    .rst(rst),
-             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:22:4: Syntax error: extraneous input '.' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-    .outOther(outOther),
-    ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svinterfaces/svinterface_at_top_wrapper.v:19:18: Syntax error: unexpected '(',
+  TopModule u_dut (
+                  ^--.
 [  FATAL] : 0
-[ SYNTAX] : 10
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1072,20 +1007,26 @@ Processing: -cd various attrib05_port_conn.v -writepp -parse -nocache -nobuiltin
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd various shregmap.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l shregmap.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:15:7: Syntax error: no viable alternative at input 'module $',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:15:7: Syntax error: unexpected '$',
 module $__SHREG_DFF_P_(input C, D, output Q);
        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:15:23: Syntax error: extraneous input 'input' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module $__SHREG_DFF_P_(input C, D, output Q);
-                       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:15:30: Syntax error: mismatched input ',' expecting ')',
-module $__SHREG_DFF_P_(input C, D, output Q);
-                              ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:19: Syntax error: mismatched input 'always' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:19: Syntax error: unexpected 'always',
 always @(posedge C) 
 ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:29: Syntax error: unexpected 'always',
+always @(posedge clk) begin
+^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:31:11: Syntax error: unexpected '<=',
+    shift1 <= {shift1[2:0], head};
+           ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:32:11: Syntax error: unexpected '<=',
+    shift2 <= {shift2[2:0], head};
+           ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/shregmap.v:45: Syntax error: unexpected 'always',
+always @(posedge C)
+^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 6
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1138,20 +1079,26 @@ Processing: -cd various attrib07_func_call.v -elabuhdm -writepp -parse -nocache 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd various constmsk_testmap.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l constmsk_testmap.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:2:25: Syntax error: no viable alternative at input '(* techmap_celltype = "$reduce_or" *)\nmodule my_opt_reduce_or(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:2:25: Syntax error: unexpected '.',
 module my_opt_reduce_or(...);
                          ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:2:24: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module my_opt_reduce_or(...);
-                        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:2:28: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module my_opt_reduce_or(...);
-                            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:7:4: Syntax error: mismatched input 'input' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:7:4: Syntax error: unexpected 'input',
     input [A_WIDTH-1:0] A;
     ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:39:4: Syntax error: unexpected 'always',
+    always @* begin
+    ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:43:26: Syntax error: unexpected '<',
+            for (i = 0; i < A_WIDTH; i=i+1)
+                          ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:43:38: Syntax error: unexpected '=',
+            for (i = 0; i < A_WIDTH; i=i+1)
+                                      ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/various/constmsk_testmap.v:46:14: Syntax error: unexpected '=',
+            Y = |tmp;
+              ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 6
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1180,7 +1127,7 @@ Processing: -cd arch/common add_sub.v -writepp -parse -nocache -nobuiltin -nonot
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd arch/common mul.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l mul.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/common/mul.v:7: Syntax error: mismatched input ')' expecting {'.', 'interface', 'virtual', 'type', 'input', 'output', 'inout', 'ref', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', DOLLAR_UNIT, '(*', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/common/mul.v:7: Syntax error: unexpected ')',
 );
 ^--.
 [  FATAL] : 0
@@ -1255,38 +1202,23 @@ Processing: -cd arch/xilinx macc.v -writepp -parse -nocache -nobuiltin -nonote -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd arch/xilinx macc_tb.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l macc_tb.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/macc_tb.v:8:1: Syntax error: extraneous input 'output' expecting {';', 'default', 'module', 'endmodule', '(', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'specify', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, '`pragma', SURELOG_MACRO_NOT_DEFINED},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/macc_tb.v:8:1: Syntax error: unexpected 'output',
 	output signed [SIZEOUT-1:0] REF_accum_out, accum_out;
  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/macc_tb.v:9:1: Syntax error: extraneous input 'output' expecting {';', 'default', 'module', 'endmodule', '(', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'specify', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, '`pragma', SURELOG_MACRO_NOT_DEFINED},
-	output REF_overflow, overflow;
- ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd arch/xilinx xilinx_srl.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l xilinx_srl.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:29:7: Syntax error: no viable alternative at input 'module $',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:29:7: Syntax error: unexpected '$',
 module $__XILINX_SHREG_(input C, D, E, input [1:0] L, output Q);
        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:29:24: Syntax error: extraneous input 'input' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module $__XILINX_SHREG_(input C, D, E, input [1:0] L, output Q);
-                        ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:29:31: Syntax error: mismatched input ',' expecting ')',
-module $__XILINX_SHREG_(input C, D, E, input [1:0] L, output Q);
-                               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:29:54: Syntax error: extraneous input 'output' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module $__XILINX_SHREG_(input C, D, E, input [1:0] L, output Q);
-                                                      ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:29:62: Syntax error: extraneous input ')' expecting ';',
-module $__XILINX_SHREG_(input C, D, E, input [1:0] L, output Q);
-                                                              ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:36: Syntax error: mismatched input 'always' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/arch/xilinx/xilinx_srl.v:36: Syntax error: unexpected 'always',
 always @(posedge C)
 ^--.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -1489,146 +1421,68 @@ Processing: -cd techmap mem_simple_4x1_uut.v -writepp -parse -nocache -nobuiltin
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd rpc design.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l design.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:7:1: Syntax error: no viable alternative at input 'python_inv #(\n\t  .width(4)\n\t) inv (\n\t\t.i(i),\n\t\t.o(o),\n\t)',
-	);
- ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:3:3: Syntax error: extraneous input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-	  .width(4)
-   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:3:9: Syntax error: no viable alternative at input '(',
-	  .width(4)
-         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:3:10: Syntax error: mismatched input '4' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-	  .width(4)
-          ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:4:1: Syntax error: extraneous input ')' expecting {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-	) inv (
- ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:4:7: Syntax error: missing ';' at '(',
-	) inv (
-       ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:5:2: Syntax error: extraneous input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-		.i(i),
-  ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:5:4: Syntax error: no viable alternative at input '(',
-		.i(i),
-    ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:6:6: Syntax error: extraneous input ')' expecting ',',
-		.o(o),
-      ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:7:1: Syntax error: mismatched input ')' expecting {''b0', ''b1', ''B0', ''B1', ''0', ''1', '1'b0', '1'b1', '1'bx', '1'bX', '1'B0', '1'B1', '1'Bx', '1'BX', Integral_number, Real_number, String, '(', 'type', 'const', 'local', 'super', '{', 'string', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'signed', 'unsigned', '$', '++', '+', '--', '-', DOLLAR_UNIT, '!', 'tagged', ''', 'null', 'this', DOLLAR_ROOT, 'randomize', 'sample', '&', '|', '~|', '~&', '^~', Escaped_identifier, '~', '^', '~^', Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/rpc/design.v:7:1: Syntax error: unexpected ')',
 	);
  ^--.
 [  FATAL] : 0
-[ SYNTAX] : 10
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd lut map_not.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l map_not.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_not.v:1:12: Syntax error: no viable alternative at input 'module top(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_not.v:1:12: Syntax error: unexpected '.',
 module top(...);
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_not.v:1:11: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top(...);
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_not.v:1:15: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top(...);
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_not.v:2:4: Syntax error: mismatched input 'input' expecting <EOF>,
-    input a;
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd lut map_xor.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l map_xor.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_xor.v:1:12: Syntax error: no viable alternative at input 'module top(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_xor.v:1:12: Syntax error: unexpected '.',
 module top(...);
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_xor.v:1:11: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top(...);
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_xor.v:1:15: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top(...);
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_xor.v:2:4: Syntax error: mismatched input 'input' expecting <EOF>,
-    input a, b;
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd lut map_cmp.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l map_cmp.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_cmp.v:1:12: Syntax error: no viable alternative at input 'module top(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_cmp.v:1:12: Syntax error: unexpected '.',
 module top(...);
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_cmp.v:1:11: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top(...);
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_cmp.v:1:15: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top(...);
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_cmp.v:3:1: Syntax error: mismatched input 'input' expecting <EOF>,
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_cmp.v:3:1: Syntax error: unexpected 'input',
 	input [LUT_WIDTH-1:0] a;
  ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd lut map_mux.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l map_mux.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_mux.v:1:12: Syntax error: no viable alternative at input 'module top(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_mux.v:1:12: Syntax error: unexpected '.',
 module top(...);
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_mux.v:1:11: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top(...);
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_mux.v:1:15: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top(...);
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_mux.v:2:4: Syntax error: mismatched input 'input' expecting <EOF>,
-    input a, b, s;
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd lut map_and.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l map_and.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_and.v:1:12: Syntax error: no viable alternative at input 'module top(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_and.v:1:12: Syntax error: unexpected '.',
 module top(...);
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_and.v:1:11: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top(...);
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_and.v:1:15: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top(...);
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_and.v:2:4: Syntax error: mismatched input 'input' expecting <EOF>,
-    input a, b;
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd lut map_or.v -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l map_or.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_or.v:1:12: Syntax error: no viable alternative at input 'module top(..',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_or.v:1:12: Syntax error: unexpected '.',
 module top(...);
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_or.v:1:11: Syntax error: mismatched input '.' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top(...);
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_or.v:1:15: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top(...);
-               ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/lut/map_or.v:2:4: Syntax error: mismatched input 'input' expecting <EOF>,
-    input a, b;
-    ^--.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -2120,38 +1974,23 @@ Processing: -cd svtypes typedef_memory_2.sv -writepp -parse -nocache -nobuiltin 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd svtypes typedef_param.sv -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l typedef_param.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:9:9: Syntax error: extraneous input '(' expecting {'interface', 'virtual', 'class', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:9:9: Syntax error: unexpected '(',
 	typedef (int8_t) char_t;
          ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:9:16: Syntax error: no viable alternative at input 'int8_t)',
-	typedef (int8_t) char_t;
-                ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:11:11: Syntax error: extraneous input '(' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'signed', 'unsigned', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:11:11: Syntax error: unexpected '(',
 	parameter (uint2_t) int2 = 2'b10;
            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:11:19: Syntax error: mismatched input ')' expecting ';',
-	parameter (uint2_t) int2 = 2'b10;
-                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:11:28: Syntax error: mismatched input '2'b10' expecting {Pound_Pound_delay, Pound_delay, 'type', 'local', 'super', '{', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', DOLLAR_UNIT, '#', ''', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-	parameter (uint2_t) int2 = 2'b10;
-                            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:12:12: Syntax error: extraneous input '(' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'signed', 'unsigned', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:12:12: Syntax error: unexpected '(',
 	localparam (int4_t) int4 = -1;
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:12:19: Syntax error: mismatched input ')' expecting ';',
-	localparam (int4_t) int4 = -1;
-                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:12:28: Syntax error: mismatched input '-' expecting {Pound_Pound_delay, Pound_delay, 'type', 'local', 'super', '{', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', DOLLAR_UNIT, '#', ''', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-	localparam (int4_t) int4 = -1;
-                            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:13:12: Syntax error: extraneous input '(' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'signed', 'unsigned', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:13:12: Syntax error: unexpected '(',
 	localparam (int8_t) int8 = int4;
             ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:13:19: Syntax error: mismatched input ')' expecting ';',
-	localparam (int8_t) int8 = int4;
-                   ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_param.sv:14:12: Syntax error: unexpected '(',
+	localparam (char_t) ch = int8;
+            ^--.
 [  FATAL] : 0
-[ SYNTAX] : 10
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -2164,14 +2003,11 @@ Processing: -cd svtypes typedef_scopes.sv -writepp -parse -nocache -nobuiltin -n
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd svtypes typedef_simple.sv -writepp -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns -l typedef_simple.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_simple.sv:6:9: Syntax error: extraneous input '(' expecting {'interface', 'virtual', 'class', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_simple.sv:6:9: Syntax error: unexpected '(',
 	typedef (int8_t) char_t;
          ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/YosysTestSuite/svtypes/typedef_simple.sv:6:16: Syntax error: no viable alternative at input 'int8_t)',
-	typedef (int8_t) char_t;
-                ^--.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -2234,7 +2070,7 @@ Processing: -cd simple defvalue.sv -writepp -parse -nocache -nobuiltin -nonote -
 [   NOTE] : 0
 Processed 281 tests.
 [  FATAL] : 0
-[ SYNTAX] : 107
-[  ERROR] : 8
+[ SYNTAX] : 51
+[  ERROR] : 12
 [WARNING] : 217
 [   NOTE] : 0

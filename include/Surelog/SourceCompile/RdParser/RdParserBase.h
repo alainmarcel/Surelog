@@ -25,7 +25,9 @@
  *
  * The parser only has to be right on VALID input: at the first syntax
  * error it gives up (parse() returns nullptr) and the caller re-parses the
- * file with ANTLR, which owns error messages and recovery.
+ * file with ANTLR, which owns error messages and recovery -- unless it asks
+ * for parseRecovering(), which reports the failure points itself and
+ * recovers by deleting the failing statement and parsing again.
  *
  * Hardening: no ANTLR prediction.  A decision is LL(1) or, when the
  * alternatives share a first token, a bounded speculation over the
@@ -44,6 +46,7 @@
 #include <functional>
 #include <memory>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -104,10 +107,65 @@ class RdParserBase {
   // Overrides the stack budget, in bytes (tests).
   void setStackBudget(size_t bytes) { m_stackBudgetOverride = bytes; }
 
+  // ---- error recovery (parseRecovering() of the generated parsers)
+  // The token types that bound the statement a recovery deletes: a
+  // statement end (deleted with the statement) and the block keywords
+  // (`begin`, `end...`: never deleted unless the failure is on one).
+  void setRecoveryTokens(std::vector<size_t> statementEnds,
+                         std::vector<size_t> blockKeywords) {
+    m_stmtEnds = std::move(statementEnds);
+    m_blockKeywords = std::move(blockKeywords);
+  }
+  // The tokens parseRecovering() failed at, in source order: one per
+  // syntax error.
+  const std::vector<antlr4::Token*>& syntaxErrors() const {
+    return m_syntaxErrors;
+  }
+  // The tokens the recovery deleted, in source order: what they would
+  // have reported from the tree (an undefined macro) is reported from here.
+  std::vector<antlr4::Token*> deletedTokens() const;
+
  protected:
   RdParserBase(antlr4::TokenStream* tokens,
                const std::vector<std::vector<size_t>>& sets,
                const std::vector<RdSite>& sites, size_t tokenCapacity);
+
+  // After a failed parse: deletes the tokens of the statement around the
+  // failure, from the last statement end or block keyword before it to the
+  // next statement end (included) or block keyword (excluded); the failing
+  // token alone when that range is empty.  False when nothing can be
+  // deleted (the failure is at the end of the input, after a boundary).
+  //
+  // A CASCADE (cascadeFailure()) is a failure within kCascadeTokens tokens
+  // of where the previous recovery resumed, when that recovery cut a
+  // construct short (its deletion did not end at a statement end) or the
+  // failure is on the resume token itself: the debris of the previous
+  // error, not a new one.  A new statement after a clean deletion that
+  // fails is a new error.  It is not reported, and its deletion goes up to
+  // the next statement end, block keywords included, so that the rest of a
+  // broken construct goes in one round instead of one per token.
+  bool deleteAroundFailure(bool cascade);
+  bool cascadeFailure() const;
+  static constexpr size_t kCascadeTokens = 3;
+  // The stream index of the first token after the last deletion.
+  size_t m_resumeIndex = ~size_t{0};
+  // Whether the last deletion ended at a statement end.
+  bool m_resumeClean = false;
+  // Recovery rounds parse without the prediction cache: a cached "no
+  // alternative" fails at the decision without consuming what the decision
+  // read, which would put the failure on the first token of the statement.
+  bool m_noPredCache = false;
+  // Where the last parse failed (see m_consumedEnd), ~0 if it did not.
+  size_t failurePos() const;
+  // Records the failure of the last parse; false if there is none.
+  bool recordSyntaxError();
+  // Sorts syntaxErrors() by position, without duplicates.
+  void sortSyntaxErrors();
+  std::vector<antlr4::Token*> m_syntaxErrors;
+  std::vector<size_t> m_stmtEnds;
+  std::vector<size_t> m_blockKeywords;
+  // Indices in the token stream of the tokens deleted by the recovery.
+  std::unordered_set<size_t> m_deleted;
 
   // Resets the state; false if there are no tokens.
   // A retry keeps the memo entries no horizon hit went into: they are the
@@ -153,6 +211,11 @@ class RdParserBase {
   // ---- matching
   bool match(size_t type, antlr4::ParserRuleContext* ctx);
   bool fail();
+  // A failure decided at the token at `pos` (see fail()).
+  bool failAt(size_t pos) {
+    if (m_failPos == ~size_t{0} || pos > m_failPos) m_failPos = pos;
+    return false;
+  }
   bool isTimeUnit() const;
 
   // ---- tree building (build mode only)
@@ -221,6 +284,11 @@ class RdParserBase {
   bool m_matchedEOF = false;
   uint64_t m_speculations = 0;
   size_t m_failPos = ~size_t{0};
+  // One past the furthest token any parse path consumed (speculative or
+  // not): the first token nothing could consume.  A failure decided by a
+  // follow set or a cached prediction does not go through fail(), so this
+  // is where the input stops making sense when fail() saw earlier.
+  size_t m_consumedEnd = 0;
   antlr4::ParserRuleContext* m_root = nullptr;
   // The rule invocations on the stack: call site, dynamic follow set (an
   // id into m_dynWords) and precedence.  The bottom one is the start rule's

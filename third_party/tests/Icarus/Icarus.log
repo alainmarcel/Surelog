@@ -560,23 +560,11 @@ Processing: -cd ivltests +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -t
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd ivltests +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -timescale=1ns/1ns specify_01.v -l specify_01.v.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Icarus/ivltests/specify_01.v:13:9: Syntax error: no viable alternative at input '(clk,d =>',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Icarus/ivltests/specify_01.v:13:9: Syntax error: unexpected '=>',
   (clk,d => q) = (tR_clk_q,tF_clk_q);
          ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Icarus/ivltests/specify_01.v:13:17: Syntax error: extraneous input '(' expecting {Pound_Pound_delay, Pound_delay, 'type', 'local', 'super', '{', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', DOLLAR_UNIT, '#', ''', 'this', DOLLAR_ROOT, 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-  (clk,d => q) = (tR_clk_q,tF_clk_q);
-                 ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Icarus/ivltests/specify_01.v:13:26: Syntax error: mismatched input ',' expecting '=',
-  (clk,d => q) = (tR_clk_q,tF_clk_q);
-                          ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Icarus/ivltests/specify_01.v:13:35: Syntax error: mismatched input ')' expecting '=',
-  (clk,d => q) = (tR_clk_q,tF_clk_q);
-                                   ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Icarus/ivltests/specify_01.v:14: Syntax error: extraneous input 'endspecify' expecting {';', 'default', 'module', 'endmodule', '(', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'input', 'output', 'inout', 'ref', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', DOLLAR_ROOT, 'randomize', 'final', 'task', 'specify', 'sample', '=', 'nettype', Escaped_identifier, Simple_identifier, '`pragma', SURELOG_MACRO_NOT_DEFINED},
-endspecify
-^--.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -4227,7 +4215,7 @@ Processing: -cd contrib +incdir+. -parse -nocache -nobuiltin -nonote -noinfo -ti
 [   NOTE] : 0
 Processed 697 tests.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 1
 [  ERROR] : 16
 [WARNING] : 10
 [   NOTE] : 0

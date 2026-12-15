@@ -1,16 +1,16 @@
 Processing: -cd chapter-5 -I../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns 5.7.2-real-constants-illegal.sv -l 5.7.2-real-constants-illegal.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:20:8: Syntax error: no viable alternative at input 'module top();\n  logic [31:0] a;\n\n  initial begin;\n    a = .',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:20:8: Syntax error: unexpected '.',
     a = .12;
         ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:16:11: Syntax error: mismatched input ')' expecting {'virtual', 'type', 'enum', 'struct', 'union', 'string', 'chandle', 'event', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', DOLLAR_UNIT, 'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier},
-module top();
-           ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:16:12: Syntax error: missing {'this', 'randomize', 'sample', Escaped_identifier, Simple_identifier} at ';',
-module top();
-            ^--.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:19:2: Syntax error: mismatched input 'initial' expecting <EOF>,
-  initial begin;
-  ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:21:9: Syntax error: unexpected '.',
+    a = 9.;
+         ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:22:9: Syntax error: unexpected '.',
+    a = 4.E3;
+         ^--.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/chapter-5/5.7.2-real-constants-illegal.sv:23:8: Syntax error: unexpected '.',
+    a = .2e-7;
+        ^--.
 [  FATAL] : 0
 [ SYNTAX] : 4
 [  ERROR] : 0
@@ -833,7 +833,7 @@ Processing: -cd generic/preproc -I../../../../UVM/1800.2-2020.3.1/src/  -parse -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd generic/preproc -I../../../../UVM/1800.2-2020.3.1/src/  -parse -nonote -noinfo -nouhdm -timescale=1ns/1ns preproc_test_9.sv -l preproc_test_9.sv.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/generic/preproc/preproc_test_9.sv:8:1: Syntax error: no viable alternative at input 'a,',
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/Google/generic/preproc/preproc_test_9.sv:8:1: Syntax error: unexpected ',',
 a, b, c)
  ^--.
 [  FATAL] : 0

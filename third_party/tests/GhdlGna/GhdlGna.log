@@ -30,53 +30,52 @@ Processing: -cd gna/bug010 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm alias1.vhdl -l alias1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/alias1.vhdl:7:4: Syntax error: extraneous input 'variable' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/alias1.vhdl:7:52: Syntax error: no viable alternative at input '(s'length-1downto0);'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/alias1.vhdl:7:52: Syntax error: mismatched input ';' expecting KW_IS.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/alias1.vhdl:7:4: Syntax error: unexpected 'variable'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm arr_err1.vhdl -l arr_err1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/arr_err1.vhdl:2:38: Syntax error: mismatched input 'range' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/arr_err1.vhdl:2:38: Syntax error: unexpected 'range'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr.vhdl -l attr.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/attr.vhdl:5:22: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/attr.vhdl:5:22: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr2.vhdl -l attr2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/attr2.vhdl:7:26: Syntax error: mismatched input ';' expecting ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/attr2.vhdl:7:26: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr3.vhdl -l attr3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/attr3.vhdl:13:4: Syntax error: extraneous input ''' expecting {KW_BLOCK, KW_NEXT, KW_LOOP, KW_REPORT, KW_END, KW_EXIT, KW_RETURN, KW_WITH, KW_WAIT, KW_WHILE, KW_ASSERT, KW_FOR, KW_IF, KW_CASE, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/attr3.vhdl:13:4: Syntax error: unexpected '''.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm badrng.vhdl -l badrng.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/badrng.vhdl:2:44: Syntax error: no viable alternative at input 'bit_vector(2downtonaturalrange'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/badrng.vhdl:2:44: Syntax error: unexpected 'range'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bitstr.vhdl -l bitstr.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/bitstr.vhdl:10:13: Syntax error: extraneous input '"00"' expecting KW_THEN.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/bitstr.vhdl:10:13: Syntax error: unexpected '"00"'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/bitstr.vhdl:14:8: Syntax error: unexpected 'if'.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -94,14 +93,14 @@ Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm emptyquote.vhdl -l emptyquote.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/emptyquote.vhdl:12:9: Syntax error: no viable alternative at input 'proc'''.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/emptyquote.vhdl:12:9: Syntax error: unexpected '''.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm emptyquote2.vhdl -l emptyquote2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/emptyquote2.vhdl:12:11: Syntax error: no viable alternative at input 'proc'''.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/emptyquote2.vhdl:12:11: Syntax error: unexpected '''.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -127,25 +126,23 @@ Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm id2.vhdl -l id2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/id2.vhdl:5:9: Syntax error: mismatched input '_' expecting ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/id2.vhdl:5:9: Syntax error: unexpected '_'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm inst1.vhdl -l inst1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/inst1.vhdl:6:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/inst1.vhdl:6:16: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm inst2.vhdl -l inst2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/inst2.vhdl:6:17: Syntax error: no viable alternative at input 'Falseb'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/inst2.vhdl:8:9: Syntax error: extraneous input 'component' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/inst2.vhdl:9:3: Syntax error: extraneous input 'begin' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/inst2.vhdl:6:17: Syntax error: unexpected 'b'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -163,81 +160,65 @@ Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm merge1.vhdl -l merge1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge1.vhdl:6:3: Syntax error: no viable alternative at input '<<<<'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge1.vhdl:8:1: Syntax error: extraneous input '=' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge1.vhdl:10:1: Syntax error: extraneous input '>>' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge1.vhdl:6:3: Syntax error: unexpected '<<'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm merge2.vhdl -l merge2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge2.vhdl:12:3: Syntax error: no viable alternative at input '<<<<'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge2.vhdl:16:24: Syntax error: mismatched input ')' expecting '=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge2.vhdl:17:2: Syntax error: mismatched input ''' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge2.vhdl:12:3: Syntax error: unexpected '<<'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm merge3.vhdl -l merge3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge3.vhdl:12:2: Syntax error: no viable alternative at input '<<<<'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge3.vhdl:16:23: Syntax error: mismatched input ')' expecting '=>'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge3.vhdl:17:2: Syntax error: mismatched input ''' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/merge3.vhdl:12:2: Syntax error: unexpected '<<'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm name1.vhdl -l name1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name1.vhdl:9:8: Syntax error: no viable alternative at input 'bit'('.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name1.vhdl:9:8: Syntax error: unexpected '('.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm name2.vhdl -l name2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name2.vhdl:9:15: Syntax error: no viable alternative at input 'bit'samples)'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name2.vhdl:9:15: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm name4.vhdl -l name4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name4.vhdl:12:22: Syntax error: no viable alternative at input '(led_init()'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name4.vhdl:12:22: Syntax error: no viable alternative at input 'led_init()'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name4.vhdl:12:22: Syntax error: mismatched input ')' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_OTHERS, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name4.vhdl:12:23: Syntax error: mismatched input ')' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/name4.vhdl:12:22: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm nameparen.vhdl -l nameparen.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nameparen.vhdl:3:24: Syntax error: no viable alternative at input 'bit_vector()'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nameparen.vhdl:3:25: Syntax error: extraneous input ')' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nameparen.vhdl:3:24: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm nochoice1.vhdl -l nochoice1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice1.vhdl:10:4: Syntax error: mismatched input 'end' expecting KW_WHEN.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice1.vhdl:10:8: Syntax error: mismatched input 'case' expecting {KW_PROCESS, KW_POSTPONED}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice1.vhdl:11:6: Syntax error: extraneous input 'process' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice1.vhdl:12: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice1.vhdl:10:4: Syntax error: unexpected 'end'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm nochoice2.vhdl -l nochoice2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice2.vhdl:10:4: Syntax error: mismatched input 'end' expecting KW_WHEN.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice2.vhdl:10:8: Syntax error: mismatched input 'case' expecting {KW_PROCESS, KW_POSTPONED}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice2.vhdl:11:6: Syntax error: extraneous input 'process' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice2.vhdl:12: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/nochoice2.vhdl:10:4: Syntax error: unexpected 'end'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -248,24 +229,21 @@ Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm noexpr.vhdl -l noexpr.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/noexpr.vhdl:7:21: Syntax error: no viable alternative at input '()'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/noexpr.vhdl:7:21: Syntax error: mismatched input ')' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_OTHERS, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/noexpr.vhdl:7:22: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/noexpr.vhdl:7:21: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm notype1.vhdl -l notype1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/notype1.vhdl:9:43: Syntax error: mismatched input '31' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/notype1.vhdl:9:55: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/notype1.vhdl:9:43: Syntax error: unexpected '31'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm notype2.vhdl -l notype2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/notype2.vhdl:5:13: Syntax error: extraneous input 'out' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/notype2.vhdl:5:13: Syntax error: unexpected 'out'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -278,17 +256,17 @@ Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm paren.vhdl -l paren.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/paren.vhdl:9:16: Syntax error: mismatched input 'then' expecting {')', ','}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/paren.vhdl:9:16: Syntax error: unexpected 'then'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/paren.vhdl:11:8: Syntax error: unexpected 'if'.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm proc1.vhdl -l proc1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc1.vhdl:14:12: Syntax error: mismatched input ')' expecting {KW_ALL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc1.vhdl:15: Syntax error: mismatched input 'end' expecting {KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_BEGIN, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_IS, KW_TYPE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc1.vhdl:14:12: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -299,16 +277,14 @@ Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm proc3.vhdl -l proc3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc3.vhdl:8:58: Syntax error: missing ':' at '('.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc3.vhdl:8:59: Syntax error: mismatched input '3' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc3.vhdl:8:70: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc3.vhdl:8:58: Syntax error: unexpected '('.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm proc4.vhdl -l proc4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc4.vhdl:21:4: Syntax error: no viable alternative at input 'send'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/proc4.vhdl:21:4: Syntax error: unexpected 'end'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -348,7 +324,7 @@ Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0100 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm varcomp.vhdl -l varcomp.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/varcomp.vhdl:12:9: Syntax error: no viable alternative at input 'x:=;'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0100/varcomp.vhdl:12:9: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -607,14 +583,9 @@ Processing: -cd gna/bug0120 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug0122 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tab1.vhdl -l tab1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0122/tab1.vhdl:3:5: Syntax error: mismatched input '_' expecting ':'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0122/tab1.vhdl:4:8: Syntax error: mismatched input '_' expecting ':'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0122/tab1.vhdl:5:7: Syntax error: extraneous input '_' expecting ':'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0122/tab1.vhdl:6:6: Syntax error: extraneous input '_' expecting ':'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0122/tab1.vhdl:7:13: Syntax error: extraneous input '_' expecting ':'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0122/tab1.vhdl:8:4: Syntax error: mismatched input '_' expecting ')'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug0122/tab1.vhdl:3:5: Syntax error: unexpected '_'.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -823,8 +794,8 @@ Processing: -cd gna/bug014 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug014 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bug3.vhdl -l bug3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug014/bug3.vhdl:3:42: Syntax error: mismatched input 'is' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug014/bug3.vhdl:7: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug014/bug3.vhdl:3:42: Syntax error: unexpected 'is'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug014/bug3.vhdl:7: Syntax error: unexpected 'end'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -1473,28 +1444,28 @@ Processing: -cd gna/bug030 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug030 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm reserved2.vhdl -l reserved2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug030/reserved2.vhdl:5:9: Syntax error: mismatched input 'context' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug030/reserved2.vhdl:5:9: Syntax error: unexpected 'context'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug030 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm reserved3.vhdl -l reserved3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug030/reserved3.vhdl:5:9: Syntax error: mismatched input 'protected' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug030/reserved3.vhdl:5:9: Syntax error: unexpected 'protected'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug030 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm reserved4.vhdl -l reserved4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug030/reserved4.vhdl:5:9: Syntax error: mismatched input 'xnor' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug030/reserved4.vhdl:5:9: Syntax error: unexpected 'xnor'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug031 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ams1.vhdl -l ams1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug031/ams1.vhdl:5:2: Syntax error: mismatched input 'nature' expecting {KW_COMPONENT, KW_DEFAULT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_SIGNAL, KW_BEGIN, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_PROPERTY, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_FOR, KW_SEQUENCE, KW_TYPE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug031/ams1.vhdl:5:2: Syntax error: unexpected 'nature'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -2768,9 +2739,9 @@ Processing: -cd gna/bug063 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm 
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug063/dff.vhdl:11:21: Syntax error: token recognition error at: '‘'.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug063/dff.vhdl:11:23: Syntax error: token recognition error at: '’'.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug063/dff.vhdl:12:21: Syntax error: token recognition error at: '’'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug063/dff.vhdl:12:28: Syntax error: missing '=>' at 'and'.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug063/dff.vhdl:12:38: Syntax error: token recognition error at: '‘'.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug063/dff.vhdl:12:40: Syntax error: token recognition error at: '’'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug063/dff.vhdl:12:28: Syntax error: unexpected 'and'.
 [  FATAL] : 0
 [ SYNTAX] : 8
 [  ERROR] : 0
@@ -3152,188 +3123,155 @@ Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm 
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash10.vhdl -l crash10.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash10.vhdl:53:18: Syntax error: mismatched input 'of' expecting {KW_SEVERITY, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash10.vhdl:58:7: Syntax error: extraneous input ',' expecting KW_IN.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash10.vhdl:63: Syntax error: extraneous input '<EOF>' expecting {KW_END, KW_WHEN}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash10.vhdl:53:18: Syntax error: unexpected 'of'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash10.vhdl:58:7: Syntax error: unexpected ','.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash10.vhdl:63: Syntax error: unexpected end of file.
 [  FATAL] : 0
 [ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash11.vhdl -l crash11.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash11.vhdl:68: Syntax error: extraneous input '.' expecting {KW_END, KW_WHEN}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash11.vhdl:69:10: Syntax error: mismatched input 'case' expecting KW_LOOP.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash11.vhdl:69:14: Syntax error: mismatched input ';' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '\u003F', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash11.vhdl:70:8: Syntax error: mismatched input 'loop' expecting {KW_PROCESS, KW_POSTPONED}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash11.vhdl:73:6: Syntax error: extraneous input 'process' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash11.vhdl:74:2: Syntax error: extraneous input 'assert' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash11.vhdl:68: Syntax error: unexpected '.'.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash12.vhdl -l crash12.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash12.vhdl:13:12: Syntax error: no viable alternative at input '"xxx".null'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash12.vhdl:13:12: Syntax error: unexpected 'null'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash13.vhdl -l crash13.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash13.vhdl:75: Syntax error: extraneous input '\' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash13.vhdl:75:10: Syntax error: extraneous input '"' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash13.vhdl:75: Syntax error: unexpected '\'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash14.vhdl -l crash14.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:5:25: Syntax error: mismatched input ':' expecting ')'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:6:21: Syntax error: extraneous input 'out' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:7:7: Syntax error: mismatched input ':' expecting {KW_REGISTER, KW_BUS, ';', ':='}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:15:4: Syntax error: extraneous input 'if' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:15:25: Syntax error: mismatched input 'then' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:17:19: Syntax error: extraneous input ')' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:18:6: Syntax error: extraneous input 'else' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:19:10: Syntax error: extraneous input 'if' expecting {KW_ENTITY, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:20:4: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:5:25: Syntax error: unexpected ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:19:10: Syntax error: unexpected 'if'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash14.vhdl:41:14: Syntax error: unexpected ':='.
 [  FATAL] : 0
-[ SYNTAX] : 9
+[ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash2.vhdl -l crash2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash2.vhdl:6:33: Syntax error: no viable alternative at input 'std_logic_vector(after'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash2.vhdl:6:48: Syntax error: extraneous input ')' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash2.vhdl:6:33: Syntax error: unexpected 'after'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash3.vhdl -l crash3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash3.vhdl:12: Syntax error: extraneous input 'begibegin' expecting {KW_COMPONENT, KW_DEFAULT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_SIGNAL, KW_BEGIN, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_PROPERTY, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_FOR, KW_SEQUENCE, KW_TYPE}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash3.vhdl:21:4: Syntax error: extraneous input 'if' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash3.vhdl:21:24: Syntax error: no viable alternative at input 'rising_edge(clk)then'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash3.vhdl:21:24: Syntax error: mismatched input 'then' expecting '<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash3.vhdl:23:8: Syntax error: extraneous input 'if' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash3.vhdl:24:2: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash3.vhdl:12: Syntax error: unexpected 'begibegin'.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash4.vhdl -l crash4.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash4.vhdl:6:22: Syntax error: token recognition error at: ''.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash4.vhdl:6:31: Syntax error: mismatched input ''' expecting ')'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash4.vhdl:10:14: Syntax error: mismatched input '{' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash4.vhdl:6:32: Syntax error: unexpected ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash4.vhdl:10:14: Syntax error: unexpected '{'.
 [  FATAL] : 0
 [ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash5.vhdl -l crash5.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash5.vhdl:34:20: Syntax error: mismatched input '{' expecting {KW_GENERIC, KW_PORT, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash5.vhdl:36:4: Syntax error: mismatched input 'port' expecting '<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash5.vhdl:36:62: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash5.vhdl:34:20: Syntax error: unexpected '{'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash6.vhdl -l crash6.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash6.vhdl:65:45: Syntax error: mismatched input '"' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash6.vhdl:66:4: Syntax error: extraneous input '[' expecting {KW_ELSE, KW_END, KW_ELSIF}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash6.vhdl:66:10: Syntax error: mismatched input ';' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash6.vhdl:67:6: Syntax error: mismatched input 'process' expecting KW_IF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash6.vhdl:65:45: Syntax error: unexpected '"'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash6.vhdl:67:6: Syntax error: unexpected 'process'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash7.vhdl -l crash7.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash7.vhdl:75:25: Syntax error: no viable alternative at input '"start%of tb"(severity'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash7.vhdl:75:25: Syntax error: unexpected 'severity'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash9.vhdl -l crash9.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash9.vhdl:43:12: Syntax error: mismatched input 'm' expecting KW_MAP.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash9.vhdl:43:17: Syntax error: mismatched input '}' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_OTHERS, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash9.vhdl:44:4: Syntax error: mismatched input 'port' expecting '<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash9.vhdl:44:62: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/crash9.vhdl:43:12: Syntax error: unexpected 'm'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang1.vhdl -l hang1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang1.vhdl:6:6: Syntax error: extraneous input '`' expecting '('.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang1.vhdl:6:6: Syntax error: unexpected '`'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang2.vhdl -l hang2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang2.vhdl:4: Syntax error: extraneous input 'architecture' expecting {KW_ALL, KW_OTHERS, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang2.vhdl:4:19: Syntax error: mismatched input 'of' expecting ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang2.vhdl:4: Syntax error: unexpected 'architecture'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang3.vhdl -l hang3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang3.vhdl:6:61: Syntax error: mismatched input ';' expecting KW_SELECT.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang3.vhdl:6:61: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang4.vhdl -l hang4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang4.vhdl:8: Syntax error: mismatched input '<EOF>' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang4.vhdl:8: Syntax error: unexpected end of file.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang5.vhdl -l hang5.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang5.vhdl:24:8: Syntax error: extraneous input '<=' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '\u003F', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang5.vhdl:24:12: Syntax error: mismatched input ';' expecting KW_IS.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang5.vhdl:24:8: Syntax error: unexpected '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang5.vhdl:25:8: Syntax error: unexpected 'if'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang6.vhdl -l hang6.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:12:2: Syntax error: no viable alternative at input 'std_logic_vector(lrocessbegin'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:13: Syntax error: extraneous input '&' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:14:4: Syntax error: extraneous input 'wait' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:15:14: Syntax error: no viable alternative at input ''1'for'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:18:2: Syntax error: mismatched input 'process' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:12:2: Syntax error: unexpected 'begin'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:15:14: Syntax error: unexpected 'for'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang6.vhdl:18:2: Syntax error: unexpected 'process'.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang7.vhdl -l hang7.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang7.vhdl:57:14: Syntax error: missing ';' at 'case'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang7.vhdl:58:2: Syntax error: mismatched input 'end' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '\u003F', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang7.vhdl:62:6: Syntax error: extraneous input '!' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang7.vhdl:64:25: Syntax error: no viable alternative at input 'rising_edge(av;'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang7.vhdl:65: Syntax error: extraneous input '<EOF>' expecting {KW_ELSE, KW_END, KW_ELSIF}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang7.vhdl:57:14: Syntax error: unexpected 'case'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang7.vhdl:62:6: Syntax error: unexpected '!'.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug090 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hang8.vhdl -l hang8.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:53:18: Syntax error: mismatched input 'of' expecting {KW_SEVERITY, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:56:5: Syntax error: mismatched input 'group' expecting KW_END.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:61:8: Syntax error: extraneous input 'when' expecting {KW_BLOCK, KW_NEXT, KW_LOOP, KW_REPORT, KW_END, KW_EXIT, KW_RETURN, KW_WITH, KW_WAIT, KW_WHILE, KW_ASSERT, KW_FOR, KW_IF, KW_CASE, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:62:8: Syntax error: extraneous input 'when' expecting {KW_BLOCK, KW_NEXT, KW_LOOP, KW_REPORT, KW_END, KW_EXIT, KW_RETURN, KW_WITH, KW_WAIT, KW_WHILE, KW_ASSERT, KW_FOR, KW_IF, KW_CASE, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:63: Syntax error: extraneous input '<EOF>' expecting {KW_BLOCK, KW_NEXT, KW_LOOP, KW_REPORT, KW_END, KW_EXIT, KW_RETURN, KW_WITH, KW_WAIT, KW_WHILE, KW_ASSERT, KW_FOR, KW_IF, KW_CASE, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:53:18: Syntax error: unexpected 'of'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:56:5: Syntax error: unexpected 'group'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug090/hang8.vhdl:60:14: Syntax error: unexpected 'loop'.
 [  FATAL] : 0
-[ SYNTAX] : 5
+[ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -3477,7 +3415,7 @@ Processing: -cd gna/bug15993 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug16095 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm module.vhd -l module.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug16095/module.vhd:4:4: Syntax error: mismatched input ')' expecting {KW_FILE, KW_PURE, KW_SIGNAL, KW_PROCEDURE, KW_VARIABLE, KW_CONSTANT, KW_FUNCTION, KW_IMPURE, KW_PACKAGE, KW_TYPE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug16095/module.vhd:4:4: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3850,7 +3788,7 @@ Processing: -cd gna/bug24065 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/bug24324 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tb_thingy1.vhdl -l tb_thingy1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24324/tb_thingy1.vhdl:17:6: Syntax error: mismatched input '=>' expecting {')', ','}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24324/tb_thingy1.vhdl:17:6: Syntax error: unexpected '=>'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -3858,7 +3796,7 @@ Processing: -cd gna/bug24324 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [   NOTE] : 0
 Processing: -cd gna/bug24326 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm repro1.vhdl -l repro1.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/repro1.vhdl:5:28: Syntax error: token recognition error at: '% 4;\n'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/repro1.vhdl:6: Syntax error: missing ';' at 'begin'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/repro1.vhdl:6: Syntax error: unexpected 'begin'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -3866,7 +3804,7 @@ Processing: -cd gna/bug24326 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [   NOTE] : 0
 Processing: -cd gna/bug24326 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tb_thingy7.vhdl -l tb_thingy7.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/tb_thingy7.vhdl:23:3: Syntax error: token recognition error at: '%x => stimuli, -- <==\n'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/tb_thingy7.vhdl:24:6: Syntax error: mismatched input '=>' expecting {')', ','}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/tb_thingy7.vhdl:24:6: Syntax error: unexpected '=>'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -3874,7 +3812,7 @@ Processing: -cd gna/bug24326 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [   NOTE] : 0
 Processing: -cd gna/bug24326 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tb_thingy9.vhdl -l tb_thingy9.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/tb_thingy9.vhdl:10:4: Syntax error: token recognition error at: '%x : in bit; -- <==\n'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/tb_thingy9.vhdl:11:3: Syntax error: extraneous input 'y_y' expecting ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/bug24326/tb_thingy9.vhdl:11:3: Syntax error: unexpected 'y_y'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -4212,7 +4150,7 @@ Processing: -cd gna/issue106 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue106 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ent3.vhdl -l ent3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue106/ent3.vhdl:12:9: Syntax error: mismatched input '=>' expecting {KW_ABS, KW_XNOR, KW_XOR, KW_NEW, KW_OR, KW_NOR, KW_AND, KW_NAND, KW_OTHERS, KW_NOT, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<', '+', '-', COND_OP}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue106/ent3.vhdl:12:9: Syntax error: unexpected '=>'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4225,7 +4163,7 @@ Processing: -cd gna/issue1063 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1066 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm hello.vhdl -l hello.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1066/hello.vhdl:2:2: Syntax error: mismatched input 'error' expecting {KW_DEFAULT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_GENERIC, KW_USE, KW_SHARED, KW_SIGNAL, KW_BEGIN, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_PROPERTY, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_END, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_SEQUENCE, KW_TYPE, KW_PORT}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1066/hello.vhdl:2:2: Syntax error: unexpected 'error'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -4388,11 +4326,10 @@ Processing: -cd gna/issue1191 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1196 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm my_pkg.vhdl -l my_pkg.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1196/my_pkg.vhdl:7:17: Syntax error: no viable alternative at input 'typet_frame_xrecord'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1196/my_pkg.vhdl:10:6: Syntax error: extraneous input 'record' expecting {KW_PACKAGE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1196/my_pkg.vhdl:12: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1196/my_pkg.vhdl:7:17: Syntax error: unexpected 'record'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1196/my_pkg.vhdl:10:6: Syntax error: unexpected 'record'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -5438,7 +5375,7 @@ Processing: -cd gna/issue150 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1500 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test.vhdl -l test.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1500/test.vhdl:18:28: Syntax error: no viable alternative at input 'arr<=(B"11111111"others'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1500/test.vhdl:18:28: Syntax error: unexpected 'others'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -6046,7 +5983,7 @@ Processing: -cd gna/issue17 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1704 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm orig.vhdl -l orig.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1704/orig.vhdl:1: Syntax error: mismatched input 'subtype' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1704/orig.vhdl:1: Syntax error: unexpected 'subtype'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -6361,10 +6298,9 @@ Processing: -cd gna/issue1823 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd gna/issue1823 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm entity4.vhdl -l entity4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1823/entity4.vhdl:8:2: Syntax error: mismatched input 'port' expecting '<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1823/entity4.vhdl:10:3: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1823/entity4.vhdl:8:2: Syntax error: unexpected 'port'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -6422,11 +6358,9 @@ Processing: -cd gna/issue1836 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1837 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm repro.vhdl -l repro.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1837/repro.vhdl:6:5: Syntax error: extraneous input ':' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1837/repro.vhdl:6:10: Syntax error: mismatched input '.' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1837/repro.vhdl:7:16: Syntax error: mismatched input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1837/repro.vhdl:6:5: Syntax error: unexpected ':'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -6714,9 +6648,13 @@ Processing: -cd gna/issue1935 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue1935 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bwc.vhdl clock.vhdl sm_tb.vhdl -l sm_tb.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1935/sm_tb.vhdl:44:2: Syntax error: missing ';' at 'process'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1935/sm_tb.vhdl:44:2: Syntax error: unexpected 'process'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1935/sm_tb.vhdl:47:3: Syntax error: unexpected 'wait'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1935/sm_tb.vhdl:49:3: Syntax error: unexpected 'wait'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1935/sm_tb.vhdl:68:3: Syntax error: unexpected 'wait'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue1935/sm_tb.vhdl:70:6: Syntax error: unexpected 'process'.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 5
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -6935,7 +6873,7 @@ Processing: -cd gna/issue202 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 Processing: -cd gna/issue202 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm -map ../issue202.osvvm.map ScoreboardGenericPkg.vhd repro_err.vhdl -l repro_err.vhdl.log
 [INF:PP0122] Preprocessing source file "${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue202.osvvm.map".
 [INF:PP0122] Preprocessing source file "${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue202.osvvm.map".
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue202/repro_err.vhdl:40:2: Syntax error: mismatched input 'shared' expecting {';', '['}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue202/repro_err.vhdl:40:2: Syntax error: unexpected 'shared'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7115,8 +7053,8 @@ Processing: -cd gna/issue207 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash0.vhdl -l crash0.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash0.vhdl:1: Syntax error: mismatched input '""' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash0.vhdl:1:3: Syntax error: token recognition error at: '%'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash0.vhdl:1: Syntax error: unexpected '""'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -7124,7 +7062,7 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash1.vhdl -l crash1.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash1.vhdl:1:1: Syntax error: token recognition error at: '%'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash1.vhdl:1: Syntax error: extraneous input 'd' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash1.vhdl:1: Syntax error: unexpected 'd'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -7132,21 +7070,21 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash10.vhdl -l crash10.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash10.vhdl:1:1: Syntax error: token recognition error at: '%'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash10.vhdl:1: Syntax error: extraneous input 'D' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash10.vhdl:1: Syntax error: unexpected 'D'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash11.vhdl -l crash11.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash11.vhdl:1:13: Syntax error: mismatched input '0' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash11.vhdl:1:13: Syntax error: unexpected '0'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash12.vhdl -l crash12.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash12.vhdl:1:21: Syntax error: mismatched input '[*' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash12.vhdl:1:21: Syntax error: unexpected '[*'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7154,135 +7092,130 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash13.vhdl -l crash13.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash13.vhdl:1:12: Syntax error: token recognition error at: '¦'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash13.vhdl:1:13: Syntax error: mismatched input '0' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash13.vhdl:1:13: Syntax error: unexpected '0'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash14.vhdl -l crash14.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash14.vhdl:1:8: Syntax error: no viable alternative at input 'packagepackage'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash14.vhdl:1:8: Syntax error: unexpected 'package'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash15.vhdl -l crash15.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash15.vhdl:1:12: Syntax error: mismatched input '@' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash15.vhdl:1:12: Syntax error: unexpected '@'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash16.vhdl -l crash16.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash16.vhdl:1:13: Syntax error: mismatched input '0' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash16.vhdl:1:13: Syntax error: unexpected '0'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash17.vhdl -l crash17.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash17.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash17.vhdl:1:13: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash18.vhdl -l crash18.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash18.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash18.vhdl:1:13: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash19.vhdl -l crash19.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash19.vhdl:1:13: Syntax error: mismatched input 'package' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash19.vhdl:1:13: Syntax error: unexpected 'package'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash2.vhdl -l crash2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash2.vhdl:1:13: Syntax error: mismatched input 'if' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash2.vhdl:1:13: Syntax error: unexpected 'if'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash20.vhdl -l crash20.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash20.vhdl:2: Syntax error: no viable alternative at input 'package--function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash20.vhdl:2: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash21.vhdl -l crash21.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash21.vhdl:1:12: Syntax error: extraneous input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash21.vhdl:1:14: Syntax error: mismatched input ''' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash21.vhdl:1:12: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash22.vhdl -l crash22.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash22.vhdl:1:13: Syntax error: mismatched input 'if' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash22.vhdl:1:13: Syntax error: unexpected 'if'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash23.vhdl -l crash23.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23.vhdl:1:8: Syntax error: missing {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER} at 'is'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23.vhdl:2:8: Syntax error: extraneous input 'use' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23.vhdl:2:13: Syntax error: mismatched input '.' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23.vhdl:2:22: Syntax error: mismatched input 'is' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23.vhdl:1:8: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash30.vhdl crash23_1.vhdl -l crash23_1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23_1.vhdl:3:2: Syntax error: missing KW_END at 'context'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23_1.vhdl:3:12: Syntax error: mismatched input 'is' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash23_1.vhdl:3:12: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash24.vhdl -l crash24.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash24.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash24.vhdl:1:22: Syntax error: token recognition error at: ' '.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash24.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash25.vhdl -l crash25.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash25.vhdl:2: Syntax error: no viable alternative at input 'package--function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash25.vhdl:2: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash26.vhdl -l crash26.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash26.vhdl:1:7: Syntax error: mismatched input 'package' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash26.vhdl:1:7: Syntax error: unexpected 'package'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash27.vhdl -l crash27.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash27.vhdl:1:13: Syntax error: mismatched input 'if' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash27.vhdl:1:13: Syntax error: unexpected 'if'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash25.vhdl crash28.vhdl -l crash28.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash25.vhdl:2: Syntax error: no viable alternative at input 'package--function'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash25.vhdl:2: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
@@ -7314,10 +7247,9 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash3.vhdl -l crash3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash3.vhdl:1:12: Syntax error: extraneous input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash3.vhdl:1:14: Syntax error: mismatched input ''' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash3.vhdl:1:12: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -7331,62 +7263,62 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash31.vhdl -l crash31.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash31.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash31.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash32.vhdl -l crash32.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash32.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash32.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash33.vhdl -l crash33.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash33.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash33.vhdl:1:25: Syntax error: token recognition error at: ''.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash33.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash34.vhdl -l crash34.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash34.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash34.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash35.vhdl -l crash35.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash35.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash35.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash36.vhdl -l crash36.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash36.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash36.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash37.vhdl -l crash37.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash37.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash37.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash38.vhdl -l crash38.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash38.vhdl:3:64: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash38.vhdl:3:64: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7399,57 +7331,57 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash28.vhdl crash39.vhdl -l crash39.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash39.vhdl:2: Syntax error: no viable alternative at input 'package--function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash28.vhdl:1:13: Syntax error: unexpected 'function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash39.vhdl:2: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash4.vhdl -l crash4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash4.vhdl:2: Syntax error: no viable alternative at input 'package--function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash4.vhdl:2: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash40.vhdl -l crash40.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash40.vhdl:1:13: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash40.vhdl:1:13: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash41.vhdl -l crash41.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash41.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash41.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash42.vhdl -l crash42.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash42.vhdl:2: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash42.vhdl:2: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash43.vhdl -l crash43.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash43.vhdl:2: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash43.vhdl:2: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash44.vhdl -l crash44.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash44.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash44.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash45.vhdl -l crash45.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash45.vhdl:4:60: Syntax error: mismatched input 'range' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash45.vhdl:4:60: Syntax error: unexpected 'range'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7462,23 +7394,21 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash46.vhdl -l crash46.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash46.vhdl:1:8: Syntax error: missing {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER} at 'is'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash46.vhdl:2: Syntax error: missing KW_END at 'context'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash46.vhdl:2:8: Syntax error: mismatched input 'is' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash46.vhdl:1:8: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash47.vhdl -l crash47.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash47.vhdl:1:98: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash47.vhdl:1:98: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash47_1.vhdl -l crash47_1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash47_1.vhdl:7:19: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash47_1.vhdl:7:19: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7491,96 +7421,84 @@ Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash49.vhdl -l crash49.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash49.vhdl:3:61: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash49.vhdl:3:61: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash5.vhdl -l crash5.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash5.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash5.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash50.vhdl -l crash50.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash50.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash50.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash51.vhdl -l crash51.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash51.vhdl:1:12: Syntax error: extraneous input ';' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash51.vhdl:1:14: Syntax error: mismatched input ''' expecting KW_OF.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash51.vhdl:1:12: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash52.vhdl -l crash52.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash52.vhdl:3:82: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash52.vhdl:4:11: Syntax error: mismatched input 'loop' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash52.vhdl:5:8: Syntax error: extraneous input ';' expecting KW_END.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash52.vhdl:5:13: Syntax error: mismatched input 'process' expecting KW_LOOP.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash52.vhdl:3:82: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash53.vhdl -l crash53.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash53.vhdl:3:83: Syntax error: mismatched input 'range' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash53.vhdl:6:11: Syntax error: mismatched input 'loop' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash53.vhdl:7:8: Syntax error: extraneous input ';' expecting KW_END.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash53.vhdl:7:13: Syntax error: mismatched input 'process' expecting KW_LOOP.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash53.vhdl:3:83: Syntax error: unexpected 'range'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash54.vhdl -l crash54.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash54.vhdl:3:82: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash54.vhdl:4:11: Syntax error: mismatched input 'loop' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash54.vhdl:5:8: Syntax error: extraneous input ';' expecting KW_END.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash54.vhdl:5:13: Syntax error: mismatched input 'process' expecting KW_LOOP.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash54.vhdl:3:82: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash55.vhdl -l crash55.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash55.vhdl:1:8: Syntax error: missing {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER} at 'is'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash55.vhdl:2: Syntax error: missing KW_END at 'context'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash55.vhdl:2:8: Syntax error: mismatched input 'is' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash55.vhdl:1:8: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 3
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash6.vhdl -l crash6.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash6.vhdl:2: Syntax error: no viable alternative at input 'package--function'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash6.vhdl:2: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash7.vhdl -l crash7.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash7.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash7.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash8.vhdl -l crash8.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash8.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash8.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2070 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm crash9.vhdl -l crash9.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash9.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2070/crash9.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7605,7 +7523,7 @@ Processing: -cd gna/issue2071 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2076 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm gcrash-1a.vhdl -l gcrash-1a.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2076/gcrash-1a.vhdl:3:46: Syntax error: mismatched input 'of' expecting ')'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2076/gcrash-1a.vhdl:3:46: Syntax error: unexpected 'of'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7618,10 +7536,9 @@ Processing: -cd gna/issue2076 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2076 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm gcrash-9a.vhdl -l gcrash-9a.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2076/gcrash-9a.vhdl:2:10: Syntax error: no viable alternative at input 'packageis'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2076/gcrash-9a.vhdl:4: Syntax error: extraneous input 'end' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2076/gcrash-9a.vhdl:2:10: Syntax error: unexpected 'is'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -7800,14 +7717,14 @@ Processing: -cd gna/issue2104 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2110 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm conf1.vhdl -l conf1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2110/conf1.vhdl:1:13: Syntax error: mismatched input '"' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2110/conf1.vhdl:1:13: Syntax error: unexpected '"'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2110 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm retid.vhdl -l retid.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2110/retid.vhdl:1:8: Syntax error: no viable alternative at input 'packagefunction'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2110/retid.vhdl:1:8: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7883,7 +7800,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr26.vhdl attr13.vhdl attr4.vhdl attr1.vhdl -l attr1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr13.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr13.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7912,7 +7829,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr4.vhdl attr26.vhdl attr13.vhdl -l attr13.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr13.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr13.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7939,7 +7856,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr4.vhdl attr26.vhdl attr16.vhdl -l attr16.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -7983,10 +7900,9 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr21.vhdl -l attr21.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr21.vhdl:5:60: Syntax error: no viable alternative at input 'tport'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr21.vhdl:5:71: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr21.vhdl:5:60: Syntax error: unexpected 'port'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -8005,7 +7921,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr4.vhdl attr24.vhdl -l attr24.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr24.vhdl:1:169: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr24.vhdl:1:169: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -8018,7 +7934,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr4.vhdl attr26.vhdl -l attr26.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -8032,7 +7948,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr24.vhdl attr4.vhdl -l attr4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr24.vhdl:1:169: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr24.vhdl:1:169: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -8059,10 +7975,9 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr4.vhdl attr7.vhdl -l attr7.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr7.vhdl:4:25: Syntax error: no viable alternative at input 'fgenericmap(0);'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr7.vhdl:4:25: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr7.vhdl:4:25: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -8097,29 +8012,27 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm cons03.vhdl -l cons03.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/cons03.vhdl:4:25: Syntax error: no viable alternative at input 'fgenericmap(0);'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/cons03.vhdl:4:25: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/cons03.vhdl:4:25: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm err01.vhdl -l err01.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:17:6: Syntax error: no viable alternative at input 'o000<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:17:13: Syntax error: mismatched input 'when' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:18:8: Syntax error: no viable alternative at input 'full<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:18:15: Syntax error: mismatched input 'when' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:19:10: Syntax error: no viable alternative at input 'da00000<='.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:49:9: Syntax error: token recognition error at: ' '.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:17:6: Syntax error: unexpected '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:18:8: Syntax error: unexpected '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/err01.vhdl:19:10: Syntax error: unexpected '<='.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 4
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm eval1.vhdl -l eval1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/eval1.vhdl:8:11: Syntax error: mismatched input 'loop' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/eval1.vhdl:8:11: Syntax error: unexpected 'loop'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/eval1.vhdl:10:14: Syntax error: unexpected 'case'.
 [  FATAL] : 0
-[ SYNTAX] : 1
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -8143,14 +8056,14 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr5.vhdl attr4.vhdl func2.vhdl -l func2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr4.vhdl func3.vhdl -l func3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -8211,14 +8124,12 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm name02.vhdl -l name02.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:17:6: Syntax error: no viable alternative at input 'o000<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:17:13: Syntax error: mismatched input 'when' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:18:8: Syntax error: no viable alternative at input 'full<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:18:15: Syntax error: mismatched input 'when' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:19:10: Syntax error: no viable alternative at input 'da00000<='.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:49:9: Syntax error: token recognition error at: ' '.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:17:6: Syntax error: unexpected '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:18:8: Syntax error: unexpected '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/name02.vhdl:19:10: Syntax error: unexpected '<='.
 [  FATAL] : 0
-[ SYNTAX] : 6
+[ SYNTAX] : 4
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -8235,7 +8146,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr5.vhdl func3.vhdl attr4.vhdl attr1.vhdl pkg10.vhdl -l pkg10.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -8249,7 +8160,7 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl pkg11.vhdl attr4.vhdl pkg12.vhdl -l pkg12.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -8272,104 +8183,101 @@ Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr4.vhdl pkg15.vhdl -l pkg15.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr4.vhdl pkg2.vhdl -l pkg2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr4.vhdl pkg3.vhdl -l pkg3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl pkg3.vhdl attr4.vhdl attr1.vhdl pkg4.vhdl -l pkg4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr4.vhdl pkg5.vhdl -l pkg5.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl pkg5.vhdl pkg3.vhdl attr4.vhdl attr1.vhdl pkg6.vhdl -l pkg6.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl attr4.vhdl pkg7.vhdl -l pkg7.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl pkg7.vhdl attr4.vhdl attr1.vhdl pkg8.vhdl -l pkg8.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm attr16.vhdl pkg7.vhdl pkg3.vhdl attr4.vhdl attr1.vhdl pkg9.vhdl -l pkg9.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/attr16.vhdl:1:162: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm sign01.vhdl -l sign01.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/sign01.vhdl:5:6: Syntax error: no viable alternative at input 'g[]('.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/sign01.vhdl:5:6: Syntax error: unexpected '('.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/sign01.vhdl:6:6: Syntax error: unexpected 'if'.
+[  FATAL] : 0
+[ SYNTAX] : 2
+[  ERROR] : 0
+[WARNING] : 0
+[   NOTE] : 0
+Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm sign02.vhdl -l sign02.vhdl.log
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/sign02.vhdl:6:12: Syntax error: unexpected '('.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
-Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm sign02.vhdl -l sign02.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/sign02.vhdl:6:12: Syntax error: no viable alternative at input 'g[]('.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/sign02.vhdl:6:15: Syntax error: mismatched input ';' expecting '<='.
-[  FATAL] : 0
-[ SYNTAX] : 2
-[  ERROR] : 0
-[WARNING] : 0
-[   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm unit01.vhdl -l unit01.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit01.vhdl:3:155: Syntax error: no viable alternative at input 'ogenericmap(0);'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit01.vhdl:3:155: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit01.vhdl:3:155: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm unit02.vhdl -l unit02.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit02.vhdl:3:156: Syntax error: no viable alternative at input 'ogenericmap(0);'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit02.vhdl:3:156: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit02.vhdl:3:156: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2116 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm unit03.vhdl -l unit03.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit03.vhdl:3:127: Syntax error: no viable alternative at input 'ogenericmap(0);'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit03.vhdl:3:127: Syntax error: mismatched input ';' expecting '<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2116/unit03.vhdl:3:127: Syntax error: unexpected ';'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -10175,7 +10083,7 @@ Processing: -cd gna/issue2466 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2466 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm t4.vhdl -l t4.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2466/t4.vhdl:8:16: Syntax error: extraneous input 'abs' expecting {KW_NEW, KW_NULL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, DECIMAL_LITERAL, BASED_LITERAL, CHARACTER_LITERAL, STRING_LITERAL, BIT_STRING_LITERAL, '(', '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2466/t4.vhdl:8:16: Syntax error: unexpected 'abs'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -10900,20 +10808,11 @@ Processing: -cd gna/issue2572 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2573 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm pipeline.vhdl -l pipeline.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:64:12: Syntax error: missing ':' at 'dff_8'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:64:34: Syntax error: extraneous input '(' expecting {KW_ALL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:64:45: Syntax error: no viable alternative at input '(rtl))'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:64:45: Syntax error: extraneous input ')' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:68:12: Syntax error: missing ':' at 'dff_8'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:68:34: Syntax error: extraneous input '(' expecting {KW_ALL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:68:45: Syntax error: no viable alternative at input '(rtl))'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:68:45: Syntax error: extraneous input ')' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:72:12: Syntax error: missing ':' at 'dff_8'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:72:34: Syntax error: extraneous input '(' expecting {KW_ALL, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:72:45: Syntax error: no viable alternative at input '(rtl))'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:72:45: Syntax error: extraneous input ')' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:64:12: Syntax error: unexpected 'dff_8'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:68:12: Syntax error: unexpected 'dff_8'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2573/pipeline.vhdl:72:12: Syntax error: unexpected 'dff_8'.
 [  FATAL] : 0
-[ SYNTAX] : 12
+[ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -11188,7 +11087,7 @@ Processing: -cd gna/issue2611 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2613 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm mre.vhdl -l mre.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2613/mre.vhdl:10:4: Syntax error: no viable alternative at input 'a&'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2613/mre.vhdl:10:4: Syntax error: unexpected '&'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -11652,7 +11551,7 @@ Processing: -cd gna/issue2702 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2703 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ComplexEntity.vhdl -l ComplexEntity.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2703/ComplexEntity.vhdl:1: Syntax error: mismatched input 'packacke' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2703/ComplexEntity.vhdl:1: Syntax error: unexpected 'packacke'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -11841,12 +11740,9 @@ Processing: -cd gna/issue2765 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2768 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bad_inter.vhdl -l bad_inter.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/bad_inter.vhdl:1:56: Syntax error: mismatched input ')' expecting {KW_TO, KW_DOWNTO}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/bad_inter.vhdl:2:1: Syntax error: no viable alternative at input 'o<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/bad_inter.vhdl:2:6: Syntax error: mismatched input 'when' expecting ';'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/bad_inter.vhdl:2:25: Syntax error: mismatched input 'when' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/bad_inter.vhdl:1:56: Syntax error: unexpected ')'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -11863,14 +11759,14 @@ Processing: -cd gna/issue2768 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2768 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm many_parent.vhdl -l many_parent.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/many_parent.vhdl:1:7: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/many_parent.vhdl:1:7: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2768 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm missing_id.vhdl -l missing_id.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/missing_id.vhdl:1:7: Syntax error: mismatched input 'function' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2768/missing_id.vhdl:1:7: Syntax error: unexpected 'function'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -11881,7 +11777,6 @@ Processing: -cd gna/issue2773 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:1: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:2: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:3: Syntax error: token recognition error at: ' '.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:4: Syntax error: mismatched input 'a00' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:29: Syntax error: token recognition error at: ''.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:30: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:54: Syntax error: token recognition error at: ''.
@@ -11921,28 +11816,29 @@ Processing: -cd gna/issue2773 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:16:33: Syntax error: token recognition error at: ''.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:17:13: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:17:14: Syntax error: token recognition error at: ' '.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:1:4: Syntax error: unexpected 'a00'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:2:14: Syntax error: unexpected 'i000'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:2:28: Syntax error: unexpected 'Sll'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:4:5: Syntax error: unexpected '000'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro1.vhdl:16:29: Syntax error: unexpected 'ncal'.
 [  FATAL] : 0
-[ SYNTAX] : 44
+[ SYNTAX] : 48
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2773 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm repro2.vhdl -l repro2.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro2.vhdl:3:2: Syntax error: extraneous input 'if' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro2.vhdl:3:9: Syntax error: no viable alternative at input 'r0use'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro2.vhdl:4:5: Syntax error: extraneous input 'type' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro2.vhdl:4:12: Syntax error: mismatched input 'array' expecting {';', ','}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro2.vhdl:3:2: Syntax error: unexpected 'if'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro2.vhdl:5:41: Syntax error: unexpected 'if'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue2773 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm repro3.vhdl -l repro3.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro3.vhdl:3:3: Syntax error: extraneous input 'if' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro3.vhdl:3:10: Syntax error: no viable alternative at input 'r0use'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro3.vhdl:4:5: Syntax error: extraneous input 'type' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro3.vhdl:4:12: Syntax error: mismatched input 'array' expecting {';', ','}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro3.vhdl:3:3: Syntax error: unexpected 'if'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue2773/repro3.vhdl:5:41: Syntax error: unexpected 'if'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 2
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -12717,7 +12613,7 @@ Processing: -cd gna/issue3011 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue3011 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm toto_vec.vhdl -l toto_vec.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue3011/toto_vec.vhdl:33: Syntax error: extraneous input 'ghdl' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue3011/toto_vec.vhdl:33: Syntax error: unexpected 'ghdl'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -13137,7 +13033,7 @@ Processing: -cd gna/issue3117 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue312 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test.vhdl -l test.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue312/test.vhdl:14:19: Syntax error: extraneous input 'package' expecting {BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '<<'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue312/test.vhdl:14:19: Syntax error: unexpected 'package'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -13204,7 +13100,7 @@ Processing: -cd gna/issue3138 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue314 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm t1.vhdl -l t1.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue314/t1.vhdl:2:1: Syntax error: mismatched input 'err' expecting {KW_DEFAULT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_GENERIC, KW_USE, KW_SHARED, KW_SIGNAL, KW_BEGIN, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_PROPERTY, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_END, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_SEQUENCE, KW_TYPE, KW_PORT}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue314/t1.vhdl:2:1: Syntax error: unexpected 'err'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -13898,7 +13794,7 @@ Processing: -cd gna/issue3262 -parse -nocache -nobuiltin -nonote -noinfo -elabuh
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue3262 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm pack.vhdl -l pack.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue3262/pack.vhdl:6:80: Syntax error: no viable alternative at input 'std_logic_vector(naturalrange<>'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue3262/pack.vhdl:6:80: Syntax error: unexpected '<>'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -14797,7 +14693,7 @@ Processing: -cd gna/issue419 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue42 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm bugreport_attribute.vhdl -l bugreport_attribute.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue42/bugreport_attribute.vhdl:72:87: Syntax error: no viable alternative at input 'to_string[STD_LOGIC_VECTORreturnSTRING];'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue42/bugreport_attribute.vhdl:72:87: Syntax error: unexpected ';'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -15071,10 +14967,9 @@ Processing: -cd gna/issue467 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue470 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm e.vhdl -l e.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue470/e.vhdl:4:4: Syntax error: no viable alternative at input 'protectedtype'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue470/e.vhdl:6:2: Syntax error: extraneous input 'end' expecting {KW_COMPONENT, KW_DEFAULT, KW_VIEW, KW_GROUP, KW_FILE, KW_PURE, KW_USE, KW_SHARED, KW_SIGNAL, KW_BEGIN, KW_DISCONNECT, KW_PROCEDURE, KW_ATTRIBUTE, KW_VARIABLE, KW_PROPERTY, KW_SUBTYPE, KW_CONSTANT, KW_FUNCTION, KW_ALIAS, KW_IMPURE, KW_PACKAGE, KW_FOR, KW_SEQUENCE, KW_TYPE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue470/e.vhdl:4:4: Syntax error: unexpected 'type'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -15213,7 +15108,7 @@ Processing: -cd gna/issue476/repro2 -parse -nocache -nobuiltin -nonote -noinfo -
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue478 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm repro.vhdl -l repro.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue478/repro.vhdl:18:39: Syntax error: extraneous input '")"' expecting {KW_SEVERITY, ';'}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue478/repro.vhdl:18:39: Syntax error: unexpected '")"'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -17125,7 +17020,7 @@ Processing: -cd gna/issue520 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue520 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm lrm.vhdl -l lrm.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue520/lrm.vhdl:26:2: Syntax error: missing ';' at 'begin'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue520/lrm.vhdl:26:2: Syntax error: unexpected 'begin'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -17413,7 +17308,7 @@ Processing: -cd gna/issue563 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue563 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm repro.vhdl -l repro.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/repro.vhdl:44:30: Syntax error: no viable alternative at input 'check_match(counter_out,()'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/repro.vhdl:44:30: Syntax error: unexpected ')'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -17426,12 +17321,11 @@ Processing: -cd gna/issue563 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue563 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm counter.vhdl tb_counter.vhdl -l tb_counter.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/tb_counter.vhdl:23:26: Syntax error: no viable alternative at input 'functiontrigger_rising()'.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/tb_counter.vhdl:26:6: Syntax error: extraneous input 'wait' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/tb_counter.vhdl:28:6: Syntax error: extraneous input 'wait' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/tb_counter.vhdl:31: Syntax error: extraneous input 'begin' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/tb_counter.vhdl:23:26: Syntax error: unexpected ')'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/tb_counter.vhdl:42:21: Syntax error: unexpected ')'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue563/tb_counter.vhdl:44:8: Syntax error: unexpected 'loop'.
 [  FATAL] : 0
-[ SYNTAX] : 4
+[ SYNTAX] : 3
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -17496,7 +17390,7 @@ Processing: -cd gna/issue606 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue609 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test.vhd -l test.vhd.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue609/test.vhd:20:16: Syntax error: no viable alternative at input 'mem[address]<='.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue609/test.vhd:20:16: Syntax error: unexpected '<='.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -17647,7 +17541,7 @@ Processing: -cd gna/issue626 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue627 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm ent.vhdl -l ent.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue627/ent.vhdl:2:35: Syntax error: extraneous input '2' expecting ';'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue627/ent.vhdl:2:35: Syntax error: unexpected '2'.
 [  FATAL] : 0
 [ SYNTAX] : 1
 [  ERROR] : 0
@@ -18522,10 +18416,9 @@ Processing: -cd gna/issue777 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 1
 [   NOTE] : 0
 Processing: -cd gna/issue779 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm tvm_pkg.vhdl -l tvm_pkg.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue779/tvm_pkg.vhdl:56:4: Syntax error: extraneous input '_' expecting {KW_END, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue779/tvm_pkg.vhdl:56:24: Syntax error: mismatched input ';' expecting ':'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue779/tvm_pkg.vhdl:56:4: Syntax error: unexpected '_'.
 [  FATAL] : 0
-[ SYNTAX] : 2
+[ SYNTAX] : 1
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
@@ -18929,12 +18822,12 @@ Processing: -cd gna/issue874 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/issue875 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm test.vhdl -l test.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:58:1: Syntax error: extraneous input 'begin' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:62:2: Syntax error: extraneous input 'while' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:62:34: Syntax error: mismatched input 'loop' expecting '<='.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:72:3: Syntax error: extraneous input 'wait' expecting {KW_PROCESS, KW_POSTPONED, KW_END, KW_WITH, KW_ASSERT, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, CHARACTER_LITERAL, STRING_LITERAL, '(', '<<'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:76:6: Syntax error: extraneous input 'loop' expecting {KW_ARCHITECTURE, BASIC_IDENTIFIER, EXTENDED_IDENTIFIER, ';'}.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:78:2: Syntax error: extraneous input 'file_close' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:58:1: Syntax error: unexpected 'begin'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:62:2: Syntax error: unexpected 'while'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:72:3: Syntax error: unexpected 'wait'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:76:6: Syntax error: unexpected 'loop'.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:78:12: Syntax error: unexpected '('.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/issue875/test.vhdl:79:12: Syntax error: unexpected '('.
 [  FATAL] : 0
 [ SYNTAX] : 6
 [  ERROR] : 0
@@ -19694,7 +19587,6 @@ Processing: -cd gna/ticket35 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [   NOTE] : 0
 Processing: -cd gna/ticket35 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm utf16be.vhdl -l utf16be.vhdl.log
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:1:2: Syntax error: token recognition error at: ' '.
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:1: Syntax error: mismatched input 'þÿ' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:1:4: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:1:6: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:1:8: Syntax error: token recognition error at: ' '.
@@ -19761,13 +19653,13 @@ Processing: -cd gna/ticket35 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:4:12: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:4:14: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:5: Syntax error: token recognition error at: ' '.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16be.vhdl:1: Syntax error: unexpected 'þÿ'.
 [  FATAL] : 0
 [ SYNTAX] : 68
 [  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 Processing: -cd gna/ticket35 -parse -nocache -nobuiltin -nonote -noinfo -elabuhdm utf16le.vhdl -l utf16le.vhdl.log
-[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:1: Syntax error: mismatched input 'ÿþ' expecting {<EOF>, KW_CONTEXT, KW_ENTITY, KW_USE, KW_VUNIT, KW_LIBRARY, KW_PACKAGE, KW_CONFIGURATION, KW_ARCHITECTURE, PSL_VPROP, PSL_VMODE}.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:1:3: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:1:5: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:1:7: Syntax error: token recognition error at: ' '.
@@ -19835,6 +19727,7 @@ Processing: -cd gna/ticket35 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:4:14: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:5: Syntax error: token recognition error at: ' '.
 [SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:6: Syntax error: token recognition error at: ' '.
+[SNT:PA0207] ${SURELOG_DIR}/third_party/tests/GhdlGna/gna/ticket35/utf16le.vhdl:1: Syntax error: unexpected 'ÿþ'.
 [  FATAL] : 0
 [ SYNTAX] : 68
 [  ERROR] : 0
@@ -20526,7 +20419,7 @@ Processing: -cd gna/ticket98 -parse -nocache -nobuiltin -nonote -noinfo -elabuhd
 [   NOTE] : 0
 Processed 3203 tests.
 [  FATAL] : 0
-[ SYNTAX] : 542
+[ SYNTAX] : 435
 [  ERROR] : 153
 [WARNING] : 47
 [   NOTE] : 0

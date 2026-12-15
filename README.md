@@ -40,7 +40,7 @@ We started maintaining a list of ideas for contribution under [Help Wanted](http
 ## Features
 
  * The preprocessor and the parser use Antlr 4.10 as a parser generator, we track Antlr/main.
- * Parsing goes through recursive-descent parsers generated at build time from the same ANTLR grammars (scripts/generate_rd_parser.py). They build the same parse trees as ANTLR and are several times faster (about 50x on UVM); ANTLR parses a file they reject and reports its errors. -nordparser parses with ANTLR alone.
+ * Parsing goes through recursive-descent parsers generated at build time from the same ANTLR grammars (scripts/generate_rd_parser.py). They build the same parse trees as ANTLR and are several times faster (about 50x on UVM); they report syntax errors themselves and recover from them. -nordparser parses with ANTLR alone.
  * The preprocessor and the parser ASTs are made persistent on disk using Cap'n'Proto, enabling incremental compilation.
  * The tool is built thread safe and performs multithread parsing.
  * Large files/modules/packages are split for multi-threading compilation.
@@ -300,8 +300,8 @@ target_link_libraries(<your project name> surelog)
    -filterprotected      Filters out protected regions in pre-processor's output
    -filtercomments       Filters out comments in pre-processor's output
    -rdparser             Parses SystemVerilog and VHDL with the recursive-descent parsers generated
-                         from the ANTLR grammars (the default); a file they reject is parsed by ANTLR,
-                         which reports the syntax errors
+                         from the ANTLR grammars (the default); they report syntax errors at the token
+                         where the parse failed and recover by dropping the failing statement
    -nordparser           Parses with the ANTLR parsers only
    -rdparser-check       Parses with both and reports the first difference between their parse trees
                          Without any of the three, SURELOG_RDPARSER=off|on|check selects the parser

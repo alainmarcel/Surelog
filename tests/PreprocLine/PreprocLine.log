@@ -7,77 +7,60 @@ AST_DEBUG_BEGIN
 LIB:  work
 FILE: ${SURELOG_DIR}/tests/PreprocLine/dut.sv
 n<> u<0> t<_INVALID_> f<0> l<0:0>
-n<> u<1> t<Null_rule> p<69> s<68> l<1:1> el<1:0>
+n<> u<1> t<Null_rule> p<52> s<51> l<1:1> el<1:0>
 n<module> u<2> t<Module_keyword> p<4> s<3> l<1:1> el<1:7>
 n<top> u<3> t<StringConst> p<4> l<1:8> el<1:11>
-n<> u<4> t<Module_ansi_header> p<66> c<2> s<64> l<1:1> el<1:12>
+n<> u<4> t<Module_ansi_header> p<49> c<2> s<47> l<1:1> el<1:12>
 n<> u<5> t<Dollar_keyword> p<17> s<6> l<3:9> el<3:10>
 n<display> u<6> t<StringConst> p<17> s<16> l<3:10> el<3:17>
-n<"${SURELOG_DIR}/tests/PreprocLine/dut.sv"> u<7> t<StringLiteral> p<8> l<3:18> el<3:80>
-n<> u<8> t<Primary_literal> p<9> c<7> l<3:18> el<3:80>
-n<> u<9> t<Primary> p<10> c<8> l<3:18> el<3:80>
-n<> u<10> t<Expression> p<16> c<9> s<15> l<3:18> el<3:80>
-n<3> u<11> t<IntConst> p<12> l<3:82> el<3:83>
-n<> u<12> t<Primary_literal> p<13> c<11> l<3:82> el<3:83>
-n<> u<13> t<Primary> p<14> c<12> l<3:82> el<3:83>
-n<> u<14> t<Expression> p<15> c<13> l<3:82> el<3:83>
-n<> u<15> t<Argument> p<16> c<14> l<3:82> el<3:83>
-n<> u<16> t<List_of_arguments> p<17> c<10> l<3:18> el<3:83>
-n<> u<17> t<Subroutine_call> p<18> c<5> l<3:9> el<3:84>
-n<> u<18> t<Subroutine_call_statement> p<19> c<17> l<3:9> el<3:85>
-n<> u<19> t<Statement_item> p<20> c<18> l<3:9> el<3:85>
-n<> u<20> t<Statement> p<21> c<19> l<3:9> el<3:85>
-n<> u<21> t<Statement_or_null> p<57> c<20> s<38> l<3:9> el<3:85>
+n<"${SURELOG_DIR}/tests/PreprocLine/dut.sv"> u<7> t<StringLiteral> p<8> l<3:18> el<3:67>
+n<> u<8> t<Primary_literal> p<9> c<7> l<3:18> el<3:67>
+n<> u<9> t<Primary> p<10> c<8> l<3:18> el<3:67>
+n<> u<10> t<Expression> p<16> c<9> s<15> l<3:18> el<3:67>
+n<3> u<11> t<IntConst> p<12> l<3:69> el<3:70>
+n<> u<12> t<Primary_literal> p<13> c<11> l<3:69> el<3:70>
+n<> u<13> t<Primary> p<14> c<12> l<3:69> el<3:70>
+n<> u<14> t<Expression> p<15> c<13> l<3:69> el<3:70>
+n<> u<15> t<Argument> p<16> c<14> l<3:69> el<3:70>
+n<> u<16> t<List_of_arguments> p<17> c<10> l<3:18> el<3:70>
+n<> u<17> t<Subroutine_call> p<18> c<5> l<3:9> el<3:71>
+n<> u<18> t<Subroutine_call_statement> p<19> c<17> l<3:9> el<3:72>
+n<> u<19> t<Statement_item> p<20> c<18> l<3:9> el<3:72>
+n<> u<20> t<Statement> p<21> c<19> l<3:9> el<3:72>
+n<> u<21> t<Statement_or_null> p<40> c<20> s<38> l<3:9> el<3:72>
 n<> u<22> t<Dollar_keyword> p<34> s<23> l<5:9> el<5:10>
 n<display> u<23> t<StringConst> p<34> s<33> l<5:10> el<5:17>
-n<"${SURELOG_DIR}/tests/PreprocLine/fake.v"> u<24> t<StringLiteral> p<25> l<5:18> el<5:80>
-n<> u<25> t<Primary_literal> p<26> c<24> l<5:18> el<5:80>
-n<> u<26> t<Primary> p<27> c<25> l<5:18> el<5:80>
-n<> u<27> t<Expression> p<33> c<26> s<32> l<5:18> el<5:80>
-n<102> u<28> t<IntConst> p<29> l<5:82> el<5:85>
-n<> u<29> t<Primary_literal> p<30> c<28> l<5:82> el<5:85>
-n<> u<30> t<Primary> p<31> c<29> l<5:82> el<5:85>
-n<> u<31> t<Expression> p<32> c<30> l<5:82> el<5:85>
-n<> u<32> t<Argument> p<33> c<31> l<5:82> el<5:85>
-n<> u<33> t<List_of_arguments> p<34> c<27> l<5:18> el<5:85>
-n<> u<34> t<Subroutine_call> p<35> c<22> l<5:9> el<5:86>
-n<> u<35> t<Subroutine_call_statement> p<36> c<34> l<5:9> el<5:87>
-n<> u<36> t<Statement_item> p<37> c<35> l<5:9> el<5:87>
-n<> u<37> t<Statement> p<38> c<36> l<5:9> el<5:87>
-n<> u<38> t<Statement_or_null> p<57> c<37> s<55> l<5:9> el<5:87>
-n<> u<39> t<Dollar_keyword> p<51> s<40> f<0> l<10:9> el<10:10>
-n<display> u<40> t<StringConst> p<51> s<50> f<0> l<10:10> el<10:17>
-n<""> u<41> t<StringLiteral> p<42> f<0> l<10:18> el<10:20>
-n<> u<42> t<Primary_literal> p<43> c<41> f<0> l<10:18> el<10:20>
-n<> u<43> t<Primary> p<44> c<42> f<0> l<10:18> el<10:20>
-n<> u<44> t<Expression> p<50> c<43> s<49> f<0> l<10:18> el<10:20>
-n<1> u<45> t<IntConst> p<46> f<0> l<10:22> el<10:23>
-n<> u<46> t<Primary_literal> p<47> c<45> f<0> l<10:22> el<10:23>
-n<> u<47> t<Primary> p<48> c<46> f<0> l<10:22> el<10:23>
-n<> u<48> t<Expression> p<49> c<47> f<0> l<10:22> el<10:23>
-n<> u<49> t<Argument> p<50> c<48> f<0> l<10:22> el<10:23>
-n<> u<50> t<List_of_arguments> p<51> c<44> f<0> l<10:18> el<10:23>
-n<> u<51> t<Subroutine_call> p<52> c<39> f<0> l<10:9> el<10:24>
-n<> u<52> t<Subroutine_call_statement> p<53> c<51> f<0> l<10:9> el<10:25>
-n<> u<53> t<Statement_item> p<54> c<52> f<0> l<10:9> el<10:25>
-n<> u<54> t<Statement> p<55> c<53> f<0> l<10:9> el<10:25>
-n<> u<55> t<Statement_or_null> p<57> c<54> s<56> f<0> l<10:9> el<10:25>
-n<> u<56> t<END> p<57> f<0> l<11:5> el<11:8>
-n<> u<57> t<Seq_block> p<58> c<21> l<2:13> el<11:8>
-n<> u<58> t<Statement_item> p<59> c<57> l<2:13> el<11:8>
-n<> u<59> t<Statement> p<60> c<58> l<2:13> el<11:8>
-n<> u<60> t<Statement_or_null> p<61> c<59> l<2:13> el<11:8>
-n<> u<61> t<Initial_construct> p<62> c<60> l<2:5> el<11:8>
-n<> u<62> t<Module_common_item> p<63> c<61> l<2:5> el<11:8>
-n<> u<63> t<Module_or_generate_item> p<64> c<62> l<2:5> el<11:8>
-n<> u<64> t<Non_port_module_item> p<66> c<63> s<65> l<2:5> el<11:8>
-n<> u<65> t<ENDMODULE> p<66> f<0> l<12:1> el<12:10>
-n<> u<66> t<Module_declaration> p<67> c<4> l<1:1> el<12:10>
-n<> u<67> t<Description> p<68> c<66> l<1:1> el<12:10>
-n<> u<68> t<Source_text> p<69> c<67> l<1:1> el<12:10>
-n<> u<69> t<Top_level_rule> c<1> l<1:1> el<13:1>
+n<"${SURELOG_DIR}/tests/PreprocLine/fake.v"> u<24> t<StringLiteral> p<25> l<5:18> el<5:67>
+n<> u<25> t<Primary_literal> p<26> c<24> l<5:18> el<5:67>
+n<> u<26> t<Primary> p<27> c<25> l<5:18> el<5:67>
+n<> u<27> t<Expression> p<33> c<26> s<32> l<5:18> el<5:67>
+n<102> u<28> t<IntConst> p<29> l<5:69> el<5:72>
+n<> u<29> t<Primary_literal> p<30> c<28> l<5:69> el<5:72>
+n<> u<30> t<Primary> p<31> c<29> l<5:69> el<5:72>
+n<> u<31> t<Expression> p<32> c<30> l<5:69> el<5:72>
+n<> u<32> t<Argument> p<33> c<31> l<5:69> el<5:72>
+n<> u<33> t<List_of_arguments> p<34> c<27> l<5:18> el<5:72>
+n<> u<34> t<Subroutine_call> p<35> c<22> l<5:9> el<5:73>
+n<> u<35> t<Subroutine_call_statement> p<36> c<34> l<5:9> el<5:74>
+n<> u<36> t<Statement_item> p<37> c<35> l<5:9> el<5:74>
+n<> u<37> t<Statement> p<38> c<36> l<5:9> el<5:74>
+n<> u<38> t<Statement_or_null> p<40> c<37> s<39> l<5:9> el<5:74>
+n<> u<39> t<END> p<40> f<0> l<11:5> el<11:8>
+n<> u<40> t<Seq_block> p<41> c<21> l<2:13> el<11:8>
+n<> u<41> t<Statement_item> p<42> c<40> l<2:13> el<11:8>
+n<> u<42> t<Statement> p<43> c<41> l<2:13> el<11:8>
+n<> u<43> t<Statement_or_null> p<44> c<42> l<2:13> el<11:8>
+n<> u<44> t<Initial_construct> p<45> c<43> l<2:5> el<11:8>
+n<> u<45> t<Module_common_item> p<46> c<44> l<2:5> el<11:8>
+n<> u<46> t<Module_or_generate_item> p<47> c<45> l<2:5> el<11:8>
+n<> u<47> t<Non_port_module_item> p<49> c<46> s<48> l<2:5> el<11:8>
+n<> u<48> t<ENDMODULE> p<49> f<0> l<12:1> el<12:10>
+n<> u<49> t<Module_declaration> p<50> c<4> l<1:1> el<12:10>
+n<> u<50> t<Description> p<51> c<49> l<1:1> el<12:10>
+n<> u<51> t<Source_text> p<52> c<50> l<1:1> el<12:10>
+n<> u<52> t<Top_level_rule> c<1> l<1:1> el<13:1>
 AST_DEBUG_END
-[SNT:PA0207] ${SURELOG_DIR}/tests/PreprocLine/fake.v:7: Syntax error: extraneous input '"line.vh"' expecting {Pound_Pound_delay, Pound_delay, ATSTAR, AT_PARENS_STAR, ';', 'type', 'local', 'super', '{', '->', 'if', 'foreach', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'void', '$', '++', '--', DOLLAR_UNIT, '(*', 'assert', 'assume', 'cover', 'expect', 'disable', '##', '#', 'begin', 'end', 'case', 'for', 'assign', 'deassign', 'force', 'release', 'fork', 'repeat', '@', 'return', 'break', 'continue', 'wait', 'wait_order', 'unique', 'unique0', 'priority', 'casez', 'casex', 'randcase', 'forever', 'while', 'do', 'restrict', ''', 'randsequence', 'this', DOLLAR_ROOT, 'randomize', 'sample', '->>', Escaped_identifier, Simple_identifier, SURELOG_MACRO_NOT_DEFINED},
+[SNT:PA0207] ${SURELOG_DIR}/tests/PreprocLine/fake.v:7: Syntax error: unexpected '"line.vh"',
 "line.vh"
 ^--.
 [  FATAL] : 0
