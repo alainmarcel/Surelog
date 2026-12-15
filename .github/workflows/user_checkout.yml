@@ -35,7 +35,14 @@ jobs:
           https://github.com/${{ github.repository }}.git Surelog
         cd Surelog
         # The commit under test: the PR merge ref, or the pushed branch.
-        git fetch --filter=blob:none origin '${{ github.ref }}'
+        # A PR merged (or closed) before this step ran has lost its merge
+        # ref: then the commit under test by SHA, else the PR's head ref,
+        # which GitHub keeps.
+        if ! git fetch --filter=blob:none origin '${{ github.ref }}'; then
+          git fetch --filter=blob:none origin '${{ github.sha }}' ||
+            git fetch --filter=blob:none origin \
+              'refs/pull/${{ github.event.pull_request.number }}/head'
+        fi
         git checkout --detach FETCH_HEAD
         make checkout
 
